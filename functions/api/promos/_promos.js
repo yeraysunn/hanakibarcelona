@@ -23,6 +23,8 @@ export const TIPOS = {
     texto: 'Hola {nombre},\n\nTu tarjeta de Hanaki tiene {puntos} puntos. Cada 10 € de cuenta suman 1.000 puntos, y con 12.000 ya tienes un menú del día gratis.\n\nEnseña tu tarjeta en caja en tu próxima visita.', boton: 'VER LA CARTA', enlace: '/carta', foto: 'maneki' },
   aviso: { nombre: 'Aviso del local', asunto: 'Aviso de Hanaki', etiqueta: 'AVISO', titulo: 'Horario especial',
     texto: 'Hola {nombre},\n\nQueremos avisarte de que …\n\nGracias por entenderlo. ¡Nos vemos pronto!', boton: 'LLAMAR AL 931 94 22 61', enlace: 'tel:+34931942261', foto: 'fachada' },
+  navidad: { nombre: 'Navidad y empresa', asunto: '{nombre}, ¿cena de Navidad o de empresa? Os guardamos mesa', etiqueta: 'NAVIDAD EN HANAKI', titulo: 'Estas fiestas, todos a la mesa',
+    texto: 'Hola {nombre},\n\nLlegan las cenas de empresa, las de amigos y las de familia de cada año. En Hanaki os sentamos juntos y cada uno pide lo que quiera desde la tablet, las veces que quiera.\n\nLas noches de diciembre se llenan rápido: reservad con tiempo.', boton: 'RESERVAR MESA', enlace: '/reservas/', foto: 'sala', bloques: 'navidad' },
   libre: { nombre: 'Mensaje libre', asunto: '', etiqueta: 'HANAKI', titulo: '', texto: 'Hola {nombre},\n\n', boton: '', enlace: '', foto: '' },
 };
 
@@ -91,6 +93,31 @@ function rellenar(s, socio) {
     .replace(/^Hola ,/m, 'Hola,').replace(/^,\s*/, '').replace(/\s+,/g, ',');
 }
 
+// Bloques fijos extra de algunas plantillas (van entre el texto y el botón)
+function bloquesNavidad(base, disp) {
+  const dato = (n, t) => `<td width="33%" valign="top" style="padding:0 6px;text-align:center"><div style="${disp};font-size:34px;line-height:1;color:#E0452E">${n}</div><div style="margin-top:6px;font-size:12px;line-height:1.4;letter-spacing:.06em;color:#D9D3CA">${t}</div></td>`;
+  const precio = (turno, cuando, a, n) => `<td width="50%" valign="top" style="padding:18px 16px;border:1px solid #3A3633;border-radius:14px;background:#141312">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.2em;color:#E0452E">${turno}</div>
+      <div style="margin:2px 0 12px;font-size:12px;color:#9A948A">${cuando}</div>
+      <div style="${disp};font-size:38px;line-height:1;color:#F3EFE8">${a}<span style="font-size:20px"> €</span></div>
+      <div style="margin-top:4px;font-size:12px;color:#9A948A">adulto · niños ${n} €</div></td>`;
+  return `<tr><td style="padding:10px 18px 26px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      ${dato('+160', 'PLATOS HECHOS<br>AL MOMENTO')}${dato('1', 'PRECIO Y COMÉIS<br>SIN LÍMITES')}${dato('TODOS', 'JUNTOS EN<br>LA MISMA MESA')}
+    </tr></table></td></tr>
+  <tr><td style="padding:0 24px 8px"><div style="font-size:12px;font-weight:600;letter-spacing:.22em;color:#9A948A;margin:0 0 12px">PRECIO POR PERSONA</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      ${precio('NOCHE', 'Con platos especiales', '22,95', '13,95')}<td width="10" style="font-size:0">&nbsp;</td>${precio('MEDIODÍA', 'De lunes a viernes', '16,95', '11,95')}
+    </tr></table>
+    <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#6F6A63">Niños de 3 a 8 años. Bebidas y postres aparte. IVA incluido.</p></td></tr>
+  <tr><td style="padding:24px 24px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td width="50%" style="padding-right:5px"><img src="${base}/assets/promos/recien-hecho.jpg" width="270" alt="" style="display:block;width:100%;height:auto;border:0;border-radius:10px"></td>
+      <td width="50%" style="padding-left:5px"><img src="${base}/assets/promos/barra-cuadrada.jpg" width="270" alt="" style="display:block;width:100%;height:auto;border:0;border-radius:10px"></td>
+    </tr></table></td></tr>
+  <tr><td style="padding:22px 24px 4px">
+    <p style="margin:0;font-size:16px;line-height:1.6;color:#D9D3CA"><b style="color:#F3EFE8">¿Sois un grupo grande?</b> Llamadnos y os preparamos la mesa. Y recuerda: con tu tarjeta, cada 10 € de cuenta son 1.000 puntos.</p>
+  </td></tr>`;
+}
+
 // Monta el email de un socio. base = https://hanakisushi.com
 export function montar(m, socio, base, baja) {
   const asunto = rellenar(m.asunto, socio) || 'Novedades de Hanaki';
@@ -117,14 +144,16 @@ export function montar(m, socio, base, baja) {
     ${titulo ? `<h1 style="margin:0 0 20px;${disp};font-size:44px;line-height:.95;color:#F3EFE8">${escapar(titulo)}</h1>` : ''}
     ${parrafos}
   </td></tr>
-  ${enlace && m.boton ? `<tr><td style="padding:6px 24px 30px"><a href="${escapar(enlace)}" style="display:block;padding:17px 18px;background:#E0452E;border-radius:999px;color:#0A0A0A;text-align:center;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.18em">${escapar(rellenar(m.boton, socio)).toUpperCase()}</a></td></tr>` : ''}
+  ${TIPOS[m.tipo]?.bloques === 'navidad' ? bloquesNavidad(base, disp) : ''}
+  ${enlace && m.boton ? `<tr><td style="padding:${TIPOS[m.tipo]?.bloques ? '20px' : '6px'} 24px 30px"><a href="${escapar(enlace)}" style="display:block;padding:17px 18px;background:#E0452E;border-radius:999px;color:#0A0A0A;text-align:center;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.18em">${escapar(rellenar(m.boton, socio)).toUpperCase()}</a>${TIPOS[m.tipo]?.bloques === 'navidad' ? `<a href="tel:+34931942261" style="display:block;margin-top:10px;padding:15px 18px;border:1px solid #F3EFE8;border-radius:999px;color:#F3EFE8;text-align:center;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.18em">GRUPOS · 931 94 22 61</a>` : ''}</td></tr>` : ''}
   <tr><td style="padding:22px 24px 34px;border-top:1px solid #2A2826">
     <div style="${disp};font-size:20px;color:#E0452E;letter-spacing:.03em;margin:0 0 10px">UNA RONDA MÁS</div>
     <p style="margin:0 0 6px;font-size:13px;line-height:1.6;color:#9A948A">Hanaki Sushi · Carrer de Joan Güell, 212 · Les Corts, Barcelona · 931 94 22 61</p>
     <p style="margin:14px 0 0;font-size:11.5px;line-height:1.6;color:#6F6A63">Te escribimos porque al hacerte la tarjeta de Hanaki aceptaste recibir promociones. <a href="${baja}" style="color:#9A948A">Darme de baja</a>.</p>
   </td></tr>
 </table></td></tr></table></body></html>`;
-  const textoPlano = `${titulo ? titulo.toUpperCase() + '\n\n' : ''}${texto}${enlace && m.boton ? `\n\n${rellenar(m.boton, socio)}: ${enlace}` : ''}\n\n—\nHanaki Sushi · Carrer de Joan Güell, 212 · Barcelona · 931 94 22 61\nDarme de baja: ${baja}`;
+  const extraPlano = TIPOS[m.tipo]?.bloques === 'navidad' ? '\n\nCena de noche (con platos especiales): 22,95 € adulto · 13,95 € niños.\nComida de empresa (mediodía L–V): 16,95 € adulto · 11,95 € niños.\nNiños de 3 a 8 años. Bebidas y postres aparte.\n\n¿Grupo grande? Llámanos al 931 94 22 61.' : '';
+  const textoPlano = `${titulo ? titulo.toUpperCase() + '\n\n' : ''}${texto}${extraPlano}${enlace && m.boton ? `\n\n${rellenar(m.boton, socio)}: ${enlace}` : ''}\n\n—\nHanaki Sushi · Carrer de Joan Güell, 212 · Barcelona · 931 94 22 61\nDarme de baja: ${baja}`;
   return { asunto, html, texto: textoPlano };
 }
 

@@ -163,8 +163,8 @@ select{background:var(--bg2);border:1px solid var(--linea);color:var(--txt-hi);p
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var tr = function(s, v){ return window.T ? T(s, v) : s; };
-  var DESC = { novedad: 'Un plato o bebida nueva en la carta', oferta: 'Descuento o menú por tiempo limitado', fecha: 'Navidad, San Valentín, Año Nuevo chino…', echamos: 'Para que vuelvan quienes llevan tiempo sin venir', puntos: 'Recuerda a cada socio sus puntos', aviso: 'Horario, cierre por vacaciones, cambios', libre: 'En blanco, lo escribes todo tú' };
-  var ICONO = { novedad: '🍣', oferta: '%', fecha: '🎉', echamos: '👋', puntos: '★', aviso: '!', libre: '✎' };
+  var DESC = { novedad: 'Un plato o bebida nueva en la carta', oferta: 'Descuento o menú por tiempo limitado', fecha: 'Navidad, San Valentín, Año Nuevo chino…', echamos: 'Para que vuelvan quienes llevan tiempo sin venir', puntos: 'Recuerda a cada socio sus puntos', aviso: 'Horario, cierre por vacaciones, cambios', navidad: 'Cenas de Navidad y comidas de empresa, con precios', libre: 'En blanco, lo escribes todo tú' };
+  var ICONO = { novedad: '🍣', oferta: '%', fecha: '🎉', echamos: '👋', puntos: '★', aviso: '!', navidad: '🎄', libre: '✎' };
   var datos = null, tipo = 'novedad', segmento = 'todos', foto = '', confirmando = false, enviando = false;
   var CAMPOS = ['asunto', 'etiqueta', 'titulo', 'texto', 'boton', 'enlace'];
 
