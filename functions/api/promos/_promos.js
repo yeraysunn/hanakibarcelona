@@ -23,13 +23,13 @@ export const TIPOS = {
     texto: 'Hola {nombre},\n\nTu tarjeta de Hanaki tiene {puntos} puntos. Cada 10 € de cuenta suman 1.000 puntos, y con 12.000 ya tienes un menú del día gratis.\n\nEnseña tu tarjeta en caja en tu próxima visita.', boton: 'VER LA CARTA', enlace: '/carta', foto: 'maneki' },
   aviso: { nombre: 'Aviso del local', asunto: 'Aviso de Hanaki', etiqueta: 'AVISO', titulo: 'Horario especial',
     texto: 'Hola {nombre},\n\nQueremos avisarte de que …\n\nGracias por entenderlo. ¡Nos vemos pronto!', boton: 'LLAMAR AL 931 94 22 61', enlace: 'tel:+34931942261', foto: 'fachada' },
-  navidad: { nombre: 'Navidad y empresa', asunto: '{nombre}, ¿ya tenéis sitio para la cena de Navidad?', etiqueta: 'NAVIDAD EN HANAKI', titulo: 'Estas fiestas, todos a la mesa',
-    texto: 'Hola {nombre},\n\nSe acercan las cenas de empresa, las de amigos y las de familia, y nos encantaría que este año las celebraseis en Hanaki. Os sentamos juntos y cada uno pide lo que quiera desde la tablet, las veces que quiera.\n\nPrecio por persona:\nNoche, con platos especiales: 22,95 €\nMediodía, de lunes a viernes: 16,95 €\nNiños de 3 a 8 años: 13,95 € / 11,95 €\n\nLas noches de diciembre se llenan rápido, así que mejor reservar con tiempo. ¿Sois un grupo grande? Llamadnos al 931 94 22 61 y os preparamos la mesa.\n\nUn abrazo,\nEl equipo de Hanaki', boton: 'RESERVAR MESA', enlace: '/reservas/', foto: 'sala', estilo: 'claro' },
+  navidad: { nombre: 'Navidad y empresa', asunto: '{nombre}, ¿preparados para las fiestas? 🎄', etiqueta: '', titulo: 'Cenas de empresa, de amigos y de familia: os guardamos mesa',
+    texto: 'En Hanaki os sentamos juntos y **cada uno pide lo que quiera desde la tablet, las veces que quiera.** Más de 160 platos hechos al momento.\n\nNoche, con platos especiales: **22,95 €**\nMediodía, de lunes a viernes: **16,95 €**\n\nLas noches de diciembre vuelan. **Reservad con tiempo** y, si sois un grupo grande, llamadnos al 931 94 22 61.', boton: 'RESERVAR MESA', enlace: '/reservas/', foto: 'navidad-cabecera', estilo: 'cartel' },
   libre: { nombre: 'Mensaje libre', asunto: '', etiqueta: 'HANAKI', titulo: '', texto: 'Hola {nombre},\n\n', boton: '', enlace: '', foto: '' },
 };
 
 // Fotos del local de Barcelona preparadas para email (assets/promos/*.jpg, 960 px)
-export const FOTOS = ['sala', 'barra', 'recien-hecho', 'maneki', 'fachada', 'rincon-sombrillas', 'pasillo-ladrillo', 'robot'];
+export const FOTOS = ['navidad-cabecera', 'sala', 'barra', 'recien-hecho', 'maneki', 'fachada', 'rincon-sombrillas', 'pasillo-ladrillo', 'robot'];
 
 // A quién: siempre socios que aceptaron promociones y tienen email
 export const SEGMENTOS = {
@@ -93,46 +93,51 @@ function rellenar(s, socio) {
     .replace(/^Hola ,/m, 'Hola,').replace(/^,\s*/, '').replace(/\s+,/g, ',');
 }
 
-// Versión clara y sencilla (fondo crema, una columna): para emails más personales
-function montarClaro(m, socio, base, baja) {
+// Estilo «cartel» (como los emails de cadenas): franja negra con logo, imagen-cartel arriba y texto centrado
+// en blanco con negritas (**así**), botón rojo y recordatorio de la tarjeta de puntos.
+function montarCartel(m, socio, base, baja) {
   const asunto = rellenar(m.asunto, socio) || 'Novedades de Hanaki';
   const titulo = rellenar(m.titulo, socio);
   const texto = rellenar(m.texto, socio);
   const enlace = !m.enlace ? '' : m.enlace.startsWith('/') ? base + m.enlace : m.enlace;
-  const parrafos = texto.split(/\n{2,}/).map((p) => `<p style="margin:0 0 18px;font-size:16px;line-height:1.65;color:#2B2724">${escapar(p).replace(/\n/g, '<br>').replace(/(\d+,\d{2} €)/g, '<b style="color:#0A0A0A">$1</b>').replace(/931 94 22 61/g, '<a href="tel:+34931942261" style="color:#0A0A0A;font-weight:600">931 94 22 61</a>')}</p>`).join('');
-  const disp = `font-family:'Big Shoulders Display','Arial Narrow','Helvetica Neue',Arial,sans-serif;font-weight:900;text-transform:uppercase`;
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&display=swap" rel="stylesheet"><title>${escapar(asunto)}</title></head>
+  const fmt = (p) => escapar(p).replace(/\n/g, '<br>').replace(/\*\*(.+?)\*\*/g, '<b style="color:#0A0A0A">$1</b>')
+    .replace(/931 94 22 61/g, '<a href="tel:+34931942261" style="color:#0A0A0A;font-weight:700">931 94 22 61</a>');
+  const parrafos = texto.split(/\n{2,}/).map((p) => `<p style="margin:0 0 20px;font-size:17px;line-height:1.55;color:#2B2724">${fmt(p)}</p>`).join('');
+  const sans = `font-family:Barlow,'Helvetica Neue',Helvetica,Arial,sans-serif`;
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${escapar(asunto)}</title></head>
 <body style="margin:0;padding:0;background:#F3EFE8">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapar(texto.replace(/^Hola[^\n]*\n+/, '').slice(0, 110))}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3EFE8"><tr><td align="center" style="padding:24px 12px 32px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border-radius:6px;font-family:Barlow,'Helvetica Neue',Helvetica,Arial,sans-serif">
-  <tr><td align="center" style="padding:26px 24px 22px">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapar(texto.replace(/\*\*/g, '').slice(0, 110))}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3EFE8"><tr><td align="center" style="padding:16px 8px 28px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;${sans}">
+  <tr><td align="center" style="background:#0A0A0A;padding:18px 20px">
     <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-      <td style="vertical-align:middle;padding-right:8px"><img src="${base}/assets/promos/logo-oscuro.png" width="40" height="21" alt="花木" style="display:block;border:0"></td>
-      <td style="vertical-align:middle;${disp};font-size:24px;letter-spacing:.06em;color:#0A0A0A">HANAKI</td>
+      <td style="vertical-align:middle;padding-right:12px"><img src="${base}/assets/logo.png" width="52" height="27" alt="花木" style="display:block;border:0"></td>
+      <td style="vertical-align:middle;border-left:1px solid #555;padding-left:12px;font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:15px;line-height:1.05;letter-spacing:.08em;color:#F3EFE8">HANAKI<br><span style="color:#E0452E">SUSHI</span></td>
     </tr></table>
   </td></tr>
-  ${m.foto ? `<tr><td style="padding:0"><img src="${base}/assets/promos/${m.foto}.jpg" width="560" alt="Hanaki Sushi, Les Corts" style="display:block;width:100%;max-width:560px;height:auto;border:0"></td></tr>` : ''}
-  <tr><td style="padding:30px 32px 6px">
-    ${m.etiqueta ? `<div style="font-size:12px;font-weight:600;letter-spacing:.2em;color:#E0452E;margin:0 0 8px">${escapar(rellenar(m.etiqueta, socio))}</div>` : ''}
-    ${titulo ? `<h1 style="margin:0 0 22px;${disp};font-size:36px;line-height:1;color:#0A0A0A">${escapar(titulo)}</h1>` : ''}
+  ${m.foto ? `<tr><td style="padding:0;background:#E0452E"><img src="${base}/assets/promos/${m.foto}.jpg" width="560" alt="${escapar(titulo || 'Hanaki Sushi')}" style="display:block;width:100%;max-width:560px;height:auto;border:0"></td></tr>` : ''}
+  <tr><td align="center" style="padding:36px 30px 6px;text-align:center">
+    ${titulo ? `<h1 style="margin:0 0 20px;font-size:25px;line-height:1.25;font-weight:800;color:#0A0A0A">${escapar(titulo)}</h1>` : ''}
     ${parrafos}
   </td></tr>
-  ${enlace && m.boton ? `<tr><td align="center" style="padding:4px 32px 34px"><a href="${escapar(enlace)}" style="display:inline-block;padding:16px 40px;background:#E0452E;border-radius:999px;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.16em">${escapar(rellenar(m.boton, socio)).toUpperCase()}</a></td></tr>` : ''}
+  ${enlace && m.boton ? `<tr><td align="center" style="padding:4px 30px 34px"><a href="${escapar(enlace)}" style="display:inline-block;padding:17px 44px;background:#E0452E;border-radius:10px;color:#FFFFFF;text-decoration:none;font-size:18px;font-weight:800;letter-spacing:.06em">${escapar(rellenar(m.boton, socio)).toUpperCase()}</a></td></tr>` : ''}
+  <tr><td style="padding:0 34px"><div style="border-top:2px solid #E6E1D9;font-size:0;line-height:0">&nbsp;</div></td></tr>
+  <tr><td align="center" style="padding:30px 34px 38px;text-align:center">
+    <p style="margin:0;font-size:17px;line-height:1.55;color:#2B2724">¡Ah! Y enseña tu <b style="color:#0A0A0A">tarjeta Hanaki</b> al pagar: cada 10 € de cuenta son <b style="color:#0A0A0A">1.000 puntos</b> para canjear por menús gratis 🍣</p>
+  </td></tr>
 </table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:Barlow,'Helvetica Neue',Helvetica,Arial,sans-serif"><tr><td align="center" style="padding:22px 24px 0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;${sans}"><tr><td align="center" style="padding:22px 24px 0">
   <p style="margin:0 0 6px;font-size:13px;line-height:1.6;color:#6F6A63">Hanaki Sushi · Carrer de Joan Güell, 212 · Les Corts, Barcelona · <a href="tel:+34931942261" style="color:#6F6A63">931 94 22 61</a></p>
   <p style="margin:10px 0 0;font-size:11.5px;line-height:1.6;color:#8C867E">Te escribimos porque al hacerte la tarjeta de Hanaki aceptaste recibir promociones. <a href="${baja}" style="color:#6F6A63">Darme de baja</a>.</p>
 </td></tr></table>
 </td></tr></table></body></html>`;
-  const textoPlano = `${texto}${enlace && m.boton ? `\n\n${rellenar(m.boton, socio)}: ${enlace}` : ''}\n\n—\nHanaki Sushi · Carrer de Joan Güell, 212 · Barcelona · 931 94 22 61\nDarme de baja: ${baja}`;
+  const textoPlano = `${titulo ? titulo + '\n\n' : ''}${texto.replace(/\*\*/g, '')}${enlace && m.boton ? `\n\n${rellenar(m.boton, socio)}: ${enlace}` : ''}\n\n—\nHanaki Sushi · Carrer de Joan Güell, 212 · Barcelona · 931 94 22 61\nDarme de baja: ${baja}`;
   return { asunto, html, texto: textoPlano };
 }
 
 // Monta el email de un socio. base = https://hanakisushi.com
 export function montar(m, socio, base, baja) {
-  if (TIPOS[m.tipo]?.estilo === 'claro') return montarClaro(m, socio, base, baja);
+  if (TIPOS[m.tipo]?.estilo === 'cartel') return montarCartel(m, socio, base, baja);
   const asunto = rellenar(m.asunto, socio) || 'Novedades de Hanaki';
   const titulo = rellenar(m.titulo, socio);
   const texto = rellenar(m.texto, socio);
