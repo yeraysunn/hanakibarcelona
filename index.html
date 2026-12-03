@@ -23,6 +23,10 @@
 <link rel="icon" type="image/png" href="/assets/logo.png"><link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="preload" as="image" href="assets/hero-poster.jpg">
 <link rel="stylesheet" href="estilo.css">
+<!-- Navidad: decoración hasta Reyes y aviso de Nochevieja hasta el 1 de enero (se apagan solos) -->
+<script>(function(){var t=Date.now(),c=document.documentElement.classList;if(t<Date.parse('2027-01-07T00:00:00+01:00'))c.add('xmas');if(t<Date.parse('2027-01-01T04:00:00+01:00'))c.add('nv-on')})()</script>
+<link rel="stylesheet" href="navidad.css">
+<script src="/navidad.js" defer></script>
 <script src="/site.js"></script>
 <script src="/estadisticas.js" defer></script>
 </head>
@@ -97,6 +101,7 @@
   <div class="hero__shade"></div>
 
   <div class="hero__in wrap">
+    <a class="nv nv-pill" href="#nochevieja" data-in><span class="nv-pill__k">Nochevieja · 31 dic</span><span class="nv-pill__t">Menú especial <b>32,95&nbsp;€</b><span class="nv-pill__x"> · cotillón, uvas y cava</span></span><svg><use href="#arrow"/></svg></a>
     <p class="eyebrow hero__eye" data-in><i></i>Buffet libre japonés · Les Corts, Barcelona</p>
     <h1 class="hero__t" data-fit aria-label="Sushi sin límites.">
       <span class="ln"><span>SUSHI</span></span>
@@ -142,10 +147,38 @@
   </ul>
 </section>
 
+<!-- NOCHEVIEJA (se oculta sola a partir del 1 de enero de 2027) -->
+<section class="nv nv-sec" id="nochevieja" aria-labelledby="nvT">
+  <div class="wrap nv-sec__grid">
+    <figure class="nv-sec__img" data-in>
+      <img src="assets/nochevieja-2027.jpg" alt="Cartel del menú de Nochevieja de Hanaki: 32,95 € por persona con cotillón, uvas y copas de cava; menores de 3 a 8 años 15,95 €" width="1200" height="1600">
+    </figure>
+    <div class="nv-sec__txt">
+      <p class="eyebrow nv-eye" data-in><i></i>Recuerda · 31 de diciembre</p>
+      <h2 class="nv-sec__t" id="nvT" data-in>Despide el año<br><span>en Hanaki.</span></h2>
+      <p class="nv-sec__p" data-in>Menú de Nochevieja con sushi sin límites, y las campanadas en la mesa.</p>
+      <div class="nv-sec__price" data-in>
+        <div><span class="nv-sec__n">32,95<sup>€</sup></span><small>Por persona</small></div>
+        <div><span class="nv-sec__n nv-sec__n--s">15,95<sup>€</sup></span><small>Menores de 3 a 8 años</small></div>
+      </div>
+      <ul class="nv-sec__inc" data-in>
+        <li><em>Incluye</em></li>
+        <li>Cotillón</li>
+        <li>Uvas</li>
+        <li>Copas de cava</li>
+      </ul>
+      <div class="nv-sec__cta" data-in>
+        <a class="btn btn--red" href="/reservas/" data-magnet><span>Reservar para el 31</span><svg><use href="#arrow"/></svg></a>
+        <a class="btn btn--ghost" href="tel:+34931942261"><span>931 94 22 61</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CINTA -->
 <div class="tape" aria-hidden="true">
   <div class="tape__track" data-marquee="1">
-    <span>Una ronda más</span><i></i><span>Pide</span><i></i><span>Come</span><i></i><span>Repite</span><i></i>
+    <span class="nv">Felices fiestas</span><i class="nv"></i><span class="nv">Nochevieja en Hanaki</span><i class="nv"></i><span>Una ronda más</span><i></i><span>Pide</span><i></i><span>Come</span><i></i><span>Repite</span><i></i>
   </div>
 </div>
 

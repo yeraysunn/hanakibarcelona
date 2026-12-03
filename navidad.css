@@ -1,0 +1,58 @@
+/* ───────── NAVIDAD 2026 · Nochevieja ─────────
+   Todo se enciende con las clases que pone el <head>:
+   .xmas  → decoración (luces + nieve) hasta el 7 de enero
+   .nv-on → aviso y bloque de Nochevieja hasta el 1 de enero
+   Para quitarlo antes: borrar las 3 líneas de «Navidad» del <head> de index.html. */
+:root{--gold:#D9B46A;--gold2:#F1D9A0}
+html:not(.nv-on) .nv{display:none!important}
+
+/* Aviso en la portada */
+.nv-pill{display:inline-flex;align-items:center;gap:14px;max-width:100%;margin-bottom:clamp(14px,2.2vh,24px);padding:8px 16px 8px 8px;border-radius:999px;background:rgba(10,10,10,.55);border:1px solid rgba(217,180,106,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 14px/1.2 var(--body);color:var(--cream);transition:border-color .4s,background .4s}
+.nv-pill:hover{border-color:var(--gold2);background:rgba(10,10,10,.75)}
+.nv-pill__k{flex:none;padding:8px 14px;border-radius:999px;background:var(--gold);color:var(--ink);font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.nv-pill__t b{color:var(--gold2);font-weight:600}
+.nv-pill svg{width:16px;height:16px;flex:none;color:var(--gold2);transition:transform .4s var(--ease)}
+.nv-pill:hover svg{transform:translateX(4px)}
+
+/* Bloque Nochevieja */
+.nv-sec{position:relative;background:radial-gradient(120% 90% at 85% 0%,#2A2116 0%,var(--ink) 58%);padding:clamp(72px,9vw,140px) 0;overflow:hidden;border-top:1px solid rgba(217,180,106,.25)}
+.nv-sec__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,110px);align-items:center}
+.nv-sec__img{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(217,180,106,.3);max-width:560px}
+.nv-sec__img img{width:100%;height:auto}
+.nv-eye{color:var(--gold)!important}.nv-eye i{background:var(--gold)}
+.nv-sec__t{font:900 clamp(56px,7.4vw,124px)/.9 var(--disp);text-transform:uppercase;margin-top:22px}
+.nv-sec__t span{color:var(--gold)}
+.nv-sec__p{margin-top:24px;max-width:30em;color:rgba(243,239,232,.78);font-size:18px}
+.nv-sec__price{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,60px);margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.nv-sec__price small{display:block;margin-top:8px;font:600 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.nv-sec__n{font:700 clamp(64px,7vw,112px)/.85 var(--num);color:var(--gold2);letter-spacing:.01em}
+.nv-sec__n sup{font-size:.42em;vertical-align:top;margin-left:4px;position:relative;top:.12em}
+.nv-sec__n--s{font-size:clamp(44px,4.4vw,70px);color:var(--cream)}
+.nv-sec__inc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:30px}
+.nv-sec__inc li{padding:11px 18px;border:1px solid rgba(217,180,106,.45);border-radius:999px;font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.nv-sec__inc li:first-child{border:0;padding-left:0;color:var(--mute)}
+.nv-sec__inc em{font-style:normal}
+.nv-sec__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+
+/* Luces de Navidad bajo la cabecera */
+.luces{position:absolute;left:0;right:0;top:calc(var(--hdr) - 6px);height:70px;z-index:3;pointer-events:none}
+html:not(.xmas) .luces{display:none}
+.luces svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.luces path{fill:none;stroke:rgba(30,28,24,.9);stroke-width:1.6}
+.luces circle{animation:luz 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes luz{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Nieve */
+.nieve{position:fixed;inset:0;z-index:60;pointer-events:none}
+
+@media (max-width:640px){
+  .nv-pill{gap:10px;padding:6px 12px 6px 6px;font-size:12.5px}
+  .nv-pill__k{padding:7px 10px;font-size:10px}
+  .nv-pill svg{display:none}
+  .nv-pill__x{display:none}
+  .nv-sec__grid{grid-template-columns:1fr}
+  .nv-sec__img{max-width:420px;margin:0 auto;order:2}
+  .nv-sec__p{font-size:16px}
+  .luces{height:28px;top:calc(var(--hdr) - 14px)}
+}
+@media (prefers-reduced-motion:reduce){.luces circle{animation:none}.nieve{display:none}}
