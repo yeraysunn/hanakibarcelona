@@ -42,6 +42,29 @@ html:not(.xmas) .luces{display:none}
 .luces circle{animation:luz 2.6s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes luz{0%,100%{opacity:1}50%{opacity:.35}}
 
+/* Papá Noel en trineo (cruza la portada al entrar) */
+.trineo{position:fixed;left:0;top:0;z-index:61;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 0 10px rgba(241,217,160,.35)) drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.trineo svg{display:block;width:100%;height:auto;overflow:visible}
+.tr-c{fill:#E8DCC6}
+.tr-p{fill:none;stroke:#E8DCC6;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 0}
+.tr-p2{stroke:#CDBFA6}
+.tr-pf{animation:tr-pf .46s ease-in-out infinite alternate}
+.tr-pf.tr-p2{animation-delay:-.12s}
+.tr-pb{animation:tr-pb .46s ease-in-out infinite alternate}
+.tr-pb.tr-p2{animation-delay:-.12s}
+@keyframes tr-pf{from{transform:rotate(-48deg)}to{transform:rotate(22deg)}}
+@keyframes tr-pb{from{transform:rotate(18deg)}to{transform:rotate(-42deg)}}
+.tr-rd{animation:tr-bote .46s ease-in-out infinite alternate}
+@keyframes tr-bote{from{transform:translateY(0)}to{transform:translateY(-3.5px)}}
+.tr-a{fill:none;stroke:#D9B46A;stroke-width:1.8;stroke-linecap:round}
+.tr-arn{fill:none;stroke:#E0452E;stroke-width:2.4;stroke-linecap:round}
+.tr-riendas{fill:none;stroke:#D9B46A;stroke-width:1.1;opacity:.85}
+.tr-pat{fill:none;stroke:#D9B46A;stroke-width:3;stroke-linecap:round}
+.tr-nariz{fill:#FF4A30;filter:drop-shadow(0 0 4px #ff4a30);animation:luz 1.2s ease-in-out infinite}
+.tr-brazo{transform-box:fill-box;transform-origin:100% 100%;animation:tr-saludo .5s ease-in-out infinite alternate}
+@keyframes tr-saludo{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.tr-polvo{position:fixed;z-index:61;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#FFF6DC 0%,#F1D9A0 45%,rgba(217,180,106,0) 70%)}
+
 /* Nieve */
 .nieve{position:fixed;inset:0;z-index:60;pointer-events:none}
 
@@ -55,4 +78,4 @@ html:not(.xmas) .luces{display:none}
   .nv-sec__p{font-size:16px}
   .luces{height:28px;top:calc(var(--hdr) - 14px)}
 }
-@media (prefers-reduced-motion:reduce){.luces circle{animation:none}.nieve{display:none}}
+@media (prefers-reduced-motion:reduce){.luces circle{animation:none}.nieve,.trineo,.tr-polvo{display:none}}
