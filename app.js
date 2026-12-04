@@ -78,7 +78,7 @@
   let seen = false; try { seen = sessionStorage.getItem('hk-intro'); sessionStorage.setItem('hk-intro', 1); } catch (e) {}
   if (RM || qs.has('nointro') || seen) { intro.remove(); body.classList.remove('is-loading'); requestAnimationFrame(start); }
   else {
-    const n = $('#introN'), t0 = performance.now(), D = 1500;
+    const n = $('#introN'), t0 = performance.now(), D = document.documentElement.classList.contains('xmas') ? 2400 : 1500; // en Navidad, más larga para que pase Papá Noel
     const tick = t => { const p = clamp((t - t0) / D); n.textContent = String(Math.round(p * p * (3 - 2 * p) * 100)).padStart(3, '0'); p < 1 ? requestAnimationFrame(tick) : setTimeout(endIntro, 180); };
     requestAnimationFrame(tick);
   }

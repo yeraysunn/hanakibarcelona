@@ -41,7 +41,8 @@
   }
 
   /* ── Papá Noel en trineo: cruza la portada una vez al entrar ── */
-  const trineo = () => {
+  // modo 'intro': pasa rápido por la pantalla de entrada, bajo la palabra HANAKI; 'portada': cruza la cabecera
+  const trineo = (modo) => {
     const ciervo = (x, rudolph, i) => `
       <g transform="translate(${x} 26)"><g class="tr-rd" style="animation-delay:${(-i * 0.13).toFixed(2)}s">
         <path class="tr-c" d="M7 20 C3 18 2 15 3 13 C6 15 8 17 9 19Z"/>
@@ -72,11 +73,12 @@
     const el = document.createElement('div');
     el.className = 'trineo'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = svg;
     document.body.appendChild(el);
-    const movil = innerWidth < 640, w = movil ? 250 : 380, h = w * 100 / 364;
+    const intro = modo === 'intro', movil = innerWidth < 640, w = movil ? 250 : (intro ? 420 : 380), h = w * 100 / 364;
     el.style.width = w + 'px';
-    const D = movil ? 6500 : 9000, x0 = -w - 20, x1 = innerWidth + 40;
+    if (intro) el.style.zIndex = 201; // por encima de la intro (z 200)
+    const D = intro ? (movil ? 2300 : 2500) : (movil ? 6500 : 9000), x0 = -w - 20, x1 = innerWidth + 40;
     const hdr = parseFloat(getComputedStyle(root).getPropertyValue('--hdr')) || 70;
-    const base = hdr + innerHeight * (movil ? 0.2 : 0.1), sube = innerHeight * (movil ? 0.1 : 0.09);
+    const base = intro ? innerHeight * 0.66 : hdr + innerHeight * (movil ? 0.2 : 0.1), sube = innerHeight * (intro ? 0.16 : movil ? 0.1 : 0.09);
     const pos = (t) => {
       const e = t < .5 ? 2 * t * t * .35 + t * .65 : t; // arranca suave
       return { x: x0 + (x1 - x0) * e, y: base - sube * t + Math.sin(t * Math.PI * 2.2) * (movil ? 14 : 12) };
@@ -88,15 +90,15 @@
       const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI * 0.7;
       el.style.transform = `translate3d(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px,0) rotate(${ang.toFixed(2)}deg)`;
       el.style.opacity = t < .03 ? t / .03 : t > .97 ? (1 - t) / .03 : 1;
-      if (now - ultimo > 28) { ultimo = now; polvo(a.x + w * 0.04, a.y + h * 0.82); }
+      if (now - ultimo > 28) { ultimo = now; polvo(a.x + w * 0.04, a.y + h * 0.82, intro); }
       if (t < 1) requestAnimationFrame(paso); else el.remove();
     };
     requestAnimationFrame(paso);
   };
-  const polvo = (x, y) => {
+  const polvo = (x, y, arriba) => {
     const p = document.createElement('i');
     const s = 2 + Math.random() * 4;
-    p.className = 'tr-polvo';
+    p.className = 'tr-polvo'; if (arriba) p.style.zIndex = 201;
     p.style.cssText = `left:${x + Math.random() * 10 - 5}px;top:${y + Math.random() * 8 - 4}px;width:${s}px;height:${s}px`;
     document.body.appendChild(p);
     p.animate([
@@ -104,7 +106,11 @@
       { transform: `translate(${-10 - Math.random() * 30}px,${20 + Math.random() * 45}px) scale(0)`, opacity: 0 },
     ], { duration: 1100 + Math.random() * 900, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => p.remove();
   };
-  if (!RM) setTimeout(trineo, 1300);
+  if (!RM) {
+    const hayIntro = document.getElementById('intro') && getComputedStyle(document.getElementById('intro')).display !== 'none';
+    if (hayIntro) { setTimeout(() => trineo('intro'), 120); setTimeout(() => trineo('portada'), 4200); }
+    else setTimeout(() => trineo('portada'), 1300);
+  }
 
   /* ── Nieve ── */
   if (RM) return;
