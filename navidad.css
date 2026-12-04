@@ -65,6 +65,10 @@ html:not(.xmas) .luces{display:none}
 @keyframes tr-saludo{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 .tr-polvo{position:fixed;z-index:61;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#FFF6DC 0%,#F1D9A0 45%,rgba(217,180,106,0) 70%)}
 
+/* Intro con nieve y salida en ventisca (en vez de la cortina hacia arriba) */
+.ventisca{position:fixed;inset:0;width:100%;height:100%;z-index:202;pointer-events:none}
+html.ventisca-on .intro.is-out{clip-path:inset(0);opacity:0;transition:opacity .3s linear .4s}
+
 /* Nieve */
 .nieve{position:fixed;inset:0;z-index:60;pointer-events:none}
 
