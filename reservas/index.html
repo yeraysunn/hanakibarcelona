@@ -149,6 +149,9 @@
   function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
   var hoy = new Date(), max = new Date(); max.setDate(max.getDate() + 60);
   fecha.min = ymd(hoy); fecha.max = ymd(max); fecha.value = ymd(hoy);
+  // ?fecha=AAAA-MM-DD (p. ej. el botón de Nochevieja de la portada) deja ese día ya elegido
+  var pedida = new URLSearchParams(location.search).get('fecha');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(pedida || '') && pedida >= fecha.min && pedida <= fecha.max) fecha.value = pedida;
 
   // Horas cerradas desde el panel (se piden al cambiar de día)
   var cerradas = {}, cargando = {};

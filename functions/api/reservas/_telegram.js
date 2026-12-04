@@ -5,12 +5,18 @@ import { fechaLarga, personasTexto } from './_comun.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// Días con evento especial: la reserva de ese día llega marcada en Telegram (añadir aquí los próximos eventos)
+const EVENTOS = {
+  '2026-12-31': '🎆 <b>EVENTO: MENÚ DE NOCHEVIEJA</b> (32,95 € · menores de 3 a 8 años 15,95 €)',
+};
+
 const TITULOS = { nueva: '🍣 <b>Nueva reserva</b>', modificada: '✏️ <b>Reserva cambiada por el cliente</b>', cancelada: '❌ <b>Reserva cancelada por el cliente</b>' };
 
 // Texto del aviso (también se usa al editarlo tras pulsar un botón)
 export function textoReserva(r, tipo = 'nueva', antes = null) {
   const extras = [r.trona ? 'trona' : '', r.carrito ? 'carrito' : '', r.cumple ? 'cumpleaños' : ''].filter(Boolean);
   let msg = (TITULOS[tipo] || TITULOS.nueva) + '\n\n';
+  if (EVENTOS[r.fecha]) msg += EVENTOS[r.fecha] + '\n\n';
   msg += `👤 <b>Nombre:</b> ${esc(r.nombre)}\n`;
   msg += `📞 <b>Teléfono:</b> ${esc(r.telefono)}\n`;
   if (r.email) msg += `📧 <b>Email:</b> ${esc(r.email)}\n`;
