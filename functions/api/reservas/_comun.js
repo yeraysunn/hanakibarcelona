@@ -2,10 +2,10 @@
 import { HttpError, escapar, nuevoToken } from '../fidelidad/_lib.js';
 export { json, db, handle, body, HttpError, normalizarTelefono, sesionValida, enviarEmail, escapar, nuevoToken } from '../fidelidad/_lib.js';
 
-// Turnos (hora de llegada). Se puede reservar cada 15 minutos; últimas llegadas 16:15 y 22:45 (la cocina cierra a las 23:20).
+// Turnos (hora de llegada). Se puede reservar cada 15 minutos; últimas llegadas 16:15 y 23:15.
 export const HORAS = {
   mediodia: ['12:00', '12:15', '12:30', '12:45', '13:00', '13:15', '13:30', '13:45', '14:00', '14:15', '14:30', '14:45', '15:00', '15:15', '15:30', '15:45', '16:00', '16:15'],
-  noche: ['20:00', '20:15', '20:30', '20:45', '21:00', '21:15', '21:30', '21:45', '22:00', '22:15', '22:30', '22:45'],
+  noche: ['20:00', '20:15', '20:30', '20:45', '21:00', '21:15', '21:30', '21:45', '22:00', '22:15', '22:30', '22:45', '23:00', '23:15'],
 };
 export const TODAS_HORAS = [...HORAS.mediodia, ...HORAS.noche];
 export const MAX_PERSONAS = 20;
@@ -91,9 +91,9 @@ export async function asegurarToken(DB, r) {
 
 // Horas cerradas de un día (array de 'HH:MM')
 // Cierres fijos por evento (no se pueden reabrir desde el panel; editar aquí)
-// Nochevieja: últimas llegadas a las 22:00 (última ronda 23:20, campanadas 00:00, cierre 00:30)
+// Nochevieja: últimas llegadas a las 22:45 (última ronda 23:20, campanadas 00:00, cierre 00:30)
 export const CIERRES_FIJOS = {
-  '2026-12-31': HORAS.noche.filter((h) => h > '22:00'),
+  '2026-12-31': HORAS.noche.filter((h) => h > '22:45'),
 };
 export async function horasCerradas(DB, fecha) {
   const r = await DB.prepare('SELECT hora FROM reservas_cierres WHERE fecha = ? ORDER BY hora').bind(fecha).all();
