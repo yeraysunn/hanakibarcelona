@@ -112,6 +112,25 @@
     else setTimeout(() => trineo('portada'), 1300);
   }
 
+  /* ── Dibujos de copo compartidos (intro y nieve de la web) ── */
+  // Dibujos base (se pintan una vez y luego solo se escalan): copo suave y copo de cristal de 6 puntas
+  const S = 128;
+  const bola = document.createElement('canvas'); bola.width = bola.height = S;
+  { const g = bola.getContext('2d'), r = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.45, 'rgba(255,255,255,.9)'); r.addColorStop(.75, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = r; g.fillRect(0, 0, S, S); }
+  const cristal = document.createElement('canvas'); cristal.width = cristal.height = S;
+  { const g = cristal.getContext('2d'); g.translate(S / 2, S / 2);
+    g.strokeStyle = '#fff'; g.lineCap = 'round'; g.shadowColor = 'rgba(255,255,255,.9)'; g.shadowBlur = 6;
+    for (let k = 0; k < 6; k++) {
+      g.rotate(Math.PI / 3);
+      g.lineWidth = 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -52); g.stroke();
+      g.lineWidth = 4.5; g.beginPath();
+      g.moveTo(0, -20); g.lineTo(-13, -31); g.moveTo(0, -20); g.lineTo(13, -31);
+      g.moveTo(0, -35); g.lineTo(-10, -44); g.moveTo(0, -35); g.lineTo(10, -44); g.stroke();
+    }
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 7, 0, 6.283); g.fill(); }
+
   /* ── Intro: nieve desde el principio y, al salir, ventisca de copos grandes que da paso a la web ── */
   const introEl = document.getElementById('intro');
   if (!RM && introEl && getComputedStyle(introEl).display !== 'none') {
@@ -127,24 +146,6 @@
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     size(); addEventListener('resize', size);
-
-    // Dibujos base (se pintan una vez y luego solo se escalan): copo suave y copo de cristal de 6 puntas
-    const S = 128;
-    const bola = document.createElement('canvas'); bola.width = bola.height = S;
-    { const g = bola.getContext('2d'), r = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-      r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.45, 'rgba(255,255,255,.9)'); r.addColorStop(.75, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = r; g.fillRect(0, 0, S, S); }
-    const cristal = document.createElement('canvas'); cristal.width = cristal.height = S;
-    { const g = cristal.getContext('2d'); g.translate(S / 2, S / 2);
-      g.strokeStyle = '#fff'; g.lineCap = 'round'; g.shadowColor = 'rgba(255,255,255,.9)'; g.shadowBlur = 6;
-      for (let k = 0; k < 6; k++) {
-        g.rotate(Math.PI / 3);
-        g.lineWidth = 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -52); g.stroke();
-        g.lineWidth = 4.5; g.beginPath();
-        g.moveTo(0, -20); g.lineTo(-13, -31); g.moveTo(0, -20); g.lineTo(13, -31);
-        g.moveTo(0, -35); g.lineTo(-10, -44); g.moveTo(0, -35); g.lineTo(10, -44); g.stroke();
-      }
-      g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 7, 0, 6.283); g.fill(); }
 
     const copo = (tormenta, lado) => {
       const z = Math.random(); // profundidad: los cercanos, más grandes y rápidos
@@ -195,19 +196,23 @@
     requestAnimationFrame(tick);
   }
 
-  /* ── Nieve ── */
+  /* ── Nieve de la web: mismos copos que la intro (suaves y de cristal), pero pocos ── */
   if (RM) return;
   const cv = document.createElement('canvas');
   cv.className = 'nieve'; cv.setAttribute('aria-hidden', 'true');
   document.body.appendChild(cv);
   const ctx = cv.getContext('2d');
   let W, H, dpr, copos = [];
-  const nuevo = (y) => ({ x: Math.random() * W, y: y ?? Math.random() * H, r: 0.8 + Math.random() * 2.2, v: 0.25 + Math.random() * 0.6, f: Math.random() * 6.28, a: 0.35 + Math.random() * 0.5 });
+  const nuevo = (y) => {
+    const z = Math.random(), cr = Math.random() < 0.3, chico = W < 640 ? 0.75 : 1;
+    return { x: Math.random() * W, y: y ?? Math.random() * H, z, cr, t: (cr ? 12 + z * 14 : 5 + z * 11) * chico,
+      v: 0.35 + z * 0.75, f: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * 0.02, a: 0.4 + z * 0.4 };
+  };
   const size = () => {
     dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = W < 640 ? 34 : 70;
+    const n = W < 640 ? 22 : 42;
     while (copos.length < n) copos.push(nuevo());
     copos.length = n;
   };
@@ -218,11 +223,13 @@
     if (!on) return;
     ctx.clearRect(0, 0, W, H);
     for (const c of copos) {
-      c.y += c.v; c.f += 0.012; c.x += Math.sin(c.f) * 0.35;
-      if (c.y > H + 5) Object.assign(c, nuevo(-5));
-      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 6.283);
-      ctx.fillStyle = `rgba(255,255,255,${c.a})`; ctx.fill();
+      c.y += c.v; c.f += 0.012; c.x += Math.sin(c.f) * 0.45; c.rot += c.vr;
+      if (c.y > H + 30) Object.assign(c, nuevo(-30));
+      ctx.globalAlpha = c.a;
+      if (c.cr) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.drawImage(cristal, -c.t / 2, -c.t / 2, c.t, c.t); ctx.restore(); }
+      else ctx.drawImage(bola, c.x - c.t / 2, c.y - c.t / 2, c.t, c.t);
     }
+    ctx.globalAlpha = 1;
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
