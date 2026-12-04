@@ -2,6 +2,21 @@
 (function () {
   const root = document.documentElement;
   if (!root.classList.contains('xmas')) return;
+
+  /* La web siempre se abre por el principio: si la dirección trae #nochevieja (por haber pulsado el cartel
+     y luego recargar, o por un enlace), se quita y se vuelve arriba. El cartel baja al menú sin tocar la dirección. */
+  if (location.hash === '#nochevieja') {
+    history.replaceState(null, '', location.pathname + location.search);
+    const arriba = () => scrollTo(0, 0);
+    arriba(); addEventListener('load', () => { arriba(); setTimeout(arriba, 50); });
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href="#nochevieja"]');
+    const sec = a && document.getElementById('nochevieja');
+    if (!sec) return;
+    e.preventDefault();
+    sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   const COLORES = ['#E0452E', '#F1D9A0', '#F3EFE8', '#D9B46A'];
