@@ -89,9 +89,14 @@ export async function asegurarToken(DB, r) {
 }
 
 // Horas cerradas de un día (array de 'HH:MM')
+// Cierres fijos por evento (no se pueden reabrir desde el panel; editar aquí)
+// Nochevieja: últimas llegadas a las 22:00 (última ronda 23:20, campanadas 00:00, cierre 00:30)
+export const CIERRES_FIJOS = {
+  '2026-12-31': HORAS.noche.filter((h) => h > '22:00'),
+};
 export async function horasCerradas(DB, fecha) {
   const r = await DB.prepare('SELECT hora FROM reservas_cierres WHERE fecha = ? ORDER BY hora').bind(fecha).all();
-  return r.results.map((x) => x.hora);
+  return [...new Set([...r.results.map((x) => x.hora), ...(CIERRES_FIJOS[fecha] || [])])].sort();
 }
 
 // Fecha de hoy en Barcelona (YYYY-MM-DD)

@@ -16,7 +16,13 @@ const TITULOS = { nueva: '🍣 <b>Nueva reserva</b>', modificada: '✏️ <b>Res
 export function textoReserva(r, tipo = 'nueva', antes = null) {
   const extras = [r.trona ? 'trona' : '', r.carrito ? 'carrito' : '', r.cumple ? 'cumpleaños' : ''].filter(Boolean);
   let msg = (TITULOS[tipo] || TITULOS.nueva) + '\n\n';
-  if (EVENTOS[r.fecha]) msg += EVENTOS[r.fecha] + '\n\n';
+  if (EVENTOS[r.fecha]) {
+    msg += EVENTOS[r.fecha] + '\n';
+    const c = String(r.comentarios || '');
+    if (c.startsWith('MENÚ DE NOCHEVIEJA: SÍ')) msg += '✅ <b>QUIERE EL MENÚ DE NOCHEVIEJA</b>\n';
+    else if (c.startsWith('MENÚ DE NOCHEVIEJA: NO')) msg += '➖ <b>SIN MENÚ</b> (solo buffet normal)\n';
+    msg += '\n';
+  }
   msg += `👤 <b>Nombre:</b> ${esc(r.nombre)}\n`;
   msg += `📞 <b>Teléfono:</b> ${esc(r.telefono)}\n`;
   if (r.email) msg += `📧 <b>Email:</b> ${esc(r.email)}\n`;

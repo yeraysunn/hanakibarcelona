@@ -25,6 +25,11 @@
 .step button{width:44px;height:44px;border:1px solid rgba(243,239,232,.3);background:none;color:var(--txt-hi);font-size:20px;cursor:pointer}
 .step button:disabled{opacity:.3}
 .step output{min-width:22px;text-align:center;font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:26px;color:var(--txt-hi)}
+.nvmenu{border:1px solid #D9B46A;padding:14px;margin:6px 0 16px}
+.nvop{display:flex!important;gap:10px;align-items:flex-start;border:1px solid var(--linea);padding:11px 12px;margin-top:8px;cursor:pointer;letter-spacing:0!important;font-weight:400!important}
+.nvop input{accent-color:var(--rojo);width:18px;height:18px;margin-top:2px;flex:none}
+.nvop b{display:block;font-size:15px}.nvop small{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
+.nvhoras{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
 .extras{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
 .extras label{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);padding:10px 12px;font-size:14px;cursor:pointer}
 .extras input{accent-color:var(--rojo);width:17px;height:17px}
@@ -105,6 +110,12 @@
         <div class="pers"><div><b>Bebés</b><small>Menores de 3 años</small></div><div class="step"><button type="button" data-p="bebes" data-d="-1" aria-label="Menos bebés">−</button><output id="o-bebes">0</output><button type="button" data-p="bebes" data-d="1" aria-label="Más bebés">+</button></div></div>
       </div>
 
+      <div class="campo nvmenu" id="nvmenu" hidden><label>¿QUERRÉIS EL MENÚ DE NOCHEVIEJA?</label>
+        <label class="nvop"><input type="radio" name="menu_nv" value="si"><span><b>Sí, el menú de Nochevieja</b><small>Buffet libre + cotillón, uvas y copa de cava · 32,95 € por persona · de 3 a 8 años 15,95 €</small></span></label>
+        <label class="nvop"><input type="radio" name="menu_nv" value="no"><span><b>No, solo el buffet</b><small>Buffet libre al precio de noche</small></span></label>
+        <p class="nvhoras">El 31: llegadas hasta las 22:00 · última ronda a las 23:20 · campanadas a las 00:00 · cerramos a las 00:30</p>
+      </div>
+
       <div class="extras">
         <label><input type="checkbox" name="cumple">Cumpleaños</label>
         <label><input type="checkbox" name="trona">Necesito trona</label>
@@ -179,6 +190,8 @@
   }
   pintarHoras();
   fecha.addEventListener('change', pintarHoras);
+  var verNv = function(){ $('nvmenu').hidden = fecha.value !== '2026-12-31'; };
+  fecha.addEventListener('change', verNv); verNv();
   document.querySelector('.campo').parentNode.addEventListener('click', function(e){
     var b = e.target.closest('button[data-h]'); if (!b || b.disabled) return;
     st.hora = b.dataset.h; pintarHoras();
@@ -218,8 +231,10 @@
     if (st.adultos + st.ninos < 1) return fallo('Indica cuántas personas venís.');
     if (!f.nombre.value.trim()) return fallo('Escribe tu nombre.');
     if (!f.telefono.value.trim()) return fallo('Escribe tu teléfono.');
+    var nv = fecha.value === '2026-12-31', mnv = f.querySelector('input[name=menu_nv]:checked');
+    if (nv && !mnv) return fallo('Dinos si queréis el menú de Nochevieja.');
     if (!f.privacidad.checked) return fallo('Tienes que aceptar la política de privacidad.');
-    var d = { fecha: fecha.value, hora: st.hora, adultos: st.adultos, ninos: st.ninos, bebes: st.bebes,
+    var d = { menu_nv: nv && mnv ? mnv.value : undefined, fecha: fecha.value, hora: st.hora, adultos: st.adultos, ninos: st.ninos, bebes: st.bebes,
       nombre: f.nombre.value, telefono: f.telefono.value, email: f.email.value, comentarios: f.comentarios.value,
       cumple: f.cumple.checked, trona: f.trona.checked, carrito: f.carrito.checked, privacidad: true, web: f.web.value };
     btn.disabled = true; btn.textContent = 'ENVIANDO…';

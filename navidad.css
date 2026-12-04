@@ -147,3 +147,10 @@ html.ventisca-on .intro.is-out{clip-path:inset(0);opacity:0;transition:opacity .
   .luces{height:28px;top:calc(var(--hdr) - 14px)}
 }
 @media (prefers-reduced-motion:reduce){.luces circle{animation:none}.nieve,.trineo,.tr-polvo{display:none}}
+/* Nochevieja: horario del 31 */
+.nv-sec__horas{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:0;margin-top:30px;border:1px solid rgba(217,180,106,.35);border-radius:14px;overflow:hidden;width:max-content;max-width:100%}
+.nv-sec__horas>div{padding:14px 22px;border-left:1px solid rgba(217,180,106,.25)}
+.nv-sec__horas>div:first-child{border-left:0}
+.nv-sec__horas dt{font:600 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.nv-sec__horas dd{margin:8px 0 0;font:700 26px/1 var(--num);color:var(--cream);letter-spacing:.02em}
+@media (max-width:640px){.nv-sec__horas{grid-template-columns:repeat(2,1fr);width:100%}.nv-sec__horas>div:nth-child(3){border-left:0}.nv-sec__horas>div:nth-child(n+3){border-top:1px solid rgba(217,180,106,.25)}}
