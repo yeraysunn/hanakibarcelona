@@ -112,7 +112,7 @@
     else setTimeout(() => trineo('portada'), 1300);
   }
 
-  /* ── Intro: nieve desde el principio y, al salir, ventisca que da paso a la web ── */
+  /* ── Intro: nieve desde el principio y, al salir, ventisca de copos grandes que da paso a la web ── */
   const introEl = document.getElementById('intro');
   if (!RM && introEl && getComputedStyle(introEl).display !== 'none') {
     root.classList.add('ventisca-on');
@@ -120,57 +120,75 @@
     cv.className = 'ventisca'; cv.setAttribute('aria-hidden', 'true');
     document.body.appendChild(cv);
     const ctx = cv.getContext('2d');
-    const movil = innerWidth < 640;
+    const movil = innerWidth < 640, ES = movil ? 0.6 : 1;
     let W, H, dpr;
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     size(); addEventListener('resize', size);
-    const copo = (lado) => {
-      const z = 0.35 + Math.random() * 0.65; // profundidad: los cercanos, más grandes y rápidos
-      return { x: lado ? -20 - Math.random() * W * 0.5 : Math.random() * W, y: lado ? Math.random() * H * 1.1 - H * 0.1 : Math.random() * H,
-        z, r: 0.7 + z * 2.4, f: Math.random() * 6.28, a: 0.45 + z * 0.5 };
+
+    // Dibujos base (se pintan una vez y luego solo se escalan): copo suave y copo de cristal de 6 puntas
+    const S = 128;
+    const bola = document.createElement('canvas'); bola.width = bola.height = S;
+    { const g = bola.getContext('2d'), r = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+      r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.45, 'rgba(255,255,255,.9)'); r.addColorStop(.75, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = r; g.fillRect(0, 0, S, S); }
+    const cristal = document.createElement('canvas'); cristal.width = cristal.height = S;
+    { const g = cristal.getContext('2d'); g.translate(S / 2, S / 2);
+      g.strokeStyle = '#fff'; g.lineCap = 'round'; g.shadowColor = 'rgba(255,255,255,.9)'; g.shadowBlur = 6;
+      for (let k = 0; k < 6; k++) {
+        g.rotate(Math.PI / 3);
+        g.lineWidth = 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -52); g.stroke();
+        g.lineWidth = 4.5; g.beginPath();
+        g.moveTo(0, -20); g.lineTo(-13, -31); g.moveTo(0, -20); g.lineTo(13, -31);
+        g.moveTo(0, -35); g.lineTo(-10, -44); g.moveTo(0, -35); g.lineTo(10, -44); g.stroke();
+      }
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 7, 0, 6.283); g.fill(); }
+
+    const copo = (tormenta, lado) => {
+      const z = Math.random(); // profundidad: los cercanos, más grandes y rápidos
+      const esCristal = Math.random() < (tormenta ? 0.28 : 0.35);
+      const tam = tormenta ? (esCristal ? 30 + z * 60 : 22 + z * 86) : (esCristal ? 16 + z * 22 : 7 + z * 14);
+      return { x: lado ? -100 - Math.random() * W * 0.4 : Math.random() * W, nace: 1, y: lado ? Math.random() * H * 1.3 - H * 0.3 : -40 - Math.random() * H,
+        z, t: tam * ES, cr: esCristal, rot: Math.random() * 6.28, vr: (Math.random() - .5) * 0.05, f: Math.random() * 6.28, a: 0.55 + z * 0.45 };
     };
-    const CALMA = movil ? 55 : 110, TORMENTA = movil ? 380 : 900;
-    const copos = Array.from({ length: CALMA }, () => copo(false));
-    let T = null, viento = 0, niebla = 0, fin = false, queda = 1;
+    const CALMA = movil ? 45 : 80, TORMENTA = movil ? 380 : 800;
+    const copos = Array.from({ length: CALMA }, () => { const c = copo(false, false); c.y = Math.random() * H; return c; });
+    let T = null, viento = 0, niebla = 0, queda = 1, fin = false;
     // al salir la intro (app.js le pone .is-out) arranca la ventisca
     new MutationObserver((m, o) => { if (introEl.classList.contains('is-out')) { T = performance.now(); o.disconnect(); } })
       .observe(introEl, { attributes: true, attributeFilter: ['class'] });
     const ease = (v) => v < 0 ? 0 : v > 1 ? 1 : v * v * (3 - 2 * v);
     const tick = (now) => {
+      let quiero = CALMA;
       if (T !== null) {
         const e = now - T;
-        viento = ease(e / 550) * (1 - ease((e - 1000) / 1300));
-        niebla = 0.82 * ease((e - 150) / 400) * (1 - ease((e - 700) / 650));
-        const quiero = Math.round(CALMA + (TORMENTA - CALMA) * viento);
-        while (copos.length < quiero) copos.push(copo(true));
-        queda = 1 - ease((e - 1700) / 800); // los copos de la intro se funden con la nieve normal
-        if (e > 2500) fin = true;
+        viento = ease(e / 450) * (1 - ease((e - 1100) / 1300));
+        niebla = 0.3 * ease((e - 250) / 400) * (1 - ease((e - 800) / 700));
+        queda = 1 - ease((e - 1900) / 800);
+        quiero = Math.round(CALMA + (TORMENTA - CALMA) * viento);
+        // el golpe de viento: aparecen copos por toda la pantalla (fundiéndose) y no solo por el borde
+        let n = 0; while (copos.length < quiero && n++ < 90) { const c = copo(true, true); if (e < 700) { c.x = Math.random() * W * 1.1 - 100; c.y = Math.random() * H * 1.1 - 50; c.nace = 0; } copos.push(c); }
+        if (e > 2800) fin = true;
       }
       ctx.clearRect(0, 0, W, H);
       if (niebla > 0.005) { ctx.fillStyle = `rgba(246,243,237,${niebla.toFixed(3)})`; ctx.fillRect(0, 0, W, H); }
-      ctx.lineCap = 'round';
       for (let i = copos.length - 1; i >= 0; i--) {
         const c = copos[i];
-        c.f += 0.02;
-        const vx = Math.sin(c.f) * 0.4 + viento * (16 + 14 * c.z) * (movil ? 0.75 : 1);
-        const vy = 0.5 + c.z * 0.9 + viento * (4 + 5 * c.z);
-        c.x += vx; c.y += vy;
-        if (c.x > W + 30 || c.y > H + 30) {
-          if (copos.length > Math.round(CALMA + (TORMENTA - CALMA) * viento)) { copos.splice(i, 1); continue; }
-          Object.assign(c, viento > 0.2 ? copo(true) : { ...copo(false), y: -10 });
+        c.f += 0.02; c.rot += c.vr + viento * 0.04 * (c.vr < 0 ? -1 : 1);
+        c.x += Math.sin(c.f) * 0.5 + viento * (12 + 22 * c.z) * ES;
+        c.y += 0.4 + c.z * 1.1 + viento * (3 + 8 * c.z) * ES;
+        if (c.x > W + 90 || c.y > H + 90) {
+          if (copos.length > quiero) { copos.splice(i, 1); continue; }
+          Object.assign(c, viento > 0.2 ? copo(true, true) : copo(false, false));
         }
-        const alfa = c.a * queda;
-        if (viento > 0.15) { // con viento, estelas
-          ctx.strokeStyle = `rgba(255,255,255,${alfa})`; ctx.lineWidth = c.r * 1.4;
-          ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(c.x - vx * 1.6, c.y - vy * 1.6); ctx.stroke();
-        } else {
-          ctx.fillStyle = `rgba(255,255,255,${alfa})`;
-          ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 6.283); ctx.fill();
-        }
+        if (c.nace < 1) c.nace = Math.min(1, c.nace + 0.12);
+        ctx.globalAlpha = c.a * queda * c.nace;
+        if (c.cr) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.drawImage(cristal, -c.t / 2, -c.t / 2, c.t, c.t); ctx.restore(); }
+        else ctx.drawImage(bola, c.x - c.t / 2, c.y - c.t / 2, c.t, c.t);
       }
+      ctx.globalAlpha = 1;
       if (fin) { cv.remove(); root.classList.remove('ventisca-on'); return; }
       requestAnimationFrame(tick);
     };
