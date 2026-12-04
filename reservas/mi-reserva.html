@@ -177,6 +177,8 @@
   }
 
   // ----- editar -----
+  // Horas que ese día no se ofrecen (ni tachadas): igual que CIERRES_FIJOS en functions/api/reservas/_comun.js
+  var FUERA = { '2026-12-31': ['23:00','23:15'] };
   var cerradas = {}, cargando = {};
   function pedirCerradas(fe){
     if (cerradas[fe] || cargando[fe]) return;
@@ -191,7 +193,8 @@
     var cer = cerradas[fecha.value] || []; pedirCerradas(fecha.value);
     ['mediodia','noche'].forEach(function(tt){
       var libres = 0;
-      $('h-' + tt).innerHTML = datos.horas[tt].map(function(h){
+      var fuera = (FUERA[fecha.value] || []).filter(function(h){ return h !== R.hora || fecha.value !== R.fecha; });
+      $('h-' + tt).innerHTML = datos.horas[tt].filter(function(h){ return fuera.indexOf(h) < 0; }).map(function(h){
         var suya = fecha.value === R.fecha && h === R.hora; // su hora actual sigue valiendo aunque se haya cerrado
         var no = (esHoy && h <= ahora) || (cer.indexOf(h) >= 0 && !suya);
         if (no && st.hora === h) st.hora = null;
