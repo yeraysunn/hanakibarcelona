@@ -16,7 +16,7 @@ const TITULOS = { nueva: '🍣 <b>Nueva reserva</b>', modificada: '✏️ <b>Res
 export function textoReserva(r, tipo = 'nueva', antes = null) {
   const extras = [r.trona ? 'trona' : '', r.carrito ? 'carrito' : '', r.cumple ? 'cumpleaños' : ''].filter(Boolean);
   let msg = (TITULOS[tipo] || TITULOS.nueva) + '\n\n';
-  if (EVENTOS[r.fecha]) {
+  if (EVENTOS[r.fecha] && String(r.hora) >= '20:00') { // el evento es la cena; el mediodía del 31 es normal
     msg += EVENTOS[r.fecha] + '\n';
     const c = String(r.comentarios || '');
     if (c.startsWith('MENÚ DE NOCHEVIEJA: SÍ')) msg += '✅ <b>QUIERE EL MENÚ DE NOCHEVIEJA</b>\n';

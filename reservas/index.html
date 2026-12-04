@@ -101,7 +101,7 @@
 
       <div class="campo" style="margin-bottom:8px"><label><i>2</i>HORA</label>
         <div class="turno">MEDIODÍA</div><div class="horas" id="h-mediodia"></div>
-        <div class="turno">NOCHE</div><div class="horas" id="h-noche"></div>
+        <div class="turno" id="turno-noche">NOCHE</div><div class="horas" id="h-noche"></div>
       </div>
 
       <div class="campo" style="margin-top:14px"><label><i>3</i>PERSONAS</label>
@@ -193,11 +193,16 @@
   }
   pintarHoras();
   fecha.addEventListener('change', pintarHoras);
-  var verNv = function(){ $('nvmenu').hidden = fecha.value !== '2026-12-31'; };
+  // Nochevieja: el 31 a mediodía es una reserva normal; desde las 20:00 (turno de noche) se pregunta por el menú
+  var esNv = function(){ return fecha.value === '2026-12-31' && !!st.hora && st.hora >= '20:00'; };
+  var verNv = function(){
+    $('nvmenu').hidden = !esNv();
+    $('turno-noche').innerHTML = fecha.value === '2026-12-31' ? 'NOCHE <span style="color:#D9B46A">· NOCHEVIEJA: MENÚ CON COTILLÓN, UVAS Y CAVA</span>' : 'NOCHE';
+  };
   fecha.addEventListener('change', verNv); verNv();
   document.querySelector('.campo').parentNode.addEventListener('click', function(e){
     var b = e.target.closest('button[data-h]'); if (!b || b.disabled) return;
-    st.hora = b.dataset.h; pintarHoras();
+    st.hora = b.dataset.h; pintarHoras(); verNv();
   });
 
   function pintarPers(){
@@ -234,7 +239,7 @@
     if (st.adultos + st.ninos < 1) return fallo('Indica cuántas personas venís.');
     if (!f.nombre.value.trim()) return fallo('Escribe tu nombre.');
     if (!f.telefono.value.trim()) return fallo('Escribe tu teléfono.');
-    var nv = fecha.value === '2026-12-31', mnv = f.querySelector('input[name=menu_nv]:checked');
+    var nv = esNv(), mnv = f.querySelector('input[name=menu_nv]:checked');
     if (nv && !mnv) return fallo('Dinos si queréis el menú de Nochevieja.');
     if (!f.privacidad.checked) return fallo('Tienes que aceptar la política de privacidad.');
     var d = { menu_nv: nv && mnv ? mnv.value : undefined, fecha: fecha.value, hora: st.hora, adultos: st.adultos, ninos: st.ninos, bebes: st.bebes,
