@@ -40,6 +40,25 @@
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
   }
 
+  /* ── Cartel de Nochevieja: en pantalla ancha va en el hueco junto a «LÍMITES.»; si ahí tocaría el título, se apila sobre la tarjeta ── */
+  const cartel = document.querySelector('.hero__side .nv-cartel');
+  if (cartel) {
+    const lineas = [...document.querySelectorAll('.hero__t .ln > span')];
+    const ajustar = () => {
+      root.classList.remove('nv-apilado');
+      if (innerWidth < 1440) return;
+      const c = cartel.getBoundingClientRect();
+      const toca = lineas.some((l) => { // caja de las letras (con un Range), sin contar la animación de entrada
+        const g = document.createRange(); g.selectNodeContents(l);
+        const r = g.getBoundingClientRect(), dy = new DOMMatrixReadOnly(getComputedStyle(l).transform).m42 || 0;
+        const top = r.top - dy + r.height * 0.13, bot = r.bottom - dy - r.height * 0.16; // solo la altura de las mayúsculas
+        return c.left < r.right + 4 && c.right > r.left && c.top < bot && c.bottom > top; });
+      if (toca) root.classList.add('nv-apilado');
+    };
+    ajustar(); addEventListener('load', ajustar); setTimeout(ajustar, 1500); setTimeout(ajustar, 4000); document.fonts && document.fonts.ready.then(ajustar);
+    let ra; addEventListener('resize', () => { clearTimeout(ra); ra = setTimeout(ajustar, 120); });
+  }
+
   /* ── Papá Noel en trineo: cruza la portada una vez al entrar ── */
   // modo 'intro': pasa rápido por la pantalla de entrada, bajo la palabra HANAKI; 'portada': cruza la cabecera
   const trineo = (modo) => {
