@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="estilo.css">
 <script src="config.js"></script>
 <script src="vendor/qrcode.js"></script>
+<script src="iconos.js?v=20261206"></script>
+<script src="companeros.js?v=20261206"></script>
 <style>
 .misres{margin-top:26px}
 .misres h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:28px;color:var(--txt-hi);margin:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -36,16 +38,17 @@
 .sig__t{margin:0 0 30px;font-size:14.5px;line-height:1.4;color:var(--txt)}
 .sig__t b{color:var(--txt-hi)}
 .pista{position:relative;height:10px;border-radius:99px;background:rgba(10,10,10,.12)}
-.pista i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--rojo);transition:width 1.1s cubic-bezier(.2,.8,.2,1);min-width:10px}
-.pista img{position:absolute;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;box-shadow:0 6px 14px rgba(0,0,0,.3);transition:left 1.1s cubic-bezier(.2,.8,.2,1);animation:nigiri 2.4s ease-in-out infinite}
-.pista img.salta{animation:salto .9s cubic-bezier(.2,1.6,.4,1),nigiri 2.4s ease-in-out .9s infinite}
+.pista>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--rojo);transition:width 1.1s cubic-bezier(.2,.8,.2,1);min-width:10px}
+.pista__comp{position:absolute;top:50%;width:52px;height:52px;margin:-34px 0 0 -26px;transition:left 1.1s cubic-bezier(.2,.8,.2,1);animation:nigiri 2.4s ease-in-out infinite;z-index:1}
+.pista__comp.salta{animation:salto .9s cubic-bezier(.2,1.6,.4,1),nigiri 2.4s ease-in-out .9s infinite}
+.pista__regalo{position:absolute;right:-6px;top:50%;transform:translateY(-55%);font-size:24px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
 @keyframes nigiri{0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-4px) rotate(7deg)}}
 @keyframes salto{0%{transform:scale(1)}35%{transform:translateY(-22px) scale(1.3) rotate(-18deg)}100%{transform:scale(1) rotate(-7deg)}}
 .sig__pie{display:flex;justify-content:space-between;margin-top:20px;font:700 17px/1 var(--num);letter-spacing:.04em;color:var(--muted)}
 .tienda,.movs{margin-top:28px}
 .tienda h2,.movs h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:28px;color:var(--txt-hi);margin:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .tienda h2 small{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--oro)}
-.pr{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;border:1px solid var(--linea);background:var(--bg2);border-radius:16px;padding:15px 16px;margin-bottom:8px}
+.pr{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;border:1px solid var(--linea);background:var(--bg2);border-radius:16px;padding:15px 16px;margin-bottom:8px}
 .pr.ok{border-color:var(--rojo)}
 .pr.prox{opacity:.6}
 .pr__c b{display:block;color:var(--txt-hi);font-size:16px;font-weight:600}
@@ -62,7 +65,63 @@
 .movs li small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .movs li b{font:700 24px/1 var(--num);white-space:nowrap}
 .movs .mas{color:#5FB37A}.movs .menos{color:#E36B74}
-@media (prefers-reduced-motion:reduce){.pista img{animation:none}}
+/* ---------- el compañero ---------- */
+.comp{position:relative;display:inline-block;width:100%;height:100%;line-height:0;vertical-align:middle}
+.comp__fig{position:relative;display:block;width:100%;height:100%;z-index:1}
+.comp__fig img,.comp__fig svg{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.comp__rayos{position:absolute;inset:-22%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(242,182,50,.55) 0 9deg,transparent 9deg 30deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:girar 9s linear infinite;z-index:0}
+.comp__d{position:absolute;font-style:normal;line-height:1;color:#F2B632;text-shadow:0 0 6px rgba(242,182,50,.8);z-index:2;animation:brillo 1.8s ease-in-out infinite;font-size:14px}
+.comp__d.d1{top:-4%;right:2%}.comp__d.d2{bottom:8%;left:-4%;animation-delay:-.6s}.comp__d.d3{top:30%;right:-8%;animation-delay:-1.2s}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes brillo{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+.pr__comp{width:44px;height:44px;grid-row:1}
+.pr__comp .comp__d{font-size:10px}
+.c-hero__b .comp__d{font-size:22px}
+
+.t-pts{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.moneda{width:34px;height:34px;flex:none}
+.moneda .comp__d{display:none}
+.c-hero{display:flex;flex-direction:column;align-items:center;margin:6px 0 0}
+.c-hero__b{position:relative;width:138px;height:138px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-hero__b::before{content:"";position:absolute;left:18%;right:18%;bottom:2%;height:9%;border-radius:50%;background:rgba(10,10,10,.14);filter:blur(3px)}
+.c-hero__aura{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(242,182,50,.75),rgba(224,69,46,.45) 45%,transparent 70%);opacity:0;pointer-events:none}
+.c-hero__n{font:900 22px/1 var(--disp);text-transform:uppercase;color:var(--txt-hi);margin-top:6px}
+.c-hero__cambiar{margin-top:8px;background:none;border:1px solid var(--linea);border-radius:99px;padding:7px 14px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--txt);cursor:pointer}
+.c-hero__cambiar:hover{border-color:#0A0A0A;color:#0A0A0A}
+/* animaciones */
+.c-hero__b .comp{transition:transform .3s var(--ease)}
+.comp.salta{animation:saltito .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes saltito{0%{transform:none}35%{transform:translateY(-26px) scale(1.08,.94) rotate(-6deg)}70%{transform:translateY(0) scale(1.06,.92)}100%{transform:none}}
+.c-hero.power .c-hero__aura{animation:aura 1.9s ease-out}
+.c-hero.power .comp{animation:elevar 1.9s cubic-bezier(.2,.8,.2,1)}
+@keyframes aura{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}60%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+@keyframes elevar{0%{transform:none}30%{transform:translateY(-18px) scale(1.12)}70%{transform:translateY(-14px) scale(1.1)}100%{transform:none}}
+.comp.sale{animation:sale .38s ease-in forwards}
+.comp.entra{animation:entra .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes sale{to{transform:rotate(360deg) scale(0);opacity:0}}
+@keyframes entra{0%{transform:rotate(-200deg) scale(0);opacity:0}100%{transform:none;opacity:1}}
+.tarjeta.tiembla{animation:tiembla .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes tiembla{10%,90%{transform:translate(-1px,0)}20%,80%{transform:translate(3px,-1px)}30%,50%,70%{transform:translate(-5px,1px)}40%,60%{transform:translate(5px,0)}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;border-radius:inherit}
+.fx__flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#fff,rgba(255,255,255,.6) 40%,transparent 75%);opacity:0;animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.fx__mas{position:absolute;left:50%;top:26%;transform:translate(-50%,0);font:700 58px/1 var(--num);color:var(--rojo);text-shadow:0 3px 0 #0A0A0A22;white-space:nowrap;animation:mas 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes mas{0%{opacity:0;transform:translate(-50%,20px) scale(.5)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}70%{opacity:1;transform:translate(-50%,-26px) scale(1)}100%{opacity:0;transform:translate(-50%,-50px) scale(1)}}
+.fx__chispa{position:absolute;left:50%;top:30%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#F2B632;animation:chispa .9s ease-out forwards}
+@keyframes chispa{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+/* selector de compañero */
+.selector{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.72);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.selector__caja{width:100%;max-width:480px;max-height:92dvh;overflow:auto;background:#F3EFE8;color:#3A3733;border-radius:24px 24px 0 0;padding:24px 18px calc(18px + env(safe-area-inset-bottom));animation:subir .35s var(--ease)}
+@media(min-width:620px){.selector{align-items:center}.selector__caja{border-radius:24px}}
+@keyframes subir{from{transform:translateY(40px);opacity:0}}
+.selector h2{font:900 34px/.95 var(--disp);text-transform:uppercase;color:#0A0A0A;margin:0 0 6px}
+.selector p{margin:0 0 18px;font-size:14.5px;line-height:1.5}
+.selector__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.selector__grid button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#E7E1D6;border:2px solid transparent;border-radius:18px;padding:12px 4px 10px;cursor:pointer;color:#0A0A0A;font-size:12.5px;font-weight:600;line-height:1.2}
+.selector__grid button span.f{width:74px;height:74px}
+.selector__grid button[aria-pressed="true"]{border-color:var(--rojo);background:#fff}
+.selector .btn.sec{border-color:rgba(10,10,10,.3);color:#0A0A0A}
+@media (prefers-reduced-motion:reduce){.pista__comp,.pista__comp.salta,.comp,.comp *,.c-hero *,.fx *,.tarjeta,.selector__caja{animation:none!important;transition:none!important}}
 </style>
 <script src="/estadisticas.js" defer></script>
 </head>
@@ -82,16 +141,22 @@
     <article class="tarjeta" aria-label="Tarjeta de puntos">
       <div class="t-cab">
         <div class="t-marca"><img src="../assets/logo.png" alt=""><div><b>HANAKI</b><small>SUSHI · BARCELONA</small></div></div>
-        <div class="t-cont"><small>MIS PUNTOS</small><b id="cont">0</b></div>
+        <div class="t-cont"><small>MIS PUNTOS</small><div class="t-pts"><span class="moneda" id="moneda"></span><b id="cont">0</b></div></div>
+      </div>
+      <div class="c-hero" id="c-hero">
+        <button type="button" class="c-hero__b" id="c-hero-b" aria-label="Tu compañero (tócalo)"><span class="c-hero__aura"></span><span id="c-hero-fig" style="display:block;width:100%;height:100%"></span></button>
+        <div class="c-hero__n" id="c-nombre"></div>
+        <button type="button" class="c-hero__cambiar" id="c-cambiar">Cambiar de compañero</button>
       </div>
       <div class="sig" id="sig">
         <p class="sig__t" id="sig-t"></p>
-        <div class="pista"><i id="sig-barra"></i><img id="sig-nigiri" src="sello.png" alt=""></div>
+        <div class="pista"><i id="sig-barra"></i><span id="sig-nigiri" class="pista__comp"></span><span class="pista__regalo" aria-hidden="true">🎁</span></div>
         <div class="sig__pie"><span id="sig-de">0</span><span id="sig-a"></span></div>
       </div>
       <div class="listo" id="listo" hidden><b id="listo-t">¡Ya puedes canjear!</b>Enseña esta tarjeta al personal para canjear tus puntos.</div>
       <div class="qr"><div id="qr"></div><span id="codigo">······</span></div>
       <div class="t-nombre" id="nombre"></div>
+      <div class="fx" id="fx" aria-hidden="true"></div>
     </article>
 
     <section class="tienda" aria-labelledby="ti-t">
@@ -119,6 +184,14 @@
     </div>
   </section>
 </main>
+<div class="selector" id="selector" hidden role="dialog" aria-modal="true" aria-labelledby="sel-t">
+  <div class="selector__caja">
+    <h2 id="sel-t">Elige tu compañero</h2>
+    <p>Te acompañará hasta cada premio: cuanto más cerca estés, más contento se pone. Puedes cambiarlo cuando quieras.</p>
+    <div class="selector__grid" id="sel-grid"></div>
+    <button type="button" class="btn sec" id="sel-cerrar">AHORA NO</button>
+  </div>
+</div>
 <script>
 (function(){
   var C = window.HK_FID;
@@ -162,13 +235,94 @@
     (function paso(t){ var p = Math.min(1, (t - t0) / D); p = 1 - Math.pow(1 - p, 3); el.textContent = num(desde + (hasta - desde) * p); if (p < 1) animId = requestAnimationFrame(paso); })(t0);
   }
 
+  // ---------- el compañero ----------
+  var QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Por tarjeta (en un mismo móvil puede haber más de una)
+  var LS = { icono: 'hk-fid-icono:' + token, visto: 'hk-fid-icono-visto:' + token, ultimos: 'hk-fid-ultimos' };
+  function lsLeer(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsPoner(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  var eligioEn = 0, miComp = lsLeer(LS.icono) || null, miCara = 'normal', pintado = {};
+  function compId(){ return HK_COMP.buscar(miComp || HK_COMP.porDefecto()).id; }
+  // Solo repinta una pieza si cambia (así no se reinician las animaciones cada 6 s)
+  function poner(id, html){ if (pintado[id] === html) return false; pintado[id] = html; document.getElementById(id).innerHTML = html; return true; }
+  function pintarComp(){
+    var id = compId(), c = HK_COMP.buscar(id);
+    poner('c-hero-fig', HK_COMP.html(id, miCara));
+    poner('moneda', HK_COMP.html(id, miCara));
+    poner('sig-nigiri', HK_COMP.html(id, miCara));
+    document.getElementById('c-nombre').textContent = c.nombre;
+  }
+  function reanimar(el, clase){ if (QUIETO || !el) return; el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); }
+  function temblar(){ reanimar(document.querySelector('.tarjeta'), 'tiembla'); }
+  function figHero(){ return document.querySelector('#c-hero-fig .comp'); }
+  // Impacto: destello, «+X», la tarjeta tiembla (el contador sube en contar())
+  function impacto(mas){
+    if (QUIETO) return;
+    var fx = document.getElementById('fx');
+    fx.innerHTML = '<div class="fx__flash"></div><div class="fx__mas">+' + num(mas) + '</div>' +
+      Array.from({ length: 12 }, function(_, i){ var a = i / 12 * Math.PI * 2, r = 90 + (i % 3) * 30; return '<i class="fx__chispa" style="--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r) + 'px;animation-delay:' + (i % 4) * 40 + 'ms"></i>'; }).join('');
+    temblar(); reanimar(figHero(), 'salta');
+    setTimeout(function(){ fx.innerHTML = ''; }, 1800);
+  }
+  // Power-up: aura, el compañero se eleva y la tarjeta tiembla
+  function powerUp(){
+    if (QUIETO) return;
+    var h = document.getElementById('c-hero');
+    reanimar(h, 'power'); setTimeout(temblar, 500);
+    setTimeout(function(){ h.classList.remove('power'); }, 2000);
+  }
+  // Transformación al cambiar: gira y desaparece, destello, aparece el nuevo
+  function transformar(nuevo){
+    var viejo = figHero();
+    function cambiar(){
+      miComp = nuevo; if (ultima) pintar(ultima); else pintarComp();
+      if (!QUIETO) { var fx = document.getElementById('fx'); fx.innerHTML = '<div class="fx__flash"></div>'; setTimeout(function(){ fx.innerHTML = ''; }, 800); reanimar(figHero(), 'entra'); }
+    }
+    if (QUIETO || !viejo) return cambiar();
+    viejo.classList.add('sale'); setTimeout(cambiar, 380);
+  }
+  // Guarda la elección en la base de datos (y en el móvil, por si falla la red)
+  function guardarComp(id){
+    lsPoner(LS.icono, id); lsPoner(LS.visto, '1'); eligioEn = Date.now();
+    return fetch('/api/fidelidad/icono', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: token, icono: id }) }).catch(function(){});
+  }
+  // Selector
+  var sel = document.getElementById('selector');
+  function abrirSelector(){
+    var actual = compId();
+    document.getElementById('sel-grid').innerHTML = HK_COMP.lista().map(function(c){
+      return '<button type="button" data-id="' + esc(c.id) + '" aria-pressed="' + (c.id === actual) + '"><span class="f">' + HK_COMP.html(c.id, 'normal') + '</span>' + esc(c.nombre) + '</button>';
+    }).join('');
+    sel.hidden = false; document.body.style.overflow = 'hidden';
+    var b = sel.querySelector('[aria-pressed="true"]'); if (b) b.focus();
+  }
+  function cerrarSelector(){ sel.hidden = true; document.body.style.overflow = ''; lsPoner(LS.visto, '1'); }
+  document.getElementById('sel-grid').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-id]'); if (!b) return;
+    var id = b.getAttribute('data-id'), antes = compId();
+    cerrarSelector(); guardarComp(id); if (ultima) ultima.icono = id;
+    if (id !== antes || !miComp) transformar(id);
+  });
+  document.getElementById('sel-cerrar').onclick = cerrarSelector;
+  sel.addEventListener('click', function(e){ if (e.target === sel) cerrarSelector(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sel.hidden) cerrarSelector(); });
+  document.getElementById('c-cambiar').onclick = abrirSelector;
+  // Salto al tocarlo
+  document.getElementById('c-hero-b').onclick = function(){ reanimar(figHero(), 'salta'); if (navigator.vibrate) navigator.vibrate(15); };
+  var primeraVez = true;
+
   function pintar(t){
     estado.hidden = true; document.getElementById('vista').hidden = false;
     document.getElementById('codigo').textContent = t.codigo;
     document.getElementById('nombre').textContent = t.nombre.toUpperCase();
     ultima = t;
-    var subio = previo != null && t.puntos > previo;
+    if (previo == null) { var u = (lsLeer(LS.ultimos) || '').split(':'); if (u[0] === token && /^\d+$/.test(u[1])) previo = Number(u[1]); }
+    var subio = previo != null && t.puntos > previo, ganados = subio ? t.puntos - previo : 0;
     contar(previo == null ? t.puntos : previo, t.puntos);
+    lsPoner(LS.ultimos, token + ':' + t.puntos);
+    // Compañero: manda el de la base de datos; si allí no hay y en el móvil sí (falló la red), se vuelve a guardar
+    if (t.icono && Date.now() - eligioEn > 15000) { miComp = t.icono; lsPoner(LS.icono, t.icono); }
+    else if (miComp && primeraVez) guardarComp(miComp);
 
     // Camino hasta el siguiente premio: el nigiri avanza por la barra
     var conPrecio = t.premios.filter(function(p){ return p.puntos != null; });
@@ -183,21 +337,30 @@
       document.getElementById('sig-t').innerHTML = sig ? 'Te faltan <b>' + num(sig.faltan) + '</b> puntos para <b>' + esc(sig.nombre) + '</b>' : '¡Tienes puntos para <b>todo</b> lo de la tienda!';
       document.getElementById('sig-de').textContent = num(base); document.getElementById('sig-a').textContent = num(meta.puntos);
       document.getElementById('sig-barra').style.width = (pct * 100).toFixed(1) + '%';
-      var ng = document.getElementById('sig-nigiri'); ng.style.left = (pct * 100).toFixed(1) + '%';
+      var ng = document.getElementById('sig-nigiri'); ng.style.left = 'calc(' + (pct * 100).toFixed(1) + '% - ' + (pct * 14).toFixed(1) + 'px)';
       if (subio) { ng.classList.remove('salta'); ng.offsetWidth; ng.classList.add('salta'); }
     }
+    var cara = listos.length ? 'super' : (sig && conPrecio.length && pct >= 0.75 ? 'contento' : 'normal');
+    var eraSuper = miCara === 'super';
+    miCara = cara; pintarComp();
+    if (subio) setTimeout(function(){ impacto(ganados); }, primeraVez ? 350 : 0);
+    if (cara === 'super' && (primeraVez || !eraSuper)) setTimeout(powerUp, subio ? 1500 : 450);
+    if (primeraVez && !t.icono && !miComp && !lsLeer(LS.visto)) setTimeout(abrirSelector, 700);
+    primeraVez = false;
     document.getElementById('listo').hidden = !listos.length;
     if (listos.length) document.getElementById('listo-t').textContent = listos.length === 1 ? '¡Ya puedes canjear ' + listos[0].nombre.toLowerCase() + '!' : '¡Ya puedes canjear ' + listos.length + ' premios!';
 
     // Tienda
     document.getElementById('ti-regla').textContent = 'Cada ' + t.regla.euros + ' € = ' + num(t.regla.puntos) + ' puntos';
-    document.getElementById('ti-lista').innerHTML = t.premios.length ? t.premios.map(function(p){
-      if (p.variable) return '<div class="pr var"><div class="pr__c"><b>' + esc(p.nombre) + '</b>' + (p.descripcion ? '<small>' + esc(p.descripcion) + '</small>' : '') + '</div><em>Según cuál elijas</em></div>';
+    var cid = compId();
+    poner('ti-lista', t.premios.length ? t.premios.map(function(p){
+      var fig = '<span class="pr__comp">' + HK_COMP.html(cid, p.listo ? 'super' : 'normal') + '</span>';
+      if (p.variable) return '<div class="pr var">' + fig + '<div class="pr__c"><b>' + esc(p.nombre) + '</b>' + (p.descripcion ? '<small>' + esc(p.descripcion) + '</small>' : '') + '</div><em>Según cuál elijas</em></div>';
       var prox = p.puntos == null, pc = prox ? 0 : Math.min(100, t.puntos / p.puntos * 100);
-      return '<div class="pr' + (p.listo ? ' ok' : '') + (prox ? ' prox' : '') + '"><div class="pr__c"><b>' + esc(p.nombre) + '</b>' + (p.descripcion ? '<small>' + esc(p.descripcion) + '</small>' : '') + '</div>' +
+      return '<div class="pr' + (p.listo ? ' ok' : '') + (prox ? ' prox' : '') + '">' + fig + '<div class="pr__c"><b>' + esc(p.nombre) + '</b>' + (p.descripcion ? '<small>' + esc(p.descripcion) + '</small>' : '') + '</div>' +
         '<em>' + (prox ? 'Próximamente' : num(p.puntos)) + '</em>' +
         (prox ? '' : '<div class="pr__b"><i style="width:' + pc.toFixed(1) + '%"></i></div><span class="pr__e">' + (p.listo ? '¡Ya puedes canjearlo!' : 'Te faltan ' + num(p.faltan)) + '</span>') + '</div>';
-    }).join('') : '<div class="mr-vacio">Pronto tendrás aquí los premios.</div>';
+    }).join('') : '<div class="mr-vacio">Pronto tendrás aquí los premios.</div>');
 
     // Últimos movimientos
     var mv = t.movimientos || [];

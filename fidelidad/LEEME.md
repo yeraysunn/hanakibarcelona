@@ -54,3 +54,13 @@ Panel → pestaña **CARTA** (`/admin/carta.html`): marcar un plato como **agota
 ## Estadísticas
 
 Panel → pestaña **ESTADÍSTICAS** (`/admin/estadisticas.html`): visitantes por día, de dónde llegan (Google, Instagram, TikTok…), páginas más vistas, clics en Llamar / WhatsApp / Cómo llegar / Reservar y reservas online. No usa cookies ni guarda IPs (script `/estadisticas.js`, datos en la tabla `visitas`). Para saber qué publicación de Instagram trae gente, añade `?utm_source=instagram` al enlace de la bio.
+
+## Compañeros de la tarjeta
+
+Cada cliente elige un compañero que le acompaña en la tarjeta. La primera vez que abre la tarjeta (también los socios que ya la tenían) se le abre el selector; luego lo cambia con «Cambiar de compañero». Se guarda en `socios.icono` (columna que se crea sola) con `POST /api/fidelidad/icono`, y también en el móvil por si falla la red. No cambia el enlace ni el icono de la pantalla de inicio.
+
+- **Caras:** normal (lejos del premio), contento (75 % o más del camino al siguiente premio) y súper (ya tiene un premio para canjear, con rayos y destellos).
+- **Dónde sale:** en grande arriba de la tarjeta, como moneda junto a los puntos, avanzando por la barra hacia el 🎁 y en cada premio de la tienda (súper si ya lo tiene).
+- **Animaciones:** impacto al abrir con más puntos que la última vez (destello, «+X», temblor y contador), power-up cuando hay un premio listo, salto al tocarlo y transformación al cambiarlo. Con «reducir movimiento» activado en el móvil no se anima nada.
+- **Añadir uno con imagen:** subir `companeros/<id>-normal.webp`, `-contento.webp` y `-super.webp` (o solo `<id>.webp` para las tres caras), cuadradas y con fondo transparente, y añadir una línea en `companeros.js`.
+- **Añadir uno dibujado en código:** una entrada en `iconos.js` con su dibujo SVG para cada cara.

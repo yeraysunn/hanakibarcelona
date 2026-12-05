@@ -39,6 +39,13 @@ export function tipoDe(v) {
   return t;
 }
 
+// Id de un compañero de la tarjeta (los de fidelidad/iconos.js y fidelidad/companeros.js): letras, números y guiones
+export function iconoValido(v) {
+  const id = String(v || '').trim().toLowerCase();
+  if (!/^[a-z0-9-]{1,32}$/.test(id)) throw new HttpError(400, 'Compañero no válido.');
+  return id;
+}
+
 export function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
@@ -78,6 +85,7 @@ export async function esquema(DB) {
 
   // ----- puntos -----
   if (!socios.has('puntos')) await anadir('ALTER TABLE socios ADD COLUMN puntos INTEGER');               // NULL = aún con sellos sin convertir
+  if (!socios.has('icono')) await anadir('ALTER TABLE socios ADD COLUMN icono TEXT');                    // compañero elegido (NULL = aún no ha elegido)
   if (!socios.has('puntos_totales')) await anadir('ALTER TABLE socios ADD COLUMN puntos_totales INTEGER NOT NULL DEFAULT 0');
   for (const [c, tipo] of [['puntos', 'INTEGER'], ['importe', 'REAL'], ['premio_id', 'INTEGER'], ['nota', 'TEXT']]) {
     if (!movs.has(c)) await anadir(`ALTER TABLE movimientos ADD COLUMN ${c} ${tipo}`);
@@ -157,6 +165,7 @@ export function tarjetaPublica(s, premios = [], movimientos = []) {
   return {
     nombre: s.nombre,
     codigo: s.codigo,
+    icono: s.icono || null,
     puntos: saldo,
     puntosTotales: s.puntos_totales || 0,
     regla: reglaPuntos(),
