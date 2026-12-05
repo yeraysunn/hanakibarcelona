@@ -51,6 +51,14 @@ h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:26
 .rk .barra i{display:block;height:100%;background:var(--oro);border-radius:3px}
 .vacio{border:1px dashed var(--linea);padding:20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
 .nota-priv{font-size:12.5px;line-height:1.6;color:var(--muted);border-top:1px solid var(--linea);padding-top:16px}
+.lv{display:flex;flex-direction:column;border-top:1px solid var(--linea)}
+.lv .v{display:grid;grid-template-columns:92px 1fr;gap:3px 14px;padding:12px 2px;border-bottom:1px solid var(--linea);font-size:14px}
+.lv .v time{grid-row:span 3;color:var(--txt-hi);font-variant-numeric:tabular-nums;line-height:1.3}
+.lv .v time b{display:block;font-family:var(--disp);font-weight:900;font-size:26px;line-height:1}
+.lv .v .o{color:var(--txt-hi)}.lv .v .o small{color:var(--muted);font-size:12.5px}
+.lv .v .pg{color:var(--muted);font-size:13px;line-height:1.45}
+.lv .v .ac{display:flex;flex-wrap:wrap;gap:5px}.lv .v .ac span{font-size:11.5px;border:1px solid var(--oro);color:var(--oro);padding:3px 8px;border-radius:99px}
+.lv-mas{margin-top:12px;background:none;border:1px solid var(--linea);color:var(--txt);padding:11px 16px;font-size:11px;font-weight:600;letter-spacing:.16em;cursor:pointer;width:100%}
 </style>
 </head>
 <body>
@@ -72,6 +80,20 @@ h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:26
       <div class="ejes" id="ejes"></div>
     </div>
 
+    <div class="bloque">
+      <h2>A qué hora entran</h2>
+      <p class="sub">Páginas vistas según la hora del día (hora de España), sumando todo el periodo.</p>
+      <div class="graf" id="grafHoras" role="img"></div>
+      <div class="ejes"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+    </div>
+
+    <div class="bloque">
+      <h2>Últimas visitas</h2>
+      <p class="sub" id="lvSub">Cada persona que entra, con el día y la hora, de dónde viene, qué páginas mira y qué botones pulsa.</p>
+      <div class="lv" id="lv"></div>
+      <button type="button" class="lv-mas" id="lvMas" hidden>VER MÁS</button>
+    </div>
+
     <div class="dos bloque">
       <div><h2>De dónde vienen</h2><p class="sub">Entradas a la web según su origen.</p><div class="rank" id="origenes"></div></div>
       <div><h2>Qué hacen</h2><p class="sub">Clics en los botones importantes.</p><div class="rank" id="eventos"></div></div>
@@ -91,7 +113,9 @@ h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:26
   try { dias = +localStorage.getItem('hk_est_dias') || 30; } catch(e){}
   var NOM_ORIGEN = { directo: 'Directo / app / QR', google: 'Google', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', bing: 'Bing', thefork: 'TheFork', eltenedor: 'TheFork', tripadvisor: 'Tripadvisor' };
   var NOM_EVENTO = { llamar: 'Pulsan «Llamar»', whatsapp: 'Abren WhatsApp', como_llegar: 'Piden «Cómo llegar»', reservar: 'Van a reservar', reserva: 'Reservas enviadas', tarjeta: 'Van a la tarjeta', instagram: 'Van a Instagram' };
-  var NOM_PAGINA = { '/': 'Portada', '/carta': 'Carta', '/ubicacion': 'Ubicación', '/legal': 'Legal', '/reservas/': 'Reservar', '/fidelidad/': 'Tarjeta: alta', '/fidelidad/tarjeta': 'Tarjeta: ver mi tarjeta' };
+  var NOM_PAGINA = { '/': 'Portada', '/carta': 'Carta', '/ubicacion': 'Ubicación', '/legal': 'Legal', '/reservas/': 'Reservar', '/fidelidad/': 'Tarjeta: alta', '/fidelidad/tarjeta': 'Tarjeta: ver mi tarjeta', '/reservas/mi-reserva': 'Ver mi reserva' };
+  var NOM_DISP = { movil: 'Móvil', ordenador: 'Ordenador', tablet: 'Tablet' };
+  var NOM_ACC = { llamar: 'Llamó', whatsapp: 'WhatsApp', como_llegar: 'Cómo llegar', reservar: 'Fue a reservar', reserva: 'RESERVÓ', tarjeta: 'Tarjeta', carta: 'Carta', instagram: 'Instagram' };
   var DSEM = ['dom','lun','mar','mié','jue','vie','sáb'];
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -152,7 +176,40 @@ h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:26
     ranking($('eventos'), j.eventos.map(function(o){ return [T(NOM_EVENTO[o.tipo] || o.tipo), o.n]; }), 'Aún no hay clics registrados.');
     ranking($('paginas'), j.paginas.map(function(o){ return [T(NOM_PAGINA[o.ruta] || o.ruta), o.n]; }), 'Aún no hay datos.');
     ranking($('reservas'), [['Llegaron', j.reservas.llegaron], ['No vinieron', j.reservas.no_vinieron], ['Canceladas', j.reservas.canceladas]].filter(function(x){ return x[1]; }).map(function(x){ return [T(x[0]), x[1]]; }).concat(t.reservas ? [[T('Total recibidas'), t.reservas]] : []), 'Sin reservas online en este periodo.');
+    // Por horas (0–23)
+    var porHora = []; for (var h = 0; h < 24; h++) porHora.push(0);
+    (j.horas || []).forEach(function(x){ porHora[x.hora] = x.n; });
+    var maxH = Math.max.apply(null, porHora) || 1;
+    $('grafHoras').innerHTML = '<span class="max">' + fmt(maxH) + '</span>' + porHora.map(function(n, h){
+      return '<div class="col" tabindex="0"><i style="height:' + (n / maxH * 100) + '%"></i><span class="tip">' + T('De {a} a {b} h · {n} páginas', { a: h, b: h + 1, n: fmt(n) }) + '</span></div>';
+    }).join('');
+    cargarUltimas();
   }
+
+  // Últimas visitas: una fila por persona y día
+  var lvTodas = [], lvVer = 25;
+  async function cargarUltimas(){
+    var r = await fetch('/api/estadisticas/admin/ultimas?dias=' + dias, { cache: 'no-store' });
+    var j = await r.json().catch(function(){ return {}; });
+    if (!r.ok) return;
+    lvTodas = j.visitas || []; lvVer = 25; pintarUltimas();
+  }
+  function pintarUltimas(){
+    if (!lvTodas.length) { $('lv').innerHTML = '<div class="vacio">' + T('Aún no hay visitas en este periodo.') + '</div>'; $('lvMas').hidden = true; return; }
+    var dd = function(n){ return String(n).padStart(2, '0'); };
+    $('lv').innerHTML = lvTodas.slice(0, lvVer).map(function(v){
+      var hora = v.minuto != null ? dd(v.hora) + ':' + dd(v.minuto) : dd(v.hora) + ' h';
+      var hasta = v.ultMin != null && (v.ultHora !== v.hora || v.ultMin !== v.minuto) ? ' → ' + dd(v.ultHora) + ':' + dd(v.ultMin) : '';
+      var pags = v.paginas.map(function(p){ return T(NOM_PAGINA[p] || p); });
+      return '<div class="v"><time>' + corto(v.dia) + '<b>' + hora + '</b>' + (hasta ? '<small style="color:var(--muted);font-size:12px">' + T('hasta') + ' ' + hasta.slice(3) + '</small>' : '') + '</time>'
+        + '<div class="o">' + esc(T(NOM_ORIGEN[v.origen] || (v.origen === 'interno' ? 'Desde la propia web' : v.origen))) + ' <small>· ' + esc(T(NOM_DISP[v.dispositivo] || v.dispositivo || '')) + (v.pais ? ' · ' + esc(v.pais) : '') + '</small></div>'
+        + '<div class="pg">' + (pags.length ? esc(pags.join(' → ')) : T('Sin páginas vistas')) + '</div>'
+        + (v.acciones.length ? '<div class="ac">' + v.acciones.map(function(a){ return '<span>' + esc(T(NOM_ACC[a] || a)) + '</span>'; }).join('') + '</div>' : '')
+        + '</div>';
+    }).join('');
+    $('lvMas').hidden = lvTodas.length <= lvVer;
+  }
+  $('lvMas').onclick = function(){ lvVer += 25; pintarUltimas(); };
 
   document.querySelector('.rango').addEventListener('click', function(e){
     var b = e.target.closest('button[data-d]'); if (!b) return;

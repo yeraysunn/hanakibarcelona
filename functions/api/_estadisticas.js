@@ -18,6 +18,8 @@ export async function tablaVisitas(DB) {
       visitante TEXT)`),
     DB.prepare('CREATE INDEX IF NOT EXISTS idx_vis_dia ON visitas(dia, tipo)'),
   ]);
+  // Minuto de la visita (añadido el 4-12-2026; las visitas de antes solo tienen la hora)
+  try { await DB.prepare('ALTER TABLE visitas ADD COLUMN minuto INTEGER').run(); } catch { /* ya existe */ }
   lista = true;
 }
 

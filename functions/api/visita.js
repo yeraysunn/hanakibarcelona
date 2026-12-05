@@ -17,7 +17,7 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
     ruta = ruta.replace(/\.html$/, '').replace(/\/index$/, '/');
 
     const ahora = new Date();
-    const partes = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
+    const partes = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
       .formatToParts(ahora).map((p) => [p.type, p.value]));
     const dia = `${partes.year}-${partes.month}-${partes.day}`;
     const ip = request.headers.get('cf-connecting-ip') || '';
@@ -28,8 +28,8 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
     const DB = db(env);
     waitUntil((async () => {
       await tablaVisitas(DB);
-      await DB.prepare('INSERT INTO visitas (dia, hora, tipo, ruta, origen, dispositivo, pais, visitante) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(dia, Number(partes.hour), tipo, ruta, origen, dispositivoDe(ua), (request.cf && request.cf.country) || null, visitante).run();
+      await DB.prepare('INSERT INTO visitas (dia, hora, minuto, tipo, ruta, origen, dispositivo, pais, visitante) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(dia, Number(partes.hour), Number(partes.minute), tipo, ruta, origen, dispositivoDe(ua), (request.cf && request.cf.country) || null, visitante).run();
     })().catch((e) => console.error('visita', e)));
   } catch (e) { /* una visita mal formada no importa */ }
   return vacio();
