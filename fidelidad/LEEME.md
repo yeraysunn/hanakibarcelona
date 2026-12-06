@@ -64,3 +64,7 @@ Cada cliente elige un compañero que le acompaña en la tarjeta. La primera vez 
 - **Animaciones:** impacto al abrir con más puntos que la última vez (destello, «+X», temblor y contador), power-up cuando hay un premio listo, salto al tocarlo y transformación al cambiarlo. Con «reducir movimiento» activado en el móvil no se anima nada.
 - **Añadir uno con imagen:** subir `companeros/<id>-normal.webp`, `-contento.webp` y `-super.webp` (o solo `<id>.webp` para las tres caras), cuadradas y con fondo transparente, y añadir una línea en `companeros.js`.
 - **Añadir uno dibujado en código:** una entrada en `iconos.js` con su dibujo SVG para cada cara.
+- **Se desbloquean con visitas** (una visita = una cuenta con puntos): `DESBLOQUEO` en `functions/api/fidelidad/_extras.js`. Los que no salen ahí están libres desde el principio.
+- **Niveles** por puntos ganados en total (`NIVELES`): 2 cojín (10.000), 3 medalla (25.000), 4 capa (50.000), 5 aura de oro (100.000).
+- **Logros** (`LOGROS`): sección «Mis logros» y celebración al abrir la tarjeta cuando hay uno nuevo.
+- **Avisos en el móvil:** botón «Activar» en la tarjeta. Se avisa al sumar puntos (y si hay premio, compañero, nivel o logro nuevo). Claves creadas solas (tabla `ajustes_fid`, clave `vapid`), suscripciones en `push_subs`, `fidelidad/sw.js` solo muestra avisos (no guarda caché). En iPhone solo con la tarjeta en la pantalla de inicio (iOS 16.4+).
