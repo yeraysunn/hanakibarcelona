@@ -2,6 +2,7 @@
 // Para añadir uno: sube las imágenes a fidelidad/companeros/ y añade UNA línea aquí.
 //   · Con 3 caras:  { id: 'panda', nombre: 'Panda', caras: 3 }  → panda-normal.webp, panda-contento.webp, panda-super.webp
 //   · Con 1 imagen: { id: 'zorro', nombre: 'Zorro', caras: 1 }  → zorro.webp (la misma para las tres caras)
+//   · Opcional: grande: true (se ve más grande) · sinAccesorios: true (sin cojín, medalla, capa ni aura de nivel)
 // El id: minúsculas, números y guiones. Imágenes cuadradas con fondo transparente (unos 320×320 px).
 window.HK_COMPANEROS = [
   { id: 'nigiri', nombre: 'Nigiri', caras: 3 },
@@ -12,7 +13,7 @@ window.HK_COMPANEROS = [
   { id: 'pulpo',  nombre: 'Pulpito', caras: 3 },
   { id: 'shiba',  nombre: 'Shiba', caras: 3 },
   // Exclusivos: solo los ve quien tenga su email en EXCLUSIVOS (functions/api/fidelidad/_extras.js)
-  { id: 'yeray',  nombre: 'Pain', caras: 1, exclusivo: true },
+  { id: 'yeray',  nombre: 'Pain', caras: 1, exclusivo: true, grande: true, sinAccesorios: true },
 ];
 
 // ---- Todo junto: compañeros con imagen + dibujados en código (iconos.js) ----
@@ -53,8 +54,9 @@ window.HK_COMP = (function () {
     if (c.svg) dentro = c.svg.dibujo(cara);
     else dentro = '<img src="companeros/' + c.id + (c.img.caras === 1 ? '' : '-' + cara) + '.webp?v=' + V + '" alt="" draggable="false" decoding="async">';
     var extra = cara === 'super' ? '<i class="comp__rayos"></i><i class="comp__d d1">✦</i><i class="comp__d d2">✦</i><i class="comp__d d3">✦</i>' : '';
-    var acc = op.nivel ? accesorios(op.nivel) : { detras: '', delante: '' };
-    return '<span class="comp comp--' + cara + (op.nivel ? ' comp--nv' + op.nivel : '') + (op.bloqueado ? ' comp--bloq' : '') + (clase ? ' ' + clase : '') + '" data-comp="' + c.id + '">' + extra + acc.detras + '<span class="comp__fig">' + dentro + '</span>' + acc.delante + '</span>';
+    var conAcc = op.nivel && !(c.img && c.img.sinAccesorios);
+    var acc = conAcc ? accesorios(op.nivel) : { detras: '', delante: '' };
+    return '<span class="comp comp--' + cara + (conAcc ? ' comp--nv' + op.nivel : '') + (c.img && c.img.grande ? ' comp--grande' : '') + (op.bloqueado ? ' comp--bloq' : '') + (clase ? ' ' + clase : '') + '" data-comp="' + c.id + '">' + extra + acc.detras + '<span class="comp__fig">' + dentro + '</span>' + acc.delante + '</span>';
   }
   // Libres desde el principio: los que no tienen visitas en el mapa de desbloqueo (llega del servidor).
   // El primero libre de la lista es el compañero por defecto.
