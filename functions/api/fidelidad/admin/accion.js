@@ -4,6 +4,33 @@
 //   ajuste  {puntos, nota?}      corrección manual (+ o −), p. ej. para deshacer un error
 import { json, dbListo, handle, body, HttpError, buscarSocio, puntosDe, MINUTOS_ENTRE_COMPRAS, IMPORTE_MAXIMO, TRAMO_EUROS } from '../_lib.js';
 import { programarResena } from '../../_resenas.js';
+import { estadisticasSocio, nivelDe, logrosDe, DESBLOQUEO } from '../_extras.js';
+import { avisar } from '../_push.js';
+
+const NOMBRES = { gato: 'Gato de la suerte', panda: 'Panda', koi: 'Pez koi', sakura: 'Flor de cerezo', pulpo: 'Pulpito', shiba: 'Shiba' };
+
+// Aviso al móvil del cliente cuando se le suman puntos: +X, premio listo, compañero nuevo, nivel y logros nuevos
+async function avisoCompra(DB, antes, despues, puntos, origen) {
+  const s = await estadisticasSocio(DB, despues);
+  const sAntes = { ...s, visitas: s.visitas - 1, puntosTotales: antes.puntos_totales || 0, mesMax: Math.max(0, s.mesMax - 1) };
+  const extra = [];
+  const premios = (await DB.prepare('SELECT nombre, puntos FROM premios WHERE activo = 1 AND variable = 0 AND puntos IS NOT NULL ORDER BY puntos').all()).results;
+  const nuevoPremio = premios.filter((p) => (antes.puntos || 0) < p.puntos && despues.puntos >= p.puntos).pop();
+  if (nuevoPremio) extra.push(`🎁 Ya puedes canjear: ${nuevoPremio.nombre}`);
+  const comp = Object.entries(DESBLOQUEO).filter(([, v]) => v === s.visitas).map(([k]) => NOMBRES[k] || k);
+  if (comp.length) extra.push(`🔓 Nuevo compañero: ${comp.join(', ')}`);
+  const nv = nivelDe(s.puntosTotales), nvAntes = nivelDe(sAntes.puntosTotales);
+  if (nv.n > nvAntes.n) extra.push(`⬆️ Nivel ${nv.n} · ${nv.nombre}`);
+  const antesOk = new Set(logrosDe(sAntes).filter((l) => l.ok).map((l) => l.id));
+  const nuevos = logrosDe(s).filter((l) => l.ok && !antesOk.has(l.id));
+  if (nuevos.length) extra.push(`🏅 Logro: ${nuevos.map((l) => l.nombre).join(', ')}`);
+  return avisar(DB, despues.id, {
+    title: `¡+${fmt(puntos)} puntos!`,
+    body: [`Ya tienes ${fmt(despues.puntos)} puntos.`, ...extra].join('\n'),
+    url: '/fidelidad/tarjeta.html?t=' + despues.token,
+    tag: 'hanaki-puntos',
+  }, origen);
+}
 
 const fmt = (n) => String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
@@ -60,6 +87,7 @@ export const onRequestPost = handle(async ({ request, env, waitUntil }) => {
   const actualizado = res.results[0];
   if (!actualizado) throw new HttpError(409, 'La tarjeta ha cambiado. Recarga e inténtalo otra vez.');
   // Ha comido hoy: al día siguiente le pedimos una reseña en Google (máx. una vez cada 90 días por email)
+  if (d.accion === 'compra') waitUntil(avisoCompra(DB, socio, actualizado, extra.puntos, new URL(request.url).origin));
   if (d.accion === 'compra' && actualizado.email) {
     waitUntil(programarResena(env, DB, { email: actualizado.email, nombre: actualizado.nombre, origen: 'tarjeta', base: new URL(request.url).origin }));
   }

@@ -85,7 +85,7 @@
 .c-hero__b{position:relative;width:138px;height:138px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .c-hero__b::before{content:"";position:absolute;left:18%;right:18%;bottom:2%;height:9%;border-radius:50%;background:rgba(10,10,10,.14);filter:blur(3px)}
 .c-hero__aura{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(242,182,50,.75),rgba(224,69,46,.45) 45%,transparent 70%);opacity:0;pointer-events:none}
-.c-hero__n{font:900 22px/1 var(--disp);text-transform:uppercase;color:var(--txt-hi);margin-top:6px}
+.c-hero__n{font:900 22px/1 var(--disp);text-transform:uppercase;color:var(--txt-hi);margin-top:12px}
 .c-hero__cambiar{margin-top:8px;background:none;border:1px solid var(--linea);border-radius:99px;padding:7px 14px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--txt);cursor:pointer}
 .c-hero__cambiar:hover{border-color:#0A0A0A;color:#0A0A0A}
 /* animaciones */
@@ -109,6 +109,55 @@
 @keyframes mas{0%{opacity:0;transform:translate(-50%,20px) scale(.5)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}70%{opacity:1;transform:translate(-50%,-26px) scale(1)}100%{opacity:0;transform:translate(-50%,-50px) scale(1)}}
 .fx__chispa{position:absolute;left:50%;top:30%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#F2B632;animation:chispa .9s ease-out forwards}
 @keyframes chispa{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+/* accesorios por nivel y compañeros bloqueados */
+.acc{position:absolute;display:block;pointer-events:none}
+.acc svg{display:block;width:100%;height:100%}
+.acc--aura{inset:-16%;border-radius:50%;background:radial-gradient(circle,rgba(242,182,50,.6),rgba(242,182,50,.2) 45%,transparent 68%);animation:latido 2.4s ease-in-out infinite;z-index:0}
+.acc--capa{left:13%;right:13%;top:42%;bottom:5%;z-index:0}
+.acc--cojin{left:4%;right:4%;bottom:-3%;height:19%;z-index:0}
+.c-hero__b .comp:not(.comp--nv1) .comp__fig{height:90%}
+.acc--medalla{right:-4%;bottom:4%;width:25%;height:32%;z-index:3;transform:rotate(10deg);transform-origin:top center;animation:colgar 3s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+@keyframes colgar{0%,100%{transform:rotate(6deg)}50%{transform:rotate(14deg)}}
+.comp--bloq .comp__fig{filter:brightness(0) opacity(.2)}
+.c-nivel{width:100%;max-width:260px;margin:10px auto 0;text-align:center}
+.c-nivel b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rojo)}
+.c-nivel__pista{height:5px;border-radius:99px;background:rgba(10,10,10,.12);margin:7px 0 6px;overflow:hidden}
+.c-nivel__pista i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F2B632,var(--rojo));transition:width 1s var(--ease)}
+.c-nivel small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.c-nivel small b{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;color:var(--txt-hi)}
+.c-hero.sube .comp{animation:subir-nv 1.4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes subir-nv{0%{transform:scale(1)}30%{transform:scale(.8) translateY(6px)}60%{transform:scale(1.18) translateY(-12px)}100%{transform:none}}
+/* avisos */
+.avisos{display:flex;align-items:center;gap:12px;margin-top:14px;border:1px solid var(--linea);border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.45}
+.avisos__i{font-size:22px;line-height:1}
+.avisos__t{flex:1}
+.avisos__t b{color:var(--txt-hi)}
+.avisos__b{flex:none;background:var(--rojo);color:#0A0A0A;border:0;border-radius:99px;padding:10px 14px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.avisos__b.sec{background:none;border:1px solid var(--linea);color:var(--txt)}
+/* logros */
+.logros{margin-top:28px}
+.logros h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:28px;color:var(--txt-hi);margin:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.logros h2 small{font:700 20px/1 var(--num);color:var(--rojo)}
+.logros__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lg{border:1px solid var(--linea);background:var(--bg2);border-radius:16px;padding:14px 6px 12px;text-align:center}
+.lg i{display:flex;align-items:center;justify-content:center;width:50px;height:50px;margin:0 auto 8px;border-radius:50%;font-style:normal;font-size:24px;background:radial-gradient(circle at 35% 30%,#F6D36B,#E0A21F);box-shadow:0 0 0 3px #0A0A0A,0 0 0 5px #E0452E}
+.lg b{display:block;font-size:12.5px;font-weight:600;line-height:1.2;color:var(--txt-hi)}
+.lg small{display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-top:3px}
+.lg.no i{background:#24221F;box-shadow:0 0 0 3px #0A0A0A,0 0 0 5px #3A3733;filter:grayscale(1);opacity:.45}
+.lg.no b{color:var(--muted)}
+/* celebraciones (compañero nuevo, nivel, logro) */
+.celebra{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:min(440px,calc(100% - 28px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#F3EFE8;color:#3A3733;border-radius:20px;padding:12px 16px 12px 12px;box-shadow:0 24px 50px -12px rgba(0,0,0,.7);animation:celebra-in .5s cubic-bezier(.2,1.4,.4,1)}
+.celebra.fuera{animation:celebra-out .35s ease-in forwards}
+@keyframes celebra-in{from{transform:translate(-50%,30px) scale(.9);opacity:0}}
+@keyframes celebra-out{to{transform:translate(-50%,30px);opacity:0}}
+.celebra__fig{flex:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:34px;line-height:1}
+.celebra small{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E0452E}
+.celebra b{display:block;font:900 22px/1.05 var(--disp);text-transform:uppercase;color:#0A0A0A;margin:2px 0}
+.celebra span{display:block;font-size:13px;line-height:1.35}
+.selector__grid button.bloq{cursor:default;color:#8C867C}
+.selector__grid button.bloq em{font-style:normal;font-size:11px;font-weight:500;line-height:1.25}
+.selector__grid button.no{animation:tiembla .4s}
 /* selector de compañero */
 .selector{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.72);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .selector__caja{width:100%;max-width:480px;max-height:92dvh;overflow:auto;background:#F3EFE8;color:#3A3733;border-radius:24px 24px 0 0;padding:24px 18px calc(18px + env(safe-area-inset-bottom));animation:subir .35s var(--ease)}
@@ -121,7 +170,7 @@
 .selector__grid button span.f{width:74px;height:74px}
 .selector__grid button[aria-pressed="true"]{border-color:var(--rojo);background:#fff}
 .selector .btn.sec{border-color:rgba(10,10,10,.3);color:#0A0A0A}
-@media (prefers-reduced-motion:reduce){.pista__comp,.pista__comp.salta,.comp,.comp *,.c-hero *,.fx *,.tarjeta,.selector__caja{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.pista__comp,.pista__comp.salta,.comp,.comp *,.c-hero *,.fx *,.tarjeta,.selector__caja,.celebra,.selector__grid button{animation:none!important;transition:none!important}}
 </style>
 <script src="/estadisticas.js" defer></script>
 </head>
@@ -146,6 +195,7 @@
       <div class="c-hero" id="c-hero">
         <button type="button" class="c-hero__b" id="c-hero-b" aria-label="Tu compañero (tócalo)"><span class="c-hero__aura"></span><span id="c-hero-fig" style="display:block;width:100%;height:100%"></span></button>
         <div class="c-hero__n" id="c-nombre"></div>
+        <div class="c-nivel" id="c-nivel" hidden><b id="c-nivel-n"></b><div class="c-nivel__pista"><i id="c-nivel-barra"></i></div><small id="c-nivel-t"></small></div>
         <button type="button" class="c-hero__cambiar" id="c-cambiar">Cambiar de compañero</button>
       </div>
       <div class="sig" id="sig">
@@ -159,9 +209,16 @@
       <div class="fx" id="fx" aria-hidden="true"></div>
     </article>
 
+    <div class="avisos" id="avisos" hidden><span class="avisos__i" aria-hidden="true">🔔</span><div class="avisos__t" id="avisos-t"></div><button type="button" class="avisos__b" id="avisos-b" hidden></button></div>
+
     <section class="tienda" aria-labelledby="ti-t">
       <h2 id="ti-t">La tienda <small id="ti-regla"></small></h2>
       <div id="ti-lista"></div>
+    </section>
+
+    <section class="logros" id="logros" hidden aria-labelledby="lg-t">
+      <h2 id="lg-t">Mis logros <small id="lg-n"></small></h2>
+      <div class="logros__grid" id="lg-grid"></div>
     </section>
 
     <section class="movs" id="movs" hidden aria-labelledby="mv-t">
@@ -184,6 +241,7 @@
     </div>
   </section>
 </main>
+<div class="celebra" id="celebra" hidden role="status" aria-live="polite"><div class="celebra__fig" id="celebra-fig"></div><div><small id="celebra-k"></small><b id="celebra-t"></b><span id="celebra-s"></span></div></div>
 <div class="selector" id="selector" hidden role="dialog" aria-modal="true" aria-labelledby="sel-t">
   <div class="selector__caja">
     <h2 id="sel-t">Elige tu compañero</h2>
@@ -242,12 +300,25 @@
   function lsLeer(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsPoner(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
   var eligioEn = 0, miComp = lsLeer(LS.icono) || null, miCara = 'normal', pintado = {};
-  function compId(){ return HK_COMP.buscar(miComp || HK_COMP.porDefecto()).id; }
+  var ext = { visitas: 0, desbloqueo: null, nivel: null, logros: [] };
+  function compId(){ return HK_COMP.buscar(miComp || HK_COMP.porDefecto(ext.desbloqueo)).id; }
+  function nivelN(){ return ext.nivel ? ext.nivel.n : 1; }
+  // Nivel del compañero (por puntos ganados en total): nombre, barra y qué accesorio viene
+  var ACC_TXT = { 'cojín': 'el cojín', 'medalla': 'la medalla', 'capa': 'la capa', 'aura de oro': 'el aura de oro' };
+  function pintarNivel(){
+    var nv = ext.nivel, caja = document.getElementById('c-nivel');
+    if (!nv) { caja.hidden = true; return; }
+    caja.hidden = false;
+    document.getElementById('c-nivel-n').textContent = 'Nivel ' + nv.n + ' · ' + nv.nombre;
+    var sg = nv.siguiente, pct = sg ? Math.max(0, Math.min(1, (sg.desde - sg.faltan - nv.desde) / (sg.desde - nv.desde))) : 1;
+    document.getElementById('c-nivel-barra').style.width = (pct * 100).toFixed(1) + '%';
+    document.getElementById('c-nivel-t').innerHTML = sg ? 'Te faltan <b>' + num(sg.faltan) + '</b> puntos para ' + (ACC_TXT[sg.accesorio] || 'el nivel ' + sg.n) : '¡Nivel máximo! Eres leyenda de Hanaki';
+  }
   // Solo repinta una pieza si cambia (así no se reinician las animaciones cada 6 s)
   function poner(id, html){ if (pintado[id] === html) return false; pintado[id] = html; document.getElementById(id).innerHTML = html; return true; }
   function pintarComp(){
     var id = compId(), c = HK_COMP.buscar(id);
-    poner('c-hero-fig', HK_COMP.html(id, miCara));
+    poner('c-hero-fig', HK_COMP.html(id, miCara, '', { nivel: nivelN() }));
     poner('moneda', HK_COMP.html(id, miCara));
     poner('sig-nigiri', HK_COMP.html(id, miCara));
     document.getElementById('c-nombre').textContent = c.nombre;
@@ -291,6 +362,8 @@
   function abrirSelector(){
     var actual = compId();
     document.getElementById('sel-grid').innerHTML = HK_COMP.lista().map(function(c){
+      var libre = c.id === actual || HK_COMP.libre(c.id, ext.desbloqueo, ext.visitas);
+      if (!libre) return '<button type="button" class="bloq" data-id="' + esc(c.id) + '" data-bloq="1" aria-disabled="true"><span class="f">' + HK_COMP.html(c.id, 'normal', '', { bloqueado: true }) + '</span>🔒 ' + esc(c.nombre) + '<em>Se desbloquea en tu visita ' + ext.desbloqueo[c.id] + '</em></button>';
       return '<button type="button" data-id="' + esc(c.id) + '" aria-pressed="' + (c.id === actual) + '"><span class="f">' + HK_COMP.html(c.id, 'normal') + '</span>' + esc(c.nombre) + '</button>';
     }).join('');
     sel.hidden = false; document.body.style.overflow = 'hidden';
@@ -299,6 +372,7 @@
   function cerrarSelector(){ sel.hidden = true; document.body.style.overflow = ''; lsPoner(LS.visto, '1'); }
   document.getElementById('sel-grid').addEventListener('click', function(e){
     var b = e.target.closest('button[data-id]'); if (!b) return;
+    if (b.getAttribute('data-bloq')) { reanimar(b, 'no'); if (navigator.vibrate) navigator.vibrate(30); return; }
     var id = b.getAttribute('data-id'), antes = compId();
     cerrarSelector(); guardarComp(id); if (ultima) ultima.icono = id;
     if (id !== antes || !miComp) transformar(id);
@@ -310,6 +384,94 @@
   // Salto al tocarlo
   document.getElementById('c-hero-b').onclick = function(){ reanimar(figHero(), 'salta'); if (navigator.vibrate) navigator.vibrate(15); };
   var primeraVez = true;
+
+  // ---------- logros ----------
+  function pintarLogros(){
+    var L = ext.logros || [], caja = document.getElementById('logros');
+    if (!L.length) { caja.hidden = true; return; }
+    caja.hidden = false;
+    document.getElementById('lg-n').textContent = L.filter(function(l){ return l.ok; }).length + '/' + L.length;
+    poner('lg-grid', L.map(function(l){
+      return '<div class="lg' + (l.ok ? '' : ' no') + '" title="' + esc(l.como) + '"><i aria-hidden="true">' + (l.ok ? l.icono : '🔒') + '</i><b>' + esc(l.nombre) + '</b><small>' + esc(l.ok ? '¡Conseguido!' : l.como) + '</small></div>';
+    }).join(''));
+  }
+
+  // ---------- celebraciones: compañero desbloqueado, nivel nuevo, logro nuevo ----------
+  // Se comparan con lo que ya vio en este móvil. La primera vez solo se guarda (sin avalancha de avisos).
+  var colaCel = [], celActiva = false, LS_VISTO = 'hk-fid-vistos:' + token;
+  function celebrar(){
+    if (!ext.nivel) return;
+    var libres = HK_COMP.lista().filter(function(c){ return ext.desbloqueo && (c.id in ext.desbloqueo) && HK_COMP.libre(c.id, ext.desbloqueo, ext.visitas); }).map(function(c){ return c.id; });
+    var logros = (ext.logros || []).filter(function(l){ return l.ok; }).map(function(l){ return l.id; });
+    var ahora = { c: libres, l: logros, n: ext.nivel.n }, antes = null;
+    try { antes = JSON.parse(lsLeer(LS_VISTO) || 'null'); } catch (e) {}
+    lsPoner(LS_VISTO, JSON.stringify(ahora));
+    if (!antes) return;
+    libres.filter(function(id){ return antes.c.indexOf(id) < 0; }).forEach(function(id){
+      colaCel.push({ fig: HK_COMP.html(id, 'contento'), k: 'Compañero desbloqueado', t: HK_COMP.buscar(id).nombre, s: 'Ya puedes elegirlo en «Cambiar de compañero».' });
+    });
+    if (ahora.n > antes.n) colaCel.push({ fig: HK_COMP.html(compId(), 'super', '', { nivel: ahora.n }), k: '¡Subes de nivel!', t: 'Nivel ' + ahora.n + ' · ' + ext.nivel.nombre, s: ext.nivel.accesorio ? 'Tu compañero gana ' + (ACC_TXT[ext.nivel.accesorio] || ext.nivel.accesorio) + '.' : '', nivel: true });
+    (ext.logros || []).filter(function(l){ return l.ok && antes.l.indexOf(l.id) < 0; }).forEach(function(l){
+      colaCel.push({ fig: l.icono, k: 'Logro conseguido', t: l.nombre, s: l.como });
+    });
+    setTimeout(siguienteCel, 2200);
+  }
+  function siguienteCel(){
+    if (celActiva || !colaCel.length) return;
+    var c = colaCel.shift(), el = document.getElementById('celebra');
+    celActiva = true;
+    document.getElementById('celebra-fig').innerHTML = c.fig;
+    document.getElementById('celebra-k').textContent = c.k;
+    document.getElementById('celebra-t').textContent = c.t;
+    document.getElementById('celebra-s').textContent = c.s;
+    el.classList.remove('fuera'); el.hidden = false;
+    if (c.nivel) { reanimar(document.getElementById('c-hero'), 'sube'); temblar(); }
+    if (navigator.vibrate) navigator.vibrate(25);
+    setTimeout(function(){
+      el.classList.add('fuera');
+      setTimeout(function(){ el.hidden = true; celActiva = false; siguienteCel(); }, QUIETO ? 0 : 350);
+    }, 3600);
+  }
+  document.getElementById('celebra').onclick = function(){ this.classList.add('fuera'); };
+
+  // ---------- avisos en el móvil (push) ----------
+  var av = document.getElementById('avisos'), avT = document.getElementById('avisos-t'), avB = document.getElementById('avisos-b');
+  var esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent), enInicio = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var pushOK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  function b64aBytes(s){ s = s.replace(/-/g, '+').replace(/_/g, '/'); var b = atob(s + '==='.slice((s.length + 3) % 4)), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function estadoAvisos(txt, boton, sec){ av.hidden = false; avT.innerHTML = txt; avB.hidden = !boton; if (boton) { avB.textContent = boton; avB.classList.toggle('sec', !!sec); } }
+  async function suscripcion(){ var reg = await navigator.serviceWorker.getRegistration('/fidelidad/'); return reg ? reg.pushManager.getSubscription() : null; }
+  async function pintarAvisos(){
+    if (!pushOK) { if (esIOS && !enInicio) estadoAvisos('Para recibir <b>avisos</b> cuando te sumen puntos, guarda la tarjeta en la pantalla de inicio (instrucciones abajo).'); return; }
+    if (Notification.permission === 'denied') return estadoAvisos('Los avisos están bloqueados. Puedes activarlos en los ajustes del móvil.');
+    var sub = Notification.permission === 'granted' ? await suscripcion() : null;
+    if (sub) { guardarSub(sub); return estadoAvisos('<b>Avisos activados.</b> Te avisaremos cuando te sumen puntos.', 'Quitar', true); }
+    estadoAvisos('<b>Avísame</b> cuando me sumen puntos o tenga un premio.', 'Activar');
+  }
+  function guardarSub(sub){ return fetch('/api/fidelidad/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: token, sub: sub.toJSON() }) }).catch(function(){}); }
+  avB.onclick = async function(){
+    avB.disabled = true;
+    try {
+      var sub = await suscripcion();
+      if (sub && Notification.permission === 'granted') {
+        await fetch('/api/fidelidad/push', { method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: token, endpoint: sub.endpoint }) }).catch(function(){});
+        await sub.unsubscribe();
+      } else {
+        if (await Notification.requestPermission() === 'granted') {
+          var reg = await navigator.serviceWorker.register('/fidelidad/sw.js', { scope: '/fidelidad/' });
+          await navigator.serviceWorker.ready;
+          var clave = (await (await fetch('/api/fidelidad/push')).json()).clave;
+          sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64aBytes(clave) });
+          await guardarSub(sub);
+        }
+      }
+    } catch (e) {
+      console.error(e); avB.disabled = false;
+      return estadoAvisos('No se han podido activar los avisos en este navegador.' + (esIOS ? ' En iPhone, ábrela desde el icono de la pantalla de inicio.' : ''), 'Reintentar');
+    }
+    avB.disabled = false; pintarAvisos();
+  };
+  pintarAvisos();
 
   function pintar(t){
     estado.hidden = true; document.getElementById('vista').hidden = false;
@@ -323,6 +485,8 @@
     // Compañero: manda el de la base de datos; si allí no hay y en el móvil sí (falló la red), se vuelve a guardar
     if (t.icono && Date.now() - eligioEn > 15000) { miComp = t.icono; lsPoner(LS.icono, t.icono); }
     else if (miComp && primeraVez) guardarComp(miComp);
+    if (t.extras) ext = t.extras;
+    pintarNivel(); pintarLogros(); celebrar();
 
     // Camino hasta el siguiente premio: el nigiri avanza por la barra
     var conPrecio = t.premios.filter(function(p){ return p.puntos != null; });
