@@ -18,8 +18,8 @@
 <link rel="stylesheet" href="estilo.css">
 <script src="config.js"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="iconos.js?v=20261206b"></script>
-<script src="companeros.js?v=20261206b"></script>
+<script src="iconos.js?v=20261206c"></script>
+<script src="companeros.js?v=20261206c"></script>
 <style>
 .misres{margin-top:26px}
 .misres h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:28px;color:var(--txt-hi);margin:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -485,7 +485,7 @@
     // Compañero: manda el de la base de datos; si allí no hay y en el móvil sí (falló la red), se vuelve a guardar
     if (t.icono && Date.now() - eligioEn > 15000) { miComp = t.icono; lsPoner(LS.icono, t.icono); }
     else if (miComp && primeraVez) guardarComp(miComp);
-    if (t.extras) ext = t.extras;
+    if (t.extras) { ext = t.extras; window.HK_EXCL = ext.exclusivos || []; }
     pintarNivel(); pintarLogros(); celebrar();
 
     // Camino hasta el siguiente premio: el nigiri avanza por la barra

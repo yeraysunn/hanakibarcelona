@@ -5,6 +5,13 @@
 // Una visita = una cuenta con puntos (o un sello del sistema antiguo).
 export const DESBLOQUEO = { gato: 1, panda: 2, koi: 3, sakura: 5, pulpo: 7, shiba: 10 };
 
+// Compañeros exclusivos: id → emails de los socios que pueden verlo y elegirlo (nadie más lo ve en su tarjeta)
+export const EXCLUSIVOS = { yeray: ['yeraysunn@gmail.com'] };
+export function exclusivosDe(socio) {
+  const e = String(socio?.email || '').trim().toLowerCase();
+  return Object.keys(EXCLUSIVOS).filter((id) => e && EXCLUSIVOS[id].includes(e));
+}
+
 // Niveles por puntos ganados en total (canjear no hace bajar de nivel). Cada nivel añade un accesorio al compañero.
 export const NIVELES = [
   { n: 1, nombre: 'Recién llegado', desde: 0, accesorio: null },
@@ -59,5 +66,5 @@ export function compDisponible(id, visitas, actual) {
 
 // Todo lo que ve el cliente en su tarjeta
 export function extrasPublicos(socio, s) {
-  return { visitas: s.visitas, desbloqueo: DESBLOQUEO, nivel: nivelDe(s.puntosTotales), logros: logrosDe(s) };
+  return { visitas: s.visitas, desbloqueo: DESBLOQUEO, exclusivos: exclusivosDe(socio), nivel: nivelDe(s.puntosTotales), logros: logrosDe(s) };
 }

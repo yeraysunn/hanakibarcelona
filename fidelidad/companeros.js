@@ -11,13 +11,17 @@ window.HK_COMPANEROS = [
   { id: 'sakura', nombre: 'Flor de cerezo', caras: 3 },
   { id: 'pulpo',  nombre: 'Pulpito', caras: 3 },
   { id: 'shiba',  nombre: 'Shiba', caras: 3 },
+  // Exclusivos: solo los ve quien tenga su email en EXCLUSIVOS (functions/api/fidelidad/_extras.js)
+  { id: 'yeray',  nombre: 'Pain', caras: 1, exclusivo: true },
 ];
 
 // ---- Todo junto: compañeros con imagen + dibujados en código (iconos.js) ----
 window.HK_COMP = (function () {
   var V = '20261206';
+  // Exclusivos que puede ver esta tarjeta (los manda el servidor en extras.exclusivos)
+  function verExcl(c) { return !c.exclusivo || (window.HK_EXCL || []).indexOf(c.id) >= 0; }
   function lista() {
-    return (window.HK_COMPANEROS || []).map(function (c) { return { id: c.id, nombre: c.nombre, img: c }; })
+    return (window.HK_COMPANEROS || []).filter(verExcl).map(function (c) { return { id: c.id, nombre: c.nombre, img: c }; })
       .concat((window.HK_ICONOS || []).map(function (c) { return { id: c.id, nombre: c.nombre, svg: c }; }));
   }
   function buscar(id) {
