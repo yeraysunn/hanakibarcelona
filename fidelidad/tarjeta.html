@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 <script src="config.js"></script>
+<script src="idioma.js?v=20261207"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="iconos.js?v=20261206d"></script>
 <script src="companeros.js?v=20261206d"></script>
@@ -251,8 +252,8 @@
 
     <div class="guardar" id="guardar">
       <b>Guárdala en tu móvil:</b>
-      <div id="g-ios" hidden>En Safari, pulsa <b>Compartir</b> <span aria-hidden="true">⎋</span> y luego <b>«Añadir a pantalla de inicio»</b>. Te quedará como una app.</div>
-      <div id="g-and" hidden>Pulsa <b>⋮</b> arriba a la derecha y luego <b>«Añadir a pantalla de inicio»</b>.</div>
+      <div id="g-ios" hidden data-t="t.gios">En Safari, pulsa <b>Compartir</b> <span aria-hidden="true">⎋</span> y luego <b>«Añadir a pantalla de inicio»</b>. Te quedará como una app.</div>
+      <div id="g-and" hidden data-t="t.gand">Pulsa <b>⋮</b> arriba a la derecha y luego <b>«Añadir a pantalla de inicio»</b>.</div>
       <div id="g-otro" hidden>Añade esta página a favoritos o a la pantalla de inicio de tu móvil.</div>
       <p class="nota" style="margin:10px 0 0">Si pierdes el enlace, pide al personal que te recupere la tarjeta con tu teléfono.</p>
     </div>
@@ -284,7 +285,7 @@
   var token = q.get('t');
   if (token) HK_TOKEN.guardar(token); else token = HK_TOKEN.leer();
   var estado = document.getElementById('estado');
-  if (!token) { estado.innerHTML = 'No encontramos tu tarjeta en este móvil.<br><br><a class="btn oro" href="./?ver=1">VER MI TARJETA</a><br><a class="btn" href="./">CREAR MI TARJETA</a>'; return; }
+  if (!token) { estado.innerHTML = T('No encontramos tu tarjeta en este móvil.') + '<br><br><a class="btn oro" href="./?ver=1">' + T('VER MI TARJETA') + '</a><br><a class="btn" href="./">' + T('CREAR MI TARJETA') + '</a>'; return; }
   if (!q.get('t')) history.replaceState(null, '', 'tarjeta.html?t=' + token);
 
   if (q.get('nueva')) { document.getElementById('bienvenida').hidden = false; history.replaceState(null, '', 'tarjeta.html?t=' + token); }
@@ -310,13 +311,13 @@
   function abrirGuia(){
     var pasos, flecha = false, copiar = false;
     if (enApp) {
-      pasos = ['Esta app no deja guardar páginas. Pulsa <b>«Copiar enlace»</b> aquí abajo.', 'Abre <b>' + (esIOSg ? 'Safari' : 'Chrome') + '</b> y pega el enlace.', 'Allí pulsa este mismo botón rojo.'];
+      pasos = [T('g.app1'), T('g.app2', { nav: esIOSg ? 'Safari' : 'Chrome' }), T('g.app3')];
       copiar = true;
     } else if (esIOSg) {
-      pasos = ['Pulsa ' + SH + ' <b>Compartir</b> en la barra de ' + (noSafari ? 'tu navegador' : 'Safari') + (noSafari ? '' : ' (abajo; si no la ves, toca la dirección)') + '.', 'Baja y elige ' + MAS + ' <b>«Añadir a pantalla de inicio»</b>.', 'Pulsa <b>Añadir</b>. ¡Listo! Ábrela siempre desde el icono de Hanaki.'];
+      pasos = [T(noSafari ? 'g.ios1b' : 'g.ios1', { sh: SH }), T('g.ios2', { mas: MAS }), T('g.ios3')];
       flecha = !noSafari && !/iPad/.test(ua) && !(/Macintosh/.test(ua));
     } else {
-      pasos = ['Pulsa <b>⋮</b> (los tres puntos) arriba a la derecha.', 'Elige <b>«Añadir a pantalla de inicio»</b> o <b>«Instalar aplicación»</b>.', 'Confirma con <b>Añadir</b>. ¡Listo!'];
+      pasos = [T('g.and1'), T('g.and2'), T('g.and3')];
     }
     document.getElementById('guia-pasos').innerHTML = pasos.map(function(t){ return '<li><span>' + t + '</span></li>'; }).join('');
     document.getElementById('guia-copiar').hidden = !copiar;
@@ -328,7 +329,7 @@
   guia.addEventListener('click', function(e){ if (e.target === guia) cerrarGuia(); });
   document.getElementById('guia-copiar').onclick = function(){
     var b = this, url = location.origin + '/fidelidad/tarjeta.html?t=' + token;
-    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ b.textContent = '¡ENLACE COPIADO!'; }, function(){ prompt('Copia este enlace:', url); });
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ b.textContent = T('¡ENLACE COPIADO!'); }, function(){ prompt(T('Copia este enlace:'), url); });
   };
   bInicio.onclick = function(){
     if (promptInstalar) {
@@ -343,13 +344,13 @@
   qr.addData(location.origin + '/fidelidad/tarjeta.html?t=' + token);
   qr.make();
   document.getElementById('qr').innerHTML = qr.createImgTag(5, 0);
-  document.querySelector('#qr img').alt = 'Código QR de tu tarjeta';
+  document.querySelector('#qr img').alt = T('Código QR de tu tarjeta');
 
   var ultima = null, previo = null;
-  function num(n){ var x = Math.round(Number(n) || 0); return (x < 0 ? '−' : '') + String(Math.abs(x)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  var num = HK_I18N.num;
   function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function euros(n){ return (Math.round(Number(n) * 100) / 100).toFixed(2).replace('.', ',') + ' €'; }
-  function fechaCorta(v){ var d = new Date(String(v).replace(' ', 'T') + 'Z'); return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }); }
+  var euros = HK_I18N.euros;
+  function fechaCorta(v){ var d = new Date(String(v).replace(' ', 'T') + 'Z'); return d.toLocaleDateString(HK_I18N.locale, { day: 'numeric', month: 'short' }); }
   // El contador sube poco a poco cuando llegan puntos nuevos
   var animId;
   function contar(desde, hasta){
@@ -376,10 +377,10 @@
     var nv = ext.nivel, caja = document.getElementById('c-nivel');
     if (!nv) { caja.hidden = true; return; }
     caja.hidden = false;
-    document.getElementById('c-nivel-n').textContent = 'Nivel ' + nv.n + ' · ' + nv.nombre;
+    document.getElementById('c-nivel-n').textContent = T('Nivel {n}', { n: nv.n }) + ' · ' + T(nv.nombre);
     var sg = nv.siguiente, pct = sg ? Math.max(0, Math.min(1, (sg.desde - sg.faltan - nv.desde) / (sg.desde - nv.desde))) : 1;
     document.getElementById('c-nivel-barra').style.width = (pct * 100).toFixed(1) + '%';
-    document.getElementById('c-nivel-t').innerHTML = sg ? 'Te faltan <b>' + num(sg.faltan) + '</b> puntos para ' + ((!sinAcc() && ACC_TXT[sg.accesorio]) || 'el nivel ' + sg.n) : '¡Nivel máximo! Eres leyenda de Hanaki';
+    document.getElementById('c-nivel-t').innerHTML = sg ? T('Te faltan <b>{n}</b> puntos para {x}', { n: num(sg.faltan), x: (!sinAcc() && ACC_TXT[sg.accesorio]) ? T(ACC_TXT[sg.accesorio]) : T('el nivel {n}', { n: sg.n }) }) : T('¡Nivel máximo! Eres leyenda de Hanaki');
   }
   // Solo repinta una pieza si cambia (así no se reinician las animaciones cada 6 s)
   function poner(id, html){ if (pintado[id] === html) return false; pintado[id] = html; document.getElementById(id).innerHTML = html; return true; }
@@ -388,7 +389,7 @@
     poner('c-hero-fig', HK_COMP.html(id, miCara, '', { nivel: nivelN() }));
     poner('moneda', HK_COMP.html(id, miCara));
     poner('sig-nigiri', HK_COMP.html(id, miCara));
-    document.getElementById('c-nombre').textContent = c.nombre;
+    document.getElementById('c-nombre').textContent = T(c.nombre);
   }
   function reanimar(el, clase){ if (QUIETO || !el) return; el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); }
   function temblar(){ reanimar(document.querySelector('.tarjeta'), 'tiembla'); }
@@ -430,8 +431,8 @@
     var actual = compId();
     document.getElementById('sel-grid').innerHTML = HK_COMP.lista().map(function(c){
       var libre = c.id === actual || HK_COMP.libre(c.id, ext.desbloqueo, ext.visitas);
-      if (!libre) return '<button type="button" class="bloq" data-id="' + esc(c.id) + '" data-bloq="1" aria-disabled="true"><span class="f">' + HK_COMP.html(c.id, 'normal', '', { bloqueado: true }) + '</span>🔒 ' + esc(c.nombre) + '<em>Se desbloquea en tu visita ' + ext.desbloqueo[c.id] + '</em></button>';
-      return '<button type="button" data-id="' + esc(c.id) + '" aria-pressed="' + (c.id === actual) + '"><span class="f">' + HK_COMP.html(c.id, 'normal') + '</span>' + esc(c.nombre) + '</button>';
+      if (!libre) return '<button type="button" class="bloq" data-id="' + esc(c.id) + '" data-bloq="1" aria-disabled="true"><span class="f">' + HK_COMP.html(c.id, 'normal', '', { bloqueado: true }) + '</span>🔒 ' + esc(T(c.nombre)) + '<em>' + T('Se desbloquea en tu visita {n}', { n: ext.desbloqueo[c.id] }) + '</em></button>';
+      return '<button type="button" data-id="' + esc(c.id) + '" aria-pressed="' + (c.id === actual) + '"><span class="f">' + HK_COMP.html(c.id, 'normal') + '</span>' + esc(T(c.nombre)) + '</button>';
     }).join('');
     sel.hidden = false; document.body.style.overflow = 'hidden';
     var b = sel.querySelector('[aria-pressed="true"]'); if (b) b.focus();
@@ -459,7 +460,7 @@
     caja.hidden = false;
     document.getElementById('lg-n').textContent = L.filter(function(l){ return l.ok; }).length + '/' + L.length;
     poner('lg-grid', L.map(function(l){
-      return '<div class="lg' + (l.ok ? '' : ' no') + '" title="' + esc(l.como) + '"><i aria-hidden="true">' + (l.ok ? l.icono : '🔒') + '</i><b>' + esc(l.nombre) + '</b><small>' + esc(l.ok ? '¡Conseguido!' : l.como) + '</small></div>';
+      return '<div class="lg' + (l.ok ? '' : ' no') + '" title="' + esc(T(l.como)) + '"><i aria-hidden="true">' + (l.ok ? l.icono : '🔒') + '</i><b>' + esc(T(l.nombre)) + '</b><small>' + esc(T(l.ok ? '¡Conseguido!' : l.como)) + '</small></div>';
     }).join(''));
   }
 
@@ -475,11 +476,11 @@
     lsPoner(LS_VISTO, JSON.stringify(ahora));
     if (!antes) return;
     libres.filter(function(id){ return antes.c.indexOf(id) < 0; }).forEach(function(id){
-      colaCel.push({ fig: HK_COMP.html(id, 'contento'), k: 'Compañero desbloqueado', t: HK_COMP.buscar(id).nombre, s: 'Ya puedes elegirlo en «Cambiar de compañero».' });
+      colaCel.push({ fig: HK_COMP.html(id, 'contento'), k: T('Compañero desbloqueado'), t: T(HK_COMP.buscar(id).nombre), s: T('Ya puedes elegirlo en «Cambiar de compañero».') });
     });
-    if (ahora.n > antes.n) colaCel.push({ fig: HK_COMP.html(compId(), 'super', '', { nivel: ahora.n }), k: '¡Subes de nivel!', t: 'Nivel ' + ahora.n + ' · ' + ext.nivel.nombre, s: ext.nivel.accesorio && !sinAcc() ? 'Tu compañero gana ' + (ACC_TXT[ext.nivel.accesorio] || ext.nivel.accesorio) + '.' : '', nivel: true });
+    if (ahora.n > antes.n) colaCel.push({ fig: HK_COMP.html(compId(), 'super', '', { nivel: ahora.n }), k: T('¡Subes de nivel!'), t: T('Nivel {n}', { n: ahora.n }) + ' · ' + T(ext.nivel.nombre), s: ext.nivel.accesorio && !sinAcc() ? T('Tu compañero gana {x}.', { x: T(ACC_TXT[ext.nivel.accesorio] || ext.nivel.accesorio) }) : '', nivel: true });
     (ext.logros || []).filter(function(l){ return l.ok && antes.l.indexOf(l.id) < 0; }).forEach(function(l){
-      colaCel.push({ fig: l.icono, k: 'Logro conseguido', t: l.nombre, s: l.como });
+      colaCel.push({ fig: l.icono, k: T('Logro conseguido'), t: T(l.nombre), s: T(l.como) });
     });
     setTimeout(siguienteCel, 2200);
   }
@@ -509,11 +510,11 @@
   function estadoAvisos(txt, boton, sec){ av.hidden = false; avT.innerHTML = txt; avB.hidden = !boton; if (boton) { avB.textContent = boton; avB.classList.toggle('sec', !!sec); } }
   async function suscripcion(){ var reg = await navigator.serviceWorker.getRegistration('/fidelidad/'); return reg ? reg.pushManager.getSubscription() : null; }
   async function pintarAvisos(){
-    if (!pushOK) { if (esIOS && !enInicio) estadoAvisos('Para recibir <b>avisos</b> cuando te sumen puntos, guarda la tarjeta en la pantalla de inicio (instrucciones abajo).'); return; }
-    if (Notification.permission === 'denied') return estadoAvisos('Los avisos están bloqueados. Puedes activarlos en los ajustes del móvil.');
+    if (!pushOK) { if (esIOS && !enInicio) estadoAvisos(T('av.ios')); return; }
+    if (Notification.permission === 'denied') return estadoAvisos(T('Los avisos están bloqueados. Puedes activarlos en los ajustes del móvil.'));
     var sub = Notification.permission === 'granted' ? await suscripcion() : null;
-    if (sub) { guardarSub(sub); return estadoAvisos('<b>Avisos activados.</b> Te avisaremos cuando te sumen puntos.', 'Quitar', true); }
-    estadoAvisos('<b>Avísame</b> cuando me sumen puntos o tenga un premio.', 'Activar');
+    if (sub) { guardarSub(sub); return estadoAvisos(T('av.on'), T('Quitar'), true); }
+    estadoAvisos(T('av.off'), T('Activar'));
   }
   function guardarSub(sub){ return fetch('/api/fidelidad/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: token, sub: sub.toJSON() }) }).catch(function(){}); }
   avB.onclick = async function(){
@@ -534,7 +535,7 @@
       }
     } catch (e) {
       console.error(e); avB.disabled = false;
-      return estadoAvisos('No se han podido activar los avisos en este navegador.' + (esIOS ? ' En iPhone, ábrela desde el icono de la pantalla de inicio.' : ''), 'Reintentar');
+      return estadoAvisos(T('No se han podido activar los avisos en este navegador.') + (esIOS ? ' ' + T('En iPhone, ábrela desde el icono de la pantalla de inicio.') : ''), T('Reintentar'));
     }
     avB.disabled = false; pintarAvisos();
   };
@@ -565,7 +566,7 @@
       var meta = sig || conPrecio[conPrecio.length - 1], base = 0;
       conPrecio.forEach(function(p){ if (p.listo && sig && p.puntos > base) base = p.puntos; });
       var pct = sig ? Math.max(0, Math.min(1, (t.puntos - base) / (meta.puntos - base))) : 1;
-      document.getElementById('sig-t').innerHTML = sig ? 'Te faltan <b>' + num(sig.faltan) + '</b> puntos para <b>' + esc(sig.nombre) + '</b>' : '¡Tienes puntos para <b>todo</b> lo de la tienda!';
+      document.getElementById('sig-t').innerHTML = sig ? T('Te faltan <b>{n}</b> puntos para <b>{p}</b>', { n: num(sig.faltan), p: esc(T(sig.nombre)) }) : T('¡Tienes puntos para <b>todo</b> lo de la tienda!');
       document.getElementById('sig-de').textContent = num(base); document.getElementById('sig-a').textContent = num(meta.puntos);
       document.getElementById('sig-barra').style.width = (pct * 100).toFixed(1) + '%';
       var ng = document.getElementById('sig-nigiri'); ng.style.left = 'calc(' + (pct * 100).toFixed(1) + '% - ' + (pct * 14).toFixed(1) + 'px)';
@@ -579,25 +580,25 @@
     if (primeraVez && !t.icono && !miComp && !lsLeer(LS.visto)) setTimeout(abrirSelector, 700);
     primeraVez = false;
     document.getElementById('listo').hidden = !listos.length;
-    if (listos.length) document.getElementById('listo-t').textContent = listos.length === 1 ? '¡Ya puedes canjear ' + listos[0].nombre.toLowerCase() + '!' : '¡Ya puedes canjear ' + listos.length + ' premios!';
+    if (listos.length) document.getElementById('listo-t').textContent = listos.length === 1 ? T('¡Ya puedes canjear {p}!', { p: T(listos[0].nombre).toLowerCase() }) : T('¡Ya puedes canjear {n} premios!', { n: listos.length });
 
     // Tienda
-    document.getElementById('ti-regla').textContent = 'Cada ' + t.regla.euros + ' € = ' + num(t.regla.puntos) + ' puntos';
+    document.getElementById('ti-regla').textContent = T('Cada {e} € = {p} puntos', { e: t.regla.euros, p: num(t.regla.puntos) });
     var cid = compId();
     poner('ti-lista', t.premios.length ? t.premios.map(function(p){
       var fig = '<span class="pr__comp">' + HK_COMP.html(cid, p.listo ? 'super' : 'normal') + '</span>';
-      if (p.variable) return '<div class="pr var">' + fig + '<div class="pr__c"><b>' + esc(p.nombre) + '</b>' + (p.descripcion ? '<small>' + esc(p.descripcion) + '</small>' : '') + '</div><em>Según cuál elijas</em></div>';
+      if (p.variable) return '<div class="pr var">' + fig + '<div class="pr__c"><b>' + esc(T(p.nombre)) + '</b>' + (p.descripcion ? '<small>' + esc(T(p.descripcion)) + '</small>' : '') + '</div><em>' + T('Según cuál elijas') + '</em></div>';
       var prox = p.puntos == null, pc = prox ? 0 : Math.min(100, t.puntos / p.puntos * 100);
-      return '<div class="pr' + (p.listo ? ' ok' : '') + (prox ? ' prox' : '') + '">' + fig + '<div class="pr__c"><b>' + esc(p.nombre) + '</b>' + (p.descripcion ? '<small>' + esc(p.descripcion) + '</small>' : '') + '</div>' +
-        '<em>' + (prox ? 'Próximamente' : num(p.puntos)) + '</em>' +
-        (prox ? '' : '<div class="pr__b"><i style="width:' + pc.toFixed(1) + '%"></i></div><span class="pr__e">' + (p.listo ? '¡Ya puedes canjearlo!' : 'Te faltan ' + num(p.faltan)) + '</span>') + '</div>';
-    }).join('') : '<div class="mr-vacio">Pronto tendrás aquí los premios.</div>');
+      return '<div class="pr' + (p.listo ? ' ok' : '') + (prox ? ' prox' : '') + '">' + fig + '<div class="pr__c"><b>' + esc(T(p.nombre)) + '</b>' + (p.descripcion ? '<small>' + esc(T(p.descripcion)) + '</small>' : '') + '</div>' +
+        '<em>' + (prox ? T('Próximamente') : num(p.puntos)) + '</em>' +
+        (prox ? '' : '<div class="pr__b"><i style="width:' + pc.toFixed(1) + '%"></i></div><span class="pr__e">' + (p.listo ? T('¡Ya puedes canjearlo!') : T('Te faltan {n}', { n: num(p.faltan) })) + '</span>') + '</div>';
+    }).join('') : '<div class="mr-vacio">' + T('Pronto tendrás aquí los premios.') + '</div>');
 
     // Últimos movimientos
     var mv = t.movimientos || [];
     document.getElementById('movs').hidden = !mv.length;
     document.getElementById('mv-lista').innerHTML = mv.map(function(m){
-      var txt = m.tipo === 'compra' ? 'Cuenta de ' + euros(m.importe) : m.tipo === 'canje' ? 'Canje: ' + (m.premio || m.nota || '') : (m.nota || 'Ajuste');
+      var txt = m.tipo === 'compra' ? T('Cuenta de {e}', { e: euros(m.importe) }) : m.tipo === 'canje' ? T('Canje: {p}', { p: T(m.premio || m.nota || '') }) : T(m.nota || 'Ajuste');
       return '<li><span>' + esc(txt) + '<small>' + fechaCorta(m.creado) + '</small></span><b class="' + (m.puntos >= 0 ? 'mas' : 'menos') + '">' + (m.puntos >= 0 ? '+' : '') + num(m.puntos) + '</b></li>';
     }).join('');
 
@@ -612,24 +613,24 @@
       if (r.status === 404 && j.error) {
         // La tarjeta ya no está en el sistema (p. ej. se borró desde el panel)
         HK_TOKEN.borrar();
-        estado.innerHTML = 'No encontramos esta tarjeta.<br>Ábrela con tu email o crea una nueva.<br><br><a class="btn oro" href="./?ver=1">ABRIR CON MI EMAIL</a><br><a class="btn" href="./">CREAR MI TARJETA</a>';
+        estado.innerHTML = T('No encontramos esta tarjeta.<br>Ábrela con tu email o crea una nueva.') + '<br><br><a class="btn oro" href="./?ver=1">' + T('ABRIR CON MI EMAIL') + '</a><br><a class="btn" href="./">' + T('CREAR MI TARJETA') + '</a>';
         estado.hidden = false; document.getElementById('vista').hidden = true; return;
       }
       if (!r.ok) throw new Error(j.error || 'Error');
       pintar(j.tarjeta);
     } catch (e) {
-      if (!ultima) estado.textContent = 'No hay conexión. Vuelve a intentarlo en un momento.';
+      if (!ultima) estado.textContent = T('No hay conexión. Vuelve a intentarlo en un momento.');
     }
   }
   cargar();
   // Reservas hechas con el mismo teléfono o email que la tarjeta
   var ESTADO = { pendiente: 'PENDIENTE', confirmada: 'CONFIRMADA', cancelada: 'CANCELADA', llego: 'DISFRUTADA', no_vino: 'NO VINO' };
-  var DIAS = ['dom','lun','mar','mié','jue','vie','sáb'], MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  function diaCorto(d){ return d.toLocaleDateString(HK_I18N.locale, { weekday: 'short', day: 'numeric', month: 'short' }); }
   function fila(r, pasada){
     var p = r.fecha.split('-').map(Number), d = new Date(p[0], p[1]-1, p[2]);
     var n = r.adultos + r.ninos + r.bebes;
-    return '<div class="mr' + (pasada ? ' pasada' : '') + '"><div class="h">' + r.hora + '</div><b>' + DIAS[d.getDay()] + ' ' + p[2] + ' ' + MESES[p[1]-1] + '</b>' +
-      '<span class="chip e-' + r.estado + '">' + (ESTADO[r.estado] || r.estado) + '</span><small>' + n + (n === 1 ? ' persona' : ' personas') + '</small></div>';
+    return '<div class="mr' + (pasada ? ' pasada' : '') + '"><div class="h">' + r.hora + '</div><b>' + diaCorto(d) + '</b>' +
+      '<span class="chip e-' + r.estado + '">' + T(ESTADO[r.estado] || r.estado) + '</span><small>' + (n === 1 ? T('1 persona') : T('{n} personas', { n: n })) + '</small></div>';
   }
   async function cargarReservas(){
     try {
@@ -637,7 +638,7 @@
       if (!r.ok) return;
       var j = await r.json();
       document.getElementById('mr-prox').innerHTML = j.proximas.length ? j.proximas.map(function(x){ return fila(x, false); }).join('')
-        : '<div class="mr-vacio">No tienes reservas próximas.<br><a href="/reservas/" style="color:var(--oro)">Reserva tu mesa online</a> y la verás aquí.</div>';
+        : '<div class="mr-vacio">' + T('res.vacio') + '</div>';
       document.getElementById('mr-ant').innerHTML = j.anteriores.map(function(x){ return fila(x, true); }).join('');
       document.getElementById('mr-ant-box').hidden = !j.anteriores.length;
       document.getElementById('misres').hidden = false;

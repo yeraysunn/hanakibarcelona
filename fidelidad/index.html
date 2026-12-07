@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 <script src="config.js"></script>
+<script src="idioma.js?v=20261207"></script>
 <script src="/estadisticas.js" defer></script>
 <style>
 .tnd{list-style:none;margin:0 0 26px;padding:0;border-top:1px solid var(--linea)}
@@ -25,8 +26,8 @@
   <header class="cab"><a href="../"><img src="../assets/logo.png" alt="花木"><span>HANAKI</span></a></header>
 
   <div class="etq">Tarjeta de puntos</div>
-  <h1>Come, suma puntos<br>y <em>canjéalos</em>.</h1>
-  <p class="lead">Regístrate gratis en 30 segundos. Cada vez que vengas, enseña tu tarjeta al pagar: por cada <b style="color:var(--txt-hi)" id="r-euros">10 €</b> de tu cuenta sumas <b style="color:var(--txt-hi)" id="r-puntos">1.000 puntos</b>, y los canjeas en la tienda por menús, buffets y regalos.</p>
+  <h1 data-t="i.h1">Come, suma puntos<br>y <em>canjéalos</em>.</h1>
+  <p class="lead" data-t="i.lead">Regístrate gratis en 30 segundos. Cada vez que vengas, enseña tu tarjeta al pagar: por cada <b style="color:var(--txt-hi)" id="r-euros" data-v="e">10 €</b> de tu cuenta sumas <b style="color:var(--txt-hi)" id="r-puntos" data-v="p">1.000 puntos</b>, y los canjeas en la tienda por menús, buffets y regalos.</p>
 
   <div class="pasos">
     <div class="paso"><b>1</b><small>Te registras aquí</small></div>
@@ -63,7 +64,7 @@
     <div class="campo"><label for="telefono">TELÉFONO MÓVIL</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 000 000"></div>
     <div class="campo"><label for="email">EMAIL <span style="font-weight:400;letter-spacing:0;color:var(--muted)">(para recuperar tu tarjeta)</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
     <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="check"><input type="checkbox" name="privacidad" required><span>He leído y acepto la <a href="/legal#privacidad" target="_blank">política de privacidad</a>.</span></label>
+    <label class="check"><input type="checkbox" name="privacidad" required><span data-t="i.priv">He leído y acepto la <a href="/legal#privacidad" target="_blank">política de privacidad</a>.</span></label>
     <label class="check"><input type="checkbox" name="promos"><span>Quiero recibir promociones de Hanaki (opcional).</span></label>
     <button class="btn" type="submit" id="enviar">CREAR MI TARJETA <span aria-hidden="true">→</span></button>
     <p class="nota" style="margin-top:14px">Los puntos se suman al pagar, a nombre del titular, por cada 10 € completos de la cuenta. No se pueden cambiar por dinero.</p>
@@ -72,13 +73,13 @@
 <script>
 (function(){
   // La tienda y la regla de puntos se leen del servidor (se editan en el panel)
-  var mil = function(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var mil = HK_I18N.num;
   var txt = function(v){ var d = document.createElement('div'); d.textContent = v == null ? '' : v; return d.innerHTML; };
   fetch('/api/fidelidad/premios').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (!j) return;
-    if (j.regla) { document.getElementById('r-euros').textContent = j.regla.euros + ' €'; document.getElementById('r-puntos').textContent = mil(j.regla.puntos) + ' puntos'; }
+    if (j.regla) { document.getElementById('r-euros').textContent = HK_I18N.lang === 'en' ? '€' + j.regla.euros : j.regla.euros + ' €'; document.getElementById('r-puntos').textContent = T('{n} puntos', { n: mil(j.regla.puntos) }); }
     if (j.premios && j.premios.length) document.getElementById('tnd').innerHTML = j.premios.map(function(p){
-      return '<li><span>' + txt(p.nombre) + (p.descripcion ? '<small>' + txt(p.descripcion) + '</small>' : '') + '</span>' + (p.variable ? '<b class="prox" style="color:var(--rojo)">Según cuál elijas</b>' : p.puntos == null ? '<b class="prox">Próximamente</b>' : '<b>' + mil(p.puntos) + '</b>') + '</li>';
+      return '<li><span>' + txt(T(p.nombre)) + (p.descripcion ? '<small>' + txt(T(p.descripcion)) + '</small>' : '') + '</span>' + (p.variable ? '<b class="prox" style="color:var(--rojo)">' + T('Según cuál elijas') + '</b>' : p.puntos == null ? '<b class="prox">' + T('Próximamente') + '</b>' : '<b>' + mil(p.puntos) + '</b>') + '</li>';
     }).join('');
   }).catch(function(){});
 })();
@@ -95,23 +96,23 @@
   async function pedir(datos){
     var r = await fetch('/api/fidelidad/acceso', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(datos) });
     var j = await r.json().catch(function(){ return {}; });
-    if (!r.ok) throw new Error(j.error || 'Algo ha fallado. Inténtalo de nuevo.');
+    if (!r.ok) throw new Error(T(j.error || 'Algo ha fallado. Inténtalo de nuevo.'));
     return j;
   }
   async function enviarCodigo(){
     var j = await pedir({ email: vEmail.value });
-    fase = 2; document.getElementById('v-info').textContent = j.mensaje;
+    fase = 2; document.getElementById('v-info').textContent = T(j.mensaje);
     document.getElementById('v-cod-campo').hidden = false; document.getElementById('v-otra').hidden = false;
-    vEmail.readOnly = true; vCod.value = ''; vCod.focus(); boton('ABRIR MI TARJETA');
+    vEmail.readOnly = true; vCod.value = ''; vCod.focus(); boton(T('ABRIR MI TARJETA'));
   }
   ver.addEventListener('submit', async function(e){
-    e.preventDefault(); vErr.hidden = true; vBtn.disabled = true; vBtn.textContent = fase === 1 ? 'ENVIANDO…' : 'COMPROBANDO…';
+    e.preventDefault(); vErr.hidden = true; vBtn.disabled = true; vBtn.textContent = T(fase === 1 ? 'ENVIANDO…' : 'COMPROBANDO…');
     try {
       if (fase === 1) return await enviarCodigo();
       var j = await pedir({ email: vEmail.value, codigo: vCod.value });
       HK_TOKEN.guardar(j.token);
       location.href = 'tarjeta.html?t=' + j.token;
-    } catch (ex) { vErr.textContent = ex.message; vErr.hidden = false; boton(fase === 1 ? 'ENVIARME EL CÓDIGO' : 'ABRIR MI TARJETA'); }
+    } catch (ex) { vErr.textContent = ex.message; vErr.hidden = false; boton(T(fase === 1 ? 'ENVIARME EL CÓDIGO' : 'ABRIR MI TARJETA')); }
   });
   vCod.addEventListener('input', function(){ vCod.value = vCod.value.replace(/\D/g, '').slice(0, 6); if (vCod.value.length === 6) ver.requestSubmit(); });
   document.getElementById('v-otra').onclick = async function(){ vErr.hidden = true; try { await enviarCodigo(); } catch(ex){ vErr.textContent = ex.message; vErr.hidden = false; } };
@@ -121,18 +122,18 @@
     e.preventDefault(); err.hidden = true;
     var d = { nombre: f.nombre.value, telefono: f.telefono.value, email: f.email.value, web: f.web.value,
               privacidad: f.privacidad.checked, promos: f.promos.checked };
-    if (!d.nombre.trim()) return fallo('Escribe tu nombre.');
-    if (!d.telefono.trim()) return fallo('Escribe tu teléfono.');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())) return fallo('Escribe un email válido (lo necesitas para recuperar tu tarjeta).');
-    if (!d.privacidad) return fallo('Tienes que aceptar la política de privacidad.');
-    btn.disabled = true; btn.textContent = 'CREANDO…';
+    if (!d.nombre.trim()) return fallo(T('Escribe tu nombre.'));
+    if (!d.telefono.trim()) return fallo(T('Escribe tu teléfono.'));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())) return fallo(T('Escribe un email válido (lo necesitas para recuperar tu tarjeta).'));
+    if (!d.privacidad) return fallo(T('Tienes que aceptar la política de privacidad.'));
+    btn.disabled = true; btn.textContent = T('CREANDO…');
     try {
       var r = await fetch('/api/fidelidad/registro', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(d) });
       var j = await r.json().catch(function(){ return {}; });
-      if (!r.ok) throw new Error(j.error || 'No se pudo crear la tarjeta.');
+      if (!r.ok) throw new Error(T(j.error || 'No se pudo crear la tarjeta.'));
       HK_TOKEN.guardar(j.token);
       location.href = 'tarjeta.html?t=' + j.token + '&nueva=1';
-    } catch (ex) { fallo(ex.message); btn.disabled = false; btn.innerHTML = 'CREAR MI TARJETA <span aria-hidden="true">→</span>'; }
+    } catch (ex) { fallo(ex.message); btn.disabled = false; btn.innerHTML = T('CREAR MI TARJETA') + ' <span aria-hidden="true">→</span>'; }
   });
   function fallo(m){ err.textContent = m; err.hidden = false; err.scrollIntoView({block:'center', behavior:'smooth'}); }
 })();
