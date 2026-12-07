@@ -17,11 +17,7 @@ export function textoReserva(r, tipo = 'nueva', antes = null) {
   const extras = [r.trona ? 'trona' : '', r.carrito ? 'carrito' : '', r.cumple ? 'cumpleaños' : ''].filter(Boolean);
   let msg = (TITULOS[tipo] || TITULOS.nueva) + '\n\n';
   if (EVENTOS[r.fecha] && String(r.hora) >= '20:00') { // el evento es la cena; el mediodía del 31 es normal
-    msg += EVENTOS[r.fecha] + '\n';
-    const c = String(r.comentarios || '');
-    if (c.startsWith('MENÚ DE NOCHEVIEJA: SÍ')) msg += '✅ <b>QUIERE EL MENÚ DE NOCHEVIEJA</b>\n';
-    else if (c.startsWith('MENÚ DE NOCHEVIEJA: NO')) msg += '➖ <b>SIN MENÚ</b> (solo buffet normal)\n';
-    msg += '\n';
+    msg += EVENTOS[r.fecha] + '\n\n';
   }
   msg += `👤 <b>Nombre:</b> ${esc(r.nombre)}\n`;
   msg += `📞 <b>Teléfono:</b> ${esc(r.telefono)}\n`;

@@ -14,11 +14,6 @@ export const onRequestPost = handle(async (ctx) => {
   const email = String(d.email || '').trim().toLowerCase().slice(0, 120) || null;
   let comentarios = String(d.comentarios || '').trim().slice(0, 400) || null;
   const { fecha, hora, adultos, ninos, bebes } = await validarDatos(DB, d);
-  if (fecha === '2026-12-31' && hora >= '20:00') { // Nochevieja (turno de noche): el cliente dice si quiere el menú especial
-    if (d.menu_nv !== 'si' && d.menu_nv !== 'no') throw new HttpError(400, 'Dinos si queréis el menú de Nochevieja.');
-    const linea = d.menu_nv === 'si' ? 'MENÚ DE NOCHEVIEJA: SÍ' : 'MENÚ DE NOCHEVIEJA: NO (buffet normal)';
-    comentarios = (linea + (comentarios ? ' · ' + comentarios : '')).slice(0, 460);
-  }
   if (nombre.length < 2) throw new HttpError(400, 'Escribe tu nombre.');
   if (!telefono) throw new HttpError(400, 'El teléfono no es válido.');
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new HttpError(400, 'El email no es válido.');
