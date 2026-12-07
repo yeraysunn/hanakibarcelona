@@ -159,6 +159,21 @@
 .selector__grid button.bloq{cursor:default;color:#8C867C}
 .selector__grid button.bloq em{font-style:normal;font-size:11px;font-weight:500;line-height:1.25}
 .selector__grid button.no{animation:tiembla .4s}
+/* botón añadir a inicio */
+.inicio{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 0;padding:12px 16px 12px 12px;border:1px solid var(--rojo);border-radius:18px;background:rgba(224,69,46,.1);color:var(--txt-hi);font:inherit;text-align:left;cursor:pointer;transition:background .3s var(--ease),transform .3s var(--ease)}
+.inicio:hover{background:rgba(224,69,46,.2)}.inicio:active{transform:scale(.98)}
+.inicio img{width:44px;height:44px;border-radius:11px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.inicio b{display:block;font:900 21px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.inicio small{display:block;font-size:13px;color:var(--txt);margin-top:3px}
+.inicio__mas{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;background:var(--rojo);color:var(--tinta);display:grid;place-items:center;font:700 24px/1 var(--body)}
+.guia ol{margin:0 0 18px;padding:0;list-style:none;counter-reset:g}
+.guia li{counter-increment:g;display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgba(10,10,10,.12);font-size:15px;line-height:1.4;color:#0A0A0A}
+.guia li::before{content:counter(g);flex:none;width:30px;height:30px;border-radius:50%;background:#E0452E;color:#F3EFE8;display:grid;place-items:center;font-weight:700}
+.guia .ic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#E7E1D6;vertical-align:middle;margin:0 2px}
+.guia .btn{margin-top:8px}
+.guia__flecha{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));z-index:51;transform:translateX(-50%);color:#E0452E;font-size:44px;line-height:1;animation:bota 1s ease-in-out infinite;pointer-events:none}
+@keyframes bota{50%{transform:translate(-50%,10px)}}
+.selector[hidden]{display:none}
 /* selector de compañero */
 .selector{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.72);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .selector__caja{width:100%;max-width:480px;max-height:92dvh;overflow:auto;background:#F3EFE8;color:#3A3733;border-radius:24px 24px 0 0;padding:24px 18px calc(18px + env(safe-area-inset-bottom));animation:subir .35s var(--ease)}
@@ -185,7 +200,7 @@
     <div id="bienvenida" hidden style="margin-bottom:18px">
       <div class="etq">¡Ya eres socio!</div>
       <h1 style="font-size:32px;margin-bottom:6px">Bienvenido a <em>Hanaki</em></h1>
-      <p class="lead" style="margin:0">Guarda esta tarjeta en tu móvil (instrucciones abajo) y enséñala cada vez que vengas.</p>
+      <p class="lead" style="margin:0">Guárdala en tu móvil con el botón rojo de debajo de la tarjeta y enséñala cada vez que vengas.</p>
     </div>
 
     <article class="tarjeta" aria-label="Tarjeta de puntos">
@@ -210,6 +225,7 @@
       <div class="fx" id="fx" aria-hidden="true"></div>
     </article>
 
+    <button type="button" class="inicio" id="inicio" hidden><img src="icono.png" alt=""><span><b>Añadir a pantalla de inicio</b><small>Tenla siempre a mano, como una app</small></span><span class="inicio__mas" aria-hidden="true">+</span></button>
     <div class="avisos" id="avisos" hidden><span class="avisos__i" aria-hidden="true">🔔</span><div class="avisos__t" id="avisos-t"></div><button type="button" class="avisos__b" id="avisos-b" hidden></button></div>
 
     <section class="tienda" aria-labelledby="ti-t">
@@ -236,13 +252,23 @@
     <div class="guardar" id="guardar">
       <b>Guárdala en tu móvil:</b>
       <div id="g-ios" hidden>En Safari, pulsa <b>Compartir</b> <span aria-hidden="true">⎋</span> y luego <b>«Añadir a pantalla de inicio»</b>. Te quedará como una app.</div>
-      <div id="g-and" hidden>Pulsa <b>⋮</b> arriba a la derecha y luego <b>«Añadir a pantalla de inicio»</b>. <button type="button" id="instalar" class="btn sec" style="margin-top:12px" hidden>AÑADIR A INICIO</button></div>
+      <div id="g-and" hidden>Pulsa <b>⋮</b> arriba a la derecha y luego <b>«Añadir a pantalla de inicio»</b>.</div>
       <div id="g-otro" hidden>Añade esta página a favoritos o a la pantalla de inicio de tu móvil.</div>
       <p class="nota" style="margin:10px 0 0">Si pierdes el enlace, pide al personal que te recupere la tarjeta con tu teléfono.</p>
     </div>
   </section>
 </main>
 <div class="celebra" id="celebra" hidden role="status" aria-live="polite"><div class="celebra__fig" id="celebra-fig"></div><div><small id="celebra-k"></small><b id="celebra-t"></b><span id="celebra-s"></span></div></div>
+<div class="selector guia" id="guia" hidden role="dialog" aria-modal="true" aria-labelledby="guia-t">
+  <div class="selector__caja">
+    <h2 id="guia-t">Añádela a tu inicio</h2>
+    <p id="guia-p">Tres toques y la tendrás como una app, con tu compañero y tus puntos.</p>
+    <ol id="guia-pasos"></ol>
+    <button type="button" class="btn" id="guia-copiar" hidden>COPIAR ENLACE DE MI TARJETA</button>
+    <button type="button" class="btn sec" id="guia-cerrar" style="margin-top:8px">ENTENDIDO</button>
+  </div>
+</div>
+<div class="guia__flecha" id="guia-flecha" hidden aria-hidden="true">↓</div>
 <div class="selector" id="selector" hidden role="dialog" aria-modal="true" aria-labelledby="sel-t">
   <div class="selector__caja">
     <h2 id="sel-t">Elige tu compañero</h2>
@@ -269,9 +295,48 @@
   else if (/iPhone|iPad|iPod/.test(ua)) document.getElementById('g-ios').hidden = false;
   else if (/Android/.test(ua)) document.getElementById('g-and').hidden = false;
   else document.getElementById('g-otro').hidden = false;
-  var promptInstalar;
-  addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); promptInstalar = e; document.getElementById('instalar').hidden = false; });
-  document.getElementById('instalar').onclick = function(){ if (promptInstalar) promptInstalar.prompt(); };
+  // Botón «Añadir a pantalla de inicio» junto a la tarjeta.
+  // Android/Chrome: abre directamente el aviso de instalar del sistema. iPhone: Apple no lo permite a ninguna web,
+  // así que abre una guía con los pasos y una flecha hacia el botón Compartir de Safari.
+  var promptInstalar, bInicio = document.getElementById('inicio'), guia = document.getElementById('guia');
+  var esIOSg = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var enApp = /Instagram|FBAN|FBAV|FB_IAB|TikTok|Line\/|GSA\//.test(ua);
+  var noSafari = esIOSg && /CriOS|FxiOS|EdgiOS/.test(ua);
+  if (!standalone) bInicio.hidden = false;
+  addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); promptInstalar = e; });
+  addEventListener('appinstalled', function(){ promptInstalar = null; bInicio.hidden = true; document.getElementById('guardar').hidden = true; });
+  var SH = '<span class="ic"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#0A7AFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11V1M4.5 4.5 8 1l3.5 3.5M5 7H2v10h12V7h-3"/></svg></span>';
+  var MAS = '<span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="1.6"><rect x="1" y="1" width="14" height="14" rx="3.5"/><path d="M8 4.5v7M4.5 8h7"/></svg></span>';
+  function abrirGuia(){
+    var pasos, flecha = false, copiar = false;
+    if (enApp) {
+      pasos = ['Esta app no deja guardar páginas. Pulsa <b>«Copiar enlace»</b> aquí abajo.', 'Abre <b>' + (esIOSg ? 'Safari' : 'Chrome') + '</b> y pega el enlace.', 'Allí pulsa este mismo botón rojo.'];
+      copiar = true;
+    } else if (esIOSg) {
+      pasos = ['Pulsa ' + SH + ' <b>Compartir</b> en la barra de ' + (noSafari ? 'tu navegador' : 'Safari') + (noSafari ? '' : ' (abajo; si no la ves, toca la dirección)') + '.', 'Baja y elige ' + MAS + ' <b>«Añadir a pantalla de inicio»</b>.', 'Pulsa <b>Añadir</b>. ¡Listo! Ábrela siempre desde el icono de Hanaki.'];
+      flecha = !noSafari && !/iPad/.test(ua) && !(/Macintosh/.test(ua));
+    } else {
+      pasos = ['Pulsa <b>⋮</b> (los tres puntos) arriba a la derecha.', 'Elige <b>«Añadir a pantalla de inicio»</b> o <b>«Instalar aplicación»</b>.', 'Confirma con <b>Añadir</b>. ¡Listo!'];
+    }
+    document.getElementById('guia-pasos').innerHTML = pasos.map(function(t){ return '<li><span>' + t + '</span></li>'; }).join('');
+    document.getElementById('guia-copiar').hidden = !copiar;
+    document.getElementById('guia-flecha').hidden = !flecha;
+    guia.hidden = false;
+  }
+  function cerrarGuia(){ guia.hidden = true; document.getElementById('guia-flecha').hidden = true; }
+  document.getElementById('guia-cerrar').onclick = cerrarGuia;
+  guia.addEventListener('click', function(e){ if (e.target === guia) cerrarGuia(); });
+  document.getElementById('guia-copiar').onclick = function(){
+    var b = this, url = location.origin + '/fidelidad/tarjeta.html?t=' + token;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ b.textContent = '¡ENLACE COPIADO!'; }, function(){ prompt('Copia este enlace:', url); });
+  };
+  bInicio.onclick = function(){
+    if (promptInstalar) {
+      promptInstalar.prompt();
+      promptInstalar.userChoice.then(function(r){ if (r && r.outcome === 'accepted') { bInicio.hidden = true; document.getElementById('guardar').hidden = true; } });
+      promptInstalar = null;
+    } else abrirGuia();
+  };
 
   // QR: contiene el enlace a la tarjeta (el personal lo escanea desde el panel)
   var qr = qrcode(0, 'M');
