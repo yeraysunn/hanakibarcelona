@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0A0A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Hanaki">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icono.png">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 <script src="config.js"></script>
-<script src="idioma.js?v=20261207"></script>
+<script src="idioma.js?v=20261207b"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="iconos.js?v=20261206d"></script>
 <script src="companeros.js?v=20261206d"></script>
@@ -160,6 +160,11 @@
 .selector__grid button.bloq{cursor:default;color:#8C867C}
 .selector__grid button.bloq em{font-style:normal;font-size:11px;font-weight:500;line-height:1.25}
 .selector__grid button.no{animation:tiembla .4s}
+/* atajos bajo la tarjeta: reservar (activo) · domicilio y recoger (próximamente) */
+.ir-a{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.ir-a__res{grid-column:1/-1;min-height:52px;padding:12px 10px;gap:8px;letter-spacing:.12em}
+.ir-a__pronto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:9px 8px;border:1px dashed rgba(243,239,232,.28);border-radius:18px;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:center;cursor:default}
+.ir-a__pronto small{font-size:10px;letter-spacing:.18em;color:var(--rojo)}
 /* botón añadir a inicio */
 .inicio{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 0;padding:12px 16px 12px 12px;border:1px solid var(--rojo);border-radius:18px;background:rgba(224,69,46,.1);color:var(--txt-hi);font:inherit;text-align:left;cursor:pointer;transition:background .3s var(--ease),transform .3s var(--ease)}
 .inicio:hover{background:rgba(224,69,46,.2)}.inicio:active{transform:scale(.98)}
@@ -192,7 +197,7 @@
 <script src="/estadisticas.js" defer></script>
 </head>
 <body>
-<main class="wrap" style="padding-top:max(28px,env(safe-area-inset-top))">
+<main class="wrap" style="padding-top:calc(env(safe-area-inset-top) + 40px)">
   <header class="cab"><a href="../"><img src="../assets/logo.png" alt="花木"><span>HANAKI</span></a></header>
 
   <div id="estado" class="cargando">Cargando tu tarjeta…</div>
@@ -225,6 +230,11 @@
       <div class="t-nombre" id="nombre"></div>
       <div class="fx" id="fx" aria-hidden="true"></div>
     </article>
+    <nav class="ir-a" aria-label="Más de Hanaki">
+      <a class="btn ir-a__res" href="/reservas/">📅 <span>Reservar mesa</span></a>
+      <span class="ir-a__pronto" aria-disabled="true">🛵 <span>A domicilio</span><small>Próximamente</small></span>
+      <span class="ir-a__pronto" aria-disabled="true">🥡 <span>Para recoger</span><small>Próximamente</small></span>
+    </nav>
 
     <button type="button" class="inicio" id="inicio" hidden><img src="icono.png" alt=""><span><b>Añadir a pantalla de inicio</b><small>Tenla siempre a mano, como una app</small></span><span class="inicio__mas" aria-hidden="true">+</span></button>
     <div class="avisos" id="avisos" hidden><span class="avisos__i" aria-hidden="true">🔔</span><div class="avisos__t" id="avisos-t"></div><button type="button" class="avisos__b" id="avisos-b" hidden></button></div>

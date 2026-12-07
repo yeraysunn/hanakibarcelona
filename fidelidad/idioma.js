@@ -85,6 +85,10 @@
     'Cada gato lleva sus puntos en la etiqueta': ['Cada gat porta els seus punts a l’etiqueta', 'Each cat has its points on the tag', 'Chaque chat a ses points sur l’étiquette'],
     'Según cuál elijas': ['Segons quin triïs', 'Depends on which one', 'Selon celui choisi'],
     'Próximamente': ['Properament', 'Coming soon', 'Bientôt'],
+    'Reservar mesa': ['Reservar taula', 'Book a table', 'Réserver une table'],
+    'A domicilio': ['A domicili', 'Delivery', 'Livraison'],
+    'Para recoger': ['Per recollir', 'Pick-up', 'À emporter'],
+    'Más de Hanaki': ['Més de Hanaki', 'More from Hanaki', 'Plus de Hanaki'],
     // ---------- tarjeta.html: fijos ----------
     'Cargando tu tarjeta…': ['Carregant la teva targeta…', 'Loading your card…', 'Chargement de votre carte…'],
     '¡Ya eres socio!': ['Ja ets soci!', 'You’re a member!', 'Vous êtes membre !'],
