@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../fidelidad/estilo.css">
 <link rel="stylesheet" href="/admin/panel.css?v=20261209">
-<script src="/admin/i18n.js?v=20261209"></script>
+<script src="/admin/i18n.js?v=20261210"></script>
 <script src="/admin/tabs.js?v=20261209"></script>
 <style>
 .wrap{max-width:760px}
@@ -31,27 +31,35 @@
 .mes-acc .hoy.ya{color:var(--muted)}
 .cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;color-scheme:dark;border:0;padding:0}
 .cal:focus-within{outline:2px solid var(--rojo);outline-offset:3px}
-.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:4px;margin-bottom:22px;background:var(--s1);border-radius:20px}
-.semana button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0 13px;border:0;border-radius:16px;background:none;color:var(--txt);cursor:pointer;transition:background .25s var(--sal),color .2s,transform .2s var(--sal)}
+.cal2{margin-bottom:14px}
+.dia-info{margin:6px 0 16px}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.semana button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0 14px;border:0;border-radius:14px;background:none;color:var(--txt);cursor:pointer;transition:background .25s var(--sal),color .2s,transform .2s var(--sal)}
 .semana button:active{transform:scale(.94)}
 .semana small{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
 .semana b{font:600 25px/1 var(--num);letter-spacing:.01em;color:var(--txt-hi)}
 .semana .pasado b{color:var(--muted)}
 .semana .es-hoy b,.semana .es-hoy small{color:var(--rojo-hi)}
-.semana i{position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ambar)}
-.semana button[aria-pressed="true"]{background:var(--txt-hi)}
+.semana i{position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--txt-hi)}
+.semana button[aria-pressed="true"]{background:var(--rojo)}
 .semana button[aria-pressed="true"] b,.semana button[aria-pressed="true"] small{color:var(--tinta)}
-.semana button[aria-pressed="true"] i{background:#9A6A00}
-.titdia{font:900 31px/1.02 var(--disp);text-transform:uppercase;letter-spacing:.005em;color:var(--txt-hi);margin:0 0 7px;text-wrap:balance}
-.resumen{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14.5px;color:var(--txt);margin-bottom:18px}
+.semana button[aria-pressed="true"] i{background:var(--tinta)}
+/* el día, en grande */
+.titdia{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin:0;font:900 clamp(46px,14.6vw,58px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.005em;color:var(--txt-hi)}
+.titdia em{font:900 19px/1 var(--disp);font-style:normal;letter-spacing:.06em;background:var(--rojo);color:var(--tinta);padding:6px 9px 4px;border-radius:7px;margin-bottom:.13em}
+.resumen{margin-top:9px;font-size:15px;color:var(--txt)}
 .resumen b{color:var(--txt-hi);font-weight:600}
-.resumen .falta{font-size:12px;font-weight:600;letter-spacing:.03em;padding:4px 10px;border-radius:99px;background:var(--ambar-t);color:var(--ambar)}
-/* avisos y horas */
-.aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;border:0;background:var(--ambar-t);color:#F3DDA6;padding:11px 12px 11px 16px;font-size:14px;line-height:1.4;margin-bottom:10px}
-.aviso span{margin-right:4px}
-.aviso button{background:rgba(237,187,76,.16);border:0;border-radius:99px;color:var(--ambar);font:600 13px/1 var(--body);padding:8px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.aviso button b{font-weight:700;color:#F8E4B0;margin-left:5px}
-.cier{border:0;background:var(--s1);border-radius:16px;margin-bottom:22px}
+/* por confirmar: barra roja (este día) y otros días */
+.cola{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;padding:11px 12px 11px 16px;border-radius:14px;background:var(--rojo);color:var(--tinta);font-size:15.5px;font-weight:600;line-height:1.3}
+.cola .n{flex:1 1 auto;display:flex;align-items:center;gap:10px;min-height:34px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cola .n b{font:700 33px/.8 var(--num);letter-spacing:.01em}
+.cola [data-ir]{border:0;border-radius:99px;background:rgba(10,10,10,.16);color:var(--tinta);font:600 13px/1 var(--body);padding:9px 12px;cursor:pointer;white-space:nowrap}
+.cola [data-ir] b{font-weight:700;margin-left:6px}
+.cola.otros{background:var(--s1);color:var(--txt-hi);font-size:14px;font-weight:500}
+.cola.otros span{flex:1 1 auto}
+.cola.otros [data-ir]{background:var(--rojo)}
+/* horas de reserva */
+.cier{border:0;background:var(--s1);border-radius:14px;margin-bottom:22px}
 .cier summary{list-style:none;cursor:pointer;padding:15px 14px 15px 16px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--txt-hi)}
 .cier summary::-webkit-details-marker{display:none}
 .cier summary b{flex:1;font-weight:600}
@@ -68,50 +76,80 @@
 .hrs button.off{background:var(--mal-t);color:var(--mal);text-decoration:line-through}
 .hrs button:disabled,.cier button:disabled{opacity:.45}
 .cier .todo{display:flex;gap:8px;margin-top:14px}.cier .todo button{flex:1;padding:13px 8px;border-radius:12px}
-/* reservas */
-.turno{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--muted);margin:0 2px 10px}
-.turno span{letter-spacing:0;font-weight:500;font-size:13.5px;color:var(--txt)}
-.tur{margin-bottom:22px}
-.res{border:0;background:var(--s1);border-radius:20px;padding:16px;margin-bottom:8px}
-.res.cancelada,.res.no_vino{opacity:.55}
-.cabeza{display:flex;align-items:flex-start;gap:14px}
-.res .h{flex:none;min-width:66px;font:900 32px/.95 var(--disp);letter-spacing:.005em;color:var(--txt-hi)}
-.quien{flex:1;min-width:0}
-.res h3{margin:0 0 3px;font-size:17px;line-height:1.25;font-weight:600;color:var(--txt-hi);overflow-wrap:anywhere}
-.res p{margin:0;font-size:14px;color:var(--txt);line-height:1.45}
-.res p b{color:var(--txt-hi);font-weight:600}
-.chip{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 10px;border:0;white-space:nowrap}
-.e-pendiente{background:var(--ambar-t);color:var(--ambar)}.e-confirmada{background:var(--ok-t);color:var(--ok)}.e-cancelada{background:var(--mal-t);color:var(--mal)}.e-llego{background:var(--azul-t);color:var(--azul)}.e-no_vino{background:var(--gris-t);color:var(--txt)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tag{font-size:11.5px;font-weight:600;padding:5px 10px;background:var(--s3);color:var(--txt-hi);letter-spacing:.05em}
-.tag.cli{background:var(--rojo);color:var(--tinta)}
-.res .coment{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);color:var(--txt-hi);font-style:italic}
-.contacto{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;font-size:13.5px;color:var(--muted);min-width:0}
-.contacto .tel{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border-radius:99px;background:var(--s2);color:var(--txt-hi);font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums}
+/* turnos */
+.turno{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px;font:900 25px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;color:var(--txt-hi)}
+.turno span{font:500 14px/1 var(--body);letter-spacing:0;text-transform:none;color:var(--txt)}
+.tur{margin-bottom:24px}
+/* cada reserva es una comanda: papel oscuro, hora grande y resguardo con los botones */
+.res{--pap:#1C1A18;--tin:#F3EFE8;--tin2:#BDB7AD;--raya:rgba(243,239,232,.2);position:relative;overflow:hidden;border:0;border-radius:14px;padding:0;margin-bottom:10px;background:var(--pap);color:var(--tin)}
+.res.llego{--pap:#121110;--tin2:#928C82}
+.res.cancelada,.res.no_vino{--pap:transparent;--tin:#BDB7AD;--tin2:#928C82;--raya:rgba(243,239,232,.2);opacity:1;outline:1.5px dashed rgba(243,239,232,.24);outline-offset:-1.5px}
+.band{padding:8px 14px 7px;background:var(--rojo);color:var(--tinta);font:900 16px/1 var(--disp);letter-spacing:.07em;text-transform:uppercase}
+.cabeza{display:flex;align-items:flex-start;gap:14px;padding:14px 14px 13px}
+.res .h{flex:none;width:86px;min-width:0;font:inherit;color:inherit}
+.res .h b{display:block;font:900 43px/.86 var(--disp);letter-spacing:-.005em;color:var(--tin)}
+.res .h span{display:block;margin-top:7px;font-size:14px;font-weight:700;color:var(--tin)}
+.res.cancelada .h b,.res.no_vino .h b{text-decoration:line-through;text-decoration-thickness:3px}
+.quien{flex:1;min-width:0;padding-top:1px}
+.res h3{margin:0 0 2px;font-size:18px;line-height:1.2;font-weight:600;color:var(--tin);overflow-wrap:anywhere}
+.res p{margin:0;font-size:14px;color:var(--tin2);line-height:1.45}
+.chip{float:right;margin:3px 0 4px 8px;padding:0;border:0;font-size:11px;font-weight:700;letter-spacing:.06em;white-space:nowrap;background:none}
+.e-confirmada{color:var(--ok)}.e-confirmada::before{content:"✓ "}
+.e-llego{padding:5px 10px;margin-top:0;background:#F3EFE8;color:var(--tinta)}
+.e-cancelada{color:var(--mal)}.e-no_vino{color:var(--tin)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{font-size:11px;font-weight:700;padding:4px 9px;background:#F3EFE8;color:var(--tinta);letter-spacing:.06em}
+.res.cancelada .tag,.res.no_vino .tag{background:var(--s3);color:var(--txt-hi)}
+.tag.cli,.res.cancelada .tag.cli{background:var(--rojo);color:var(--tinta)}
+.res .coment{margin-top:8px;padding:0;border-radius:0;background:none;color:var(--tin);font-style:italic}
+.contacto{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:13.5px;color:var(--tin2);min-width:0}
+.contacto .tel{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 11px;border-radius:99px;background:rgba(243,239,232,.1);color:var(--tin);font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
+.res.cancelada .contacto .tel,.res.no_vino .contacto .tel{background:var(--s2)}
 .contacto .tel svg{width:15px;height:15px;color:var(--ok)}
-.contacto span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acc{display:flex;gap:8px;margin-top:14px}
+.contacto span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc{position:relative;display:flex;gap:8px;margin:0;padding:12px 14px 14px;border-top:2px dashed var(--raya)}
+.acc::before,.acc::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.acc::before{left:-8px}.acc::after{right:-8px}
+.res.cancelada .acc::before,.res.cancelada .acc::after,.res.no_vino .acc::before,.res.no_vino .acc::after{display:none}
 .acc .btn{width:auto;flex:1 1 0;min-width:0;min-height:46px;padding:10px 6px;border-radius:13px;font-size:12.5px;letter-spacing:.06em}
+.acc .btn.sec,.acc .btn.sec:hover{background:none;border:1.5px solid rgba(243,239,232,.36);color:var(--tin)}
+.acc .btn.oro,.acc .btn.oro:hover{background:#F3EFE8;border-color:#F3EFE8;color:var(--tinta)}
 .acc .btn[data-e="cancelada"]{color:var(--mal)}
+.res.cancelada .acc .btn.sec,.res.no_vino .acc .btn.sec{border-color:rgba(243,239,232,.4);color:var(--txt-hi)}
 .acc .btn[data-e="confirmada"]:not(.sec){flex-grow:1.7}
-.acc .btn[data-e="llego"]{flex-grow:1.25}
+.acc .btn[data-e="llego"]{flex-grow:1.3}
+#lista .vacio{background:none;border:1.5px dashed rgba(243,239,232,.24);border-radius:14px}
+/* las comandas entran al cambiar de día (no en cada refresco) */
+#lista.entra .res{animation:comanda .5s var(--sal) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes comanda{from{opacity:0;transform:translateY(14px)}}
 /* mientras carga */
 .esq{display:grid;gap:10px;padding-top:6px}
 .esq i{display:block;border-radius:20px;background:var(--s1);animation:late 1.4s ease-in-out infinite}
 .esq i:nth-child(1){height:86px}.esq i:nth-child(2){height:54px;animation-delay:.12s}.esq i:nth-child(3){height:150px;animation-delay:.24s}.esq i:nth-child(4){height:150px;animation-delay:.36s}
 #panel:not([hidden]) + .esq{display:none}
 @keyframes late{50%{opacity:.45}}
-@media (hover:hover){.mes-acc button:hover,.mes-acc .cal:hover{background:var(--s2)}.semana button:not([aria-pressed="true"]):hover{background:var(--s2)}.hrs button:not(.off):hover,.cier .tt button:hover,.cier .todo button:not(:disabled):hover{background:var(--s3)}.contacto .tel:hover{background:var(--s3)}}
+@media (hover:hover){
+  .mes-acc button:hover,.mes-acc .cal:hover{background:var(--s2)}
+  .semana button:not([aria-pressed="true"]):hover{background:var(--s1)}
+  .hrs button:not(.off):hover,.cier .tt button:hover,.cier .todo button:not(:disabled):hover{background:var(--s3)}
+  .contacto .tel:hover{background:rgba(243,239,232,.18)}
+  .res.cancelada .contacto .tel:hover,.res.no_vino .contacto .tel:hover{background:var(--s3)}
+  .cola [data-ir]:hover{background:rgba(10,10,10,.28)}
+  .cola.otros [data-ir]:hover{background:var(--rojo-hi)}
+  .acc .btn.sec:not(:disabled):hover{background:rgba(243,239,232,.08);border-color:var(--tin)}
+  .acc .btn.oro:not(:disabled):hover{background:#fff;border-color:#fff}
+  .res.cancelada .acc .btn.sec:not(:disabled):hover,.res.no_vino .acc .btn.sec:not(:disabled):hover{background:var(--s2);border-color:var(--txt-hi)}
+}
 @media (min-width:1024px){
-  .cal2{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:8px 40px;align-items:start;margin-bottom:6px}
-  .cal2 .dia-info{padding-top:6px}
-  .titdia{font-size:40px}
-  .semana{margin-bottom:0}
+  .cal2{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-areas:"mes info" "sem info";gap:0 44px;align-items:start;margin-bottom:18px}
+  .cal2 .mes{grid-area:mes}.cal2 .semana{grid-area:sem}
+  .cal2 .dia-info{grid-area:info;margin:0;padding-top:2px}
+  .titdia{font-size:76px}
   #lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:0 24px;align-items:start}
   #lista .vacio{grid-column:1/-1}
   .res:has(.btn.sec:only-child) .acc .btn{flex:0 1 170px}
 }
-@media (prefers-reduced-motion:reduce){.esq i{animation:none}}
+@media (prefers-reduced-motion:reduce){.esq i,#lista.entra .res{animation:none}}
 </style>
 </head>
 <body>
@@ -125,22 +163,20 @@
 
   <section id="panel" hidden>
     <div class="cal2">
-      <div>
-        <div class="mes">
-          <b id="mes"></b>
-          <div class="mes-acc">
-            <button type="button" id="hoy" class="hoy">HOY</button>
-            <button type="button" id="ant" aria-label="Día anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
-            <button type="button" id="sig" aria-label="Día siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
-            <label class="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M3.5 10.2h17M8 3v3.6M16 3v3.6"/></svg><input type="date" id="fecha" aria-label="Día"></label>
-          </div>
+      <div class="mes">
+        <b id="mes"></b>
+        <div class="mes-acc">
+          <button type="button" id="hoy" class="hoy">HOY</button>
+          <button type="button" id="ant" aria-label="Día anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+          <button type="button" id="sig" aria-label="Día siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+          <label class="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M3.5 10.2h17M8 3v3.6M16 3v3.6"/></svg><input type="date" id="fecha" aria-label="Día"></label>
         </div>
-        <div class="semana" id="semana"></div>
       </div>
       <div class="dia-info">
-        <div class="titdia" id="titdia"></div>
+        <h2 class="titdia" id="titdia"></h2>
         <div class="resumen" id="resumen"></div>
       </div>
+      <div class="semana" id="semana"></div>
     </div>
     <div id="avisos"></div>
     <details class="cier" id="cier"><summary><b id="cier-t">Horas de reserva</b><span id="cier-res"></span></summary><div class="in" id="cier-in"></div></details>
@@ -154,7 +190,7 @@
   var $ = function(id){ return document.getElementById(id); };
   var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   var ESTADO = { pendiente: 'PENDIENTE', confirmada: 'CONFIRMADA', cancelada: 'CANCELADA', llego: 'HA LLEGADO', no_vino: 'NO VINO' };
-  var fechaSel = null, datos = [], hoy = null, conocidas = null, HORAS = null, cerradas = [];
+  var fechaSel = null, datos = [], hoy = null, conocidas = null, HORAS = null, cerradas = [], pintada = null, orden = 0;
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var tt; function toast(m){ var t = $('toast'); t.textContent = T(m); t.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ t.hidden = true; }, 3200); }
@@ -202,15 +238,21 @@
     $('fecha').value = fechaSel;
     pintarSemana(pendientes);
     if (window.HK_PENDIENTES) HK_PENDIENTES((pendientes || []).reduce(function(s, x){ return s + x.n; }, 0));
-    var tl = largo(fechaSel); $('titdia').textContent = (fechaSel === hoy ? T('Hoy · ') : fechaSel === mover(hoy, 1) ? T('Mañana · ') : '') + tl.charAt(0).toUpperCase() + tl.slice(1);
+    var pf = fechaSel.split('-').map(Number), dsem = new Date(pf[0], pf[1]-1, pf[2]).toLocaleDateString(HK_LOCALE, { weekday: 'long' });
+    var rel = fechaSel === hoy ? T('HOY') : fechaSel === mover(hoy, 1) ? T('MAÑANA') : '';
+    $('titdia').innerHTML = (rel ? '<em>' + rel + '</em>' : '') + '<span>' + (window.HK_LANG === 'zh' ? pf[2] + '日 ' + dsem : dsem + ' ' + pf[2]) + '</span>';
+    $('titdia').setAttribute('aria-label', (rel ? rel + ' · ' : '') + largo(fechaSel));
     var activas = datos.filter(function(r){ return r.estado !== 'cancelada' && r.estado !== 'no_vino'; });
     var pers = function(lst){ return lst.reduce(function(s, r){ return s + r.adultos + r.ninos + r.bebes; }, 0); };
     var nPend = datos.filter(function(r){ return r.estado === 'pendiente'; }).length;
-    $('resumen').innerHTML = '<span>' + T(activas.length === 1 ? '{n} reserva · {p} personas' : '{n} reservas · {p} personas', {n: '<b>' + activas.length + '</b>', p: '<b>' + pers(activas) + '</b>'}) + '</span>' +
-      (nPend ? '<span class="falta">' + T('{n} por confirmar', {n: nPend}) + '</span>' : '');
+    $('resumen').innerHTML = T(activas.length === 1 ? '{n} reserva · {p} personas' : '{n} reservas · {p} personas', {n: '<b>' + activas.length + '</b>', p: '<b>' + pers(activas) + '</b>'});
     var otras = (pendientes || []).filter(function(p){ return p.fecha !== fechaSel; });
-    $('avisos').innerHTML = otras.length ? '<div class="aviso"><span>' + T('Pendientes de confirmar en otros días: ') + '</span>' + otras.map(function(p){ return '<button type="button" data-ir="' + p.fecha + '" aria-label="' + esc(largo(p.fecha)) + ' (' + p.n + ')">' + esc(corto(p.fecha)) + '<b>' + p.n + '</b></button>'; }).join('') + '</div>' : '';
+    var chips = otras.map(function(p){ return '<button type="button" data-ir="' + p.fecha + '" aria-label="' + esc(largo(p.fecha)) + ' (' + p.n + ')">' + esc(corto(p.fecha)) + '<b>' + p.n + '</b></button>'; }).join('');
+    $('avisos').innerHTML = nPend ? '<div class="cola"><button type="button" class="n" data-primera>' + T('{n} por confirmar', {n: '<b>' + nPend + '</b>'}) + '</button>' + chips + '</div>'
+      : otras.length ? '<div class="cola otros"><span>' + T('Pendientes de confirmar en otros días: ') + '</span>' + chips + '</div>' : '';
+    $('lista').classList.toggle('entra', pintada !== fechaSel); pintada = fechaSel;
     if (!datos.length) { $('lista').innerHTML = '<div class="vacio">' + T('No hay reservas este día.') + '</div>'; return; }
+    orden = 0;
     var grupos = [['MEDIODÍA', datos.filter(function(r){ return r.hora < '17:00'; })], ['NOCHE', datos.filter(function(r){ return r.hora >= '17:00'; })]];
     $('lista').innerHTML = grupos.filter(function(g){ return g[1].length; }).map(function(g){
       var act = g[1].filter(function(r){ return r.estado !== 'cancelada' && r.estado !== 'no_vino'; });
@@ -226,13 +268,14 @@
     var acc = r.estado === 'pendiente' ? b('confirmada', 'CONFIRMAR', ' ') + b('cancelada', 'CANCELAR')
       : r.estado === 'confirmada' ? b('llego', 'HA LLEGADO', 'oro') + b('no_vino', 'NO VINO') + b('cancelada', 'CANCELAR')
       : b(r.estado === 'cancelada' ? 'pendiente' : 'confirmada', 'DESHACER');
-    return '<article class="res ' + r.estado + '"><div class="cabeza"><div class="h">' + r.hora + '</div>' +
-      '<div class="quien"><h3>' + esc(r.nombre) + '</h3><p><b>' + (r.adultos + r.ninos + r.bebes) + ' ' + T('pers.') + '</b> · ' + p.join(', ') + '</p></div>' +
-      '<span class="chip e-' + r.estado + '">' + T(ESTADO[r.estado]) + '</span></div>' +
+    return '<article class="res ' + r.estado + '" style="--i:' + (orden++) + '">' + (r.estado === 'pendiente' ? '<div class="band">' + T('POR CONFIRMAR') + '</div>' : '') +
+      '<div class="cabeza"><div class="h"><b>' + r.hora + '</b><span>' + (r.adultos + r.ninos + r.bebes) + ' ' + T('pers.') + '</span></div>' +
+      '<div class="quien">' + (r.estado === 'pendiente' ? '' : '<span class="chip e-' + r.estado + '">' + T(ESTADO[r.estado]) + '</span>') +
+      '<h3>' + esc(r.nombre) + '</h3><p>' + p.join(', ') + '</p>' +
       (tags ? '<div class="tags">' + tags + '</div>' : '') +
       (r.comentarios ? '<p class="coment">«' + esc(r.comentarios) + '»</p>' : '') +
       '<div class="contacto"><a class="tel" href="tel:' + esc(r.telefono) + '">' + TEL + esc(r.telefono) + '</a>' + (r.email ? '<span>' + esc(r.email) + '</span>' : '') + '</div>' +
-      '<div class="acc">' + acc + '</div></article>';
+      '</div></div><div class="acc">' + acc + '</div></article>';
   }
 
   $('lista').addEventListener('click', async function(e){
@@ -279,6 +322,11 @@
 
   var irA = function(e){ var b = e.target.closest('[data-ir]'); if (b) { fechaSel = b.dataset.ir; cargar(); } };
   $('avisos').addEventListener('click', irA);
+  $('avisos').addEventListener('click', function(e){
+    if (!e.target.closest('[data-primera]')) return;
+    var t = document.querySelector('.res.pendiente');
+    if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  });
   $('semana').addEventListener('click', irA);
   $('fecha').addEventListener('click', function(){ try { this.showPicker(); } catch(e){} });
   $('fecha').addEventListener('change', function(){ if ($('fecha').value) { fechaSel = $('fecha').value; cargar(); } });
