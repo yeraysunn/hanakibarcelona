@@ -19,37 +19,48 @@
 <script src="/admin/i18n.js?v=20261210"></script>
 <script src="/admin/marco.js?v=20261210"></script>
 <style>
-body{display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
-.bienvenida{width:100%;max-width:372px;text-align:center;position:relative}
-.icono{display:grid;place-items:center;width:92px;height:92px;margin:0 auto 26px;border-radius:26px;background:var(--s1);box-shadow:inset 0 1px 0 rgba(243,239,232,.07)}
-.icono img{width:62px;height:auto;display:block}
-.bienvenida .etq{justify-content:center;font-size:12px;letter-spacing:.14em;color:var(--txt)}
-.bienvenida h1{font-size:clamp(40px,11.6vw,50px);margin:10px 0 12px;white-space:nowrap}
-.bienvenida .lead{margin:0 auto 28px;max-width:32ch;font-size:15px;line-height:1.55;color:var(--muted);text-align:center;text-wrap:pretty}
-.bienvenida form{text-align:left}
-.bienvenida .campo input{height:56px;border-radius:16px;font-size:17px}
-.bienvenida .btn{min-height:56px;border-radius:16px;font-size:14px;letter-spacing:.1em}
-.bienvenida .nota{text-align:center;margin-top:18px}
-#idioma{position:fixed;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:5}
-#cargando{padding:8px 0 0}
+/* la entrada es una comanda: arriba quién eres, y en el resguardo (bajo la raya de corte) la contraseña */
+/* centrada si cabe; en pantallas bajas (o con el teclado abierto) se puede deslizar y el botón de idioma no la pisa */
+body{display:flex;box-sizing:border-box;min-height:100vh;min-height:100dvh;padding:calc(66px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));position:relative;overflow-x:hidden}
+.bienvenida{width:100%;max-width:404px;margin:auto;position:relative}
+.bienvenida .cabeza{padding:24px 22px 22px}
+.bienvenida .cabeza img{width:66px;height:auto;display:block;margin:0 0 28px}
+.bienvenida .etq{font-size:12px;letter-spacing:.14em;color:var(--txt)}
+.bienvenida h1{font-size:clamp(48px,16vw,68px);line-height:.88;margin:10px 0 0}
+.bienvenida h1 span,.bienvenida h1 em{display:block}
+.bienvenida form{padding:20px 22px 22px}
+.bienvenida .lead{margin:0 0 18px;font-size:15px;line-height:1.55;color:var(--txt);text-wrap:pretty}
+.bienvenida .campo input{height:56px;border-radius:12px;font-size:17px;background:#121110}
+.bienvenida .campo input:focus{background:#121110;border-color:var(--txt-hi)}
+.bienvenida .btn{min-height:62px;border-radius:12px;font:900 23px/1 var(--disp);letter-spacing:.04em}
+.bienvenida .nota{text-align:center;margin:16px 0 0}
+#idioma{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:5}
+#cargando{padding:0 22px 24px;text-align:left}
+@keyframes entrada{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bienvenida .tk{animation:entrada .5s var(--sal) both}
+@media (prefers-reduced-motion:reduce){.bienvenida .tk{animation:none}}
 </style>
 </head>
 <body>
 <button type="button" id="idioma"></button>
 <main class="bienvenida">
-  <div class="icono"><img src="/assets/logo.png" alt="花木 Hanaki"></div>
-  <div class="etq">Panel Hanaki</div>
-  <h1><span>Bienvenido</span> <em>admin</em></h1>
+ <div class="tk">
+  <div class="cabeza">
+    <img src="/assets/logo.png" alt="花木 Hanaki">
+    <div class="etq">Panel Hanaki</div>
+    <h1><span>Bienvenido</span> <em>admin</em></h1>
+  </div>
 
   <div id="cargando" class="cargando">Comprobando…</div>
 
-  <form id="login" hidden>
+  <form id="login" class="resg" hidden>
     <p class="lead">Pon la contraseña para entrar a reservas, fidelización, carta, estadísticas y promociones.</p>
     <div id="l-err" class="err" hidden></div>
     <div class="campo"><label for="pass">CONTRASEÑA</label><input id="pass" type="password" autocomplete="current-password" required></div>
     <button class="btn" type="submit" id="entrar">ENTRAR</button>
     <p class="nota">Este dispositivo se queda conectado 30 días.</p>
   </form>
+ </div>
 </main>
 <script>
 (function(){

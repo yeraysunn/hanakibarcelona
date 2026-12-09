@@ -28,29 +28,31 @@
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;height:36px;padding:0 14px;border:0;background:var(--s1);color:var(--txt);font-size:13.5px;font-weight:500;letter-spacing:0;cursor:pointer}
 .resumen{font-size:13.5px;color:var(--muted);margin:10px 2px 0}
-.grupo{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--muted);margin:24px 2px 10px}
-/* cada grupo es una lista seguida, con líneas finas entre platos */
-.it{border:0;border-top:1px solid var(--linea);border-radius:0;background:var(--s1);padding:14px 16px;margin:0}
-.grupo + .it{border-top:0;border-radius:18px 18px 0 0}
-.it:has(+ .grupo),.it:last-child{border-radius:0 0 18px 18px}
-.grupo + .it:has(+ .grupo),.grupo + .it:last-child{border-radius:18px}
+.grupo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:900 25px/1 var(--disp);letter-spacing:.02em;color:var(--txt-hi);margin:28px 4px 10px}
+.grupo span{font:500 14px/1 var(--body);letter-spacing:0;color:var(--muted)}
+/* cada grupo es una comanda: una sola pieza oscura con una raya de corte entre plato y plato */
+.it{border:0;border-top:1px dashed var(--raya);border-radius:0;background:var(--tk);padding:15px 16px;margin:0}
+.grupo + .it{border-top:0;border-radius:14px 14px 0 0}
+.it:has(+ .grupo),.it:last-child{border-radius:0 0 14px 14px}
+.grupo + .it:has(+ .grupo),.grupo + .it:last-child{border-radius:14px}
 .it.oculto .nom{opacity:.5}
+.it.ago .nom b{text-decoration:line-through;text-decoration-color:var(--rojo);text-decoration-thickness:2px}
 .fila{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
 .nom{flex:1 1 200px;min-width:0}
-.nom b{color:var(--txt-hi);font-size:15.5px;font-weight:600}
+.nom b{color:var(--txt-hi);font-size:16.5px;font-weight:600}
 .nom small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
-.nom .pr{color:var(--rojo-hi);font:600 19px/1 var(--num);letter-spacing:.02em;margin-left:8px}
+.nom .pr{color:var(--txt-hi);font:900 21px/1 var(--disp);letter-spacing:.01em;margin-left:10px}
 .chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border:0;margin-left:8px;vertical-align:2px;white-space:nowrap}
-.c-ago{background:var(--mal-t);color:var(--mal)}.c-ocu{background:var(--gris-t);color:var(--txt)}.c-mod{background:var(--azul-t);color:var(--azul)}
+.c-ago{background:var(--rojo);color:var(--tinta)}.c-ocu{background:var(--gris-t);color:var(--txt)}.c-mod{background:var(--azul-t);color:var(--azul)}
 .acc{display:flex;gap:6px}
-.acc button{height:34px;padding:0 12px;border:0;border-radius:99px;background:var(--s2);color:var(--txt-hi);font-size:11.5px;font-weight:600;letter-spacing:.05em;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.acc button.on{background:var(--rojo-t);color:#FF8F7A}
+.acc button{height:36px;padding:0 12px;border:1px solid var(--linea2);border-radius:10px;background:none;color:var(--txt-hi);font-size:11.5px;font-weight:600;letter-spacing:.05em;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.acc button.on{background:var(--rojo);border-color:var(--rojo);color:var(--tinta)}
 .acc button:disabled{opacity:.5}
-.ed{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ed{margin-top:15px;padding-top:15px;border-top:2px dashed var(--raya);display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ed label{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--txt);min-width:0}
 .ed label.ancho{grid-column:1/-1}
-.ed input{height:46px;background:var(--s2);border:1px solid transparent;border-radius:13px;color:var(--txt-hi);padding:0 13px;outline:none;min-width:0;font-weight:400;letter-spacing:0}
-.ed input:focus{border-color:var(--linea2)}
+.ed input{height:46px;background:#121110;border:1px solid var(--linea);border-radius:12px;color:var(--txt-hi);padding:0 13px;outline:none;min-width:0;font-weight:400;letter-spacing:0}
+.ed input:focus{border-color:var(--txt-hi)}
 .ed .bts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 .ed .bts .btn{width:auto;flex:1 1 140px;min-height:46px;padding:10px 12px;font-size:12.5px}
 .ed .bts .btn.sec{background:var(--s3);border-color:var(--s3)}
@@ -133,7 +135,7 @@
         return !q || (it.n + ' ' + v.n + ' ' + (v.u || '')).toLowerCase().indexOf(q) >= 0;
       });
       total += its.length;
-      return its.length ? '<div class="grupo">' + esc(g.grupo).toUpperCase() + '</div>' + its.map(fila).join('') : '';
+      return its.length ? '<div class="grupo">' + esc(g.grupo).toUpperCase() + '<span>' + its.length + '</span></div>' + its.map(fila).join('') : '';
     }).join('');
     $('resumen').textContent = T('Agotados hoy: {a} · Ocultos: {o}', { a: nAgo, o: nOcu });
     $('lista').innerHTML = html || '<div class="vacio">' + T('No hay nada que coincida.') + '</div>';
@@ -141,7 +143,7 @@
 
   function fila(it){
     var v = ver(it), ab = st.abierto === it.clave, k = esc(it.clave);
-    var h = '<div class="it' + (v.ocu ? ' oculto' : '') + '" data-k="' + k + '"><div class="fila"><div class="nom"><b>' + esc(v.n) + '</b>' +
+    var h = '<div class="it' + (v.ocu ? ' oculto' : '') + (v.ago ? ' ago' : '') + '" data-k="' + k + '"><div class="fila"><div class="nom"><b>' + esc(v.n) + '</b>' +
       (v.pr ? '<span class="pr">' + esc(v.pr) + ' €</span>' : '') +
       (v.ago ? '<span class="chip c-ago">' + T('AGOTADO HOY') + '</span>' : '') + (v.ocu ? '<span class="chip c-ocu">' + T('OCULTO') + '</span>' : '') + (v.mod ? '<span class="chip c-mod">' + T('EDITADO') + '</span>' : '') +
       (v.u ? '<small>' + esc(v.u) + '</small>' : '') + '</div>' +
