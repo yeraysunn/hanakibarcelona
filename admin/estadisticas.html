@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A0A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Admin Hanaki">
 <link rel="icon" type="image/png" href="/fidelidad/icono.png">
@@ -14,60 +15,67 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/fidelidad/estilo.css">
-<script src="/admin/i18n.js?v=20261113"></script>
-<script src="/admin/tabs.js?v=20261113"></script>
+<link rel="stylesheet" href="/admin/panel.css?v=20261209">
+<script src="/admin/i18n.js?v=20261209"></script>
+<script src="/admin/tabs.js?v=20261209"></script>
 <style>
-#idioma{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid rgba(243,239,232,.35);color:var(--txt-hi);padding:9px 12px;font-size:12px;font-weight:600;letter-spacing:.08em;cursor:pointer}#idioma:hover{border-color:var(--oro);color:var(--oro)}#idioma span{font:inherit;letter-spacing:inherit;color:inherit}
-.wrap{max-width:860px}
-.rango{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
-.rango button{background:none;border:1px solid var(--linea);color:var(--txt);padding:11px 8px;font-size:11px;font-weight:600;letter-spacing:.16em;cursor:pointer}
-.rango button[aria-pressed="true"]{border-color:var(--oro);color:var(--oro)}
-.periodo{font-size:13px;color:var(--muted);margin:0 0 18px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);margin-bottom:28px}
-.kpi{background:var(--bg2);padding:16px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.kpi small{font-size:10.5px;font-weight:600;letter-spacing:.18em;color:var(--oro2)}
-.kpi b{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:38px;line-height:1;color:var(--txt-hi);font-variant-numeric:tabular-nums}
-.kpi span{font-size:12.5px;color:var(--muted)}
-.kpi .sube{color:#5FB37A}.kpi .baja{color:#E36B74}
+.wrap{max-width:900px}
+.rango{margin:2px 0 10px}
+.periodo{font-size:13.5px;color:var(--muted);margin:0 2px 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:0;border-radius:20px;overflow:hidden;margin-bottom:12px}
+.kpi{background:var(--s1);padding:16px 16px 15px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.kpi small{font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--txt)}
+.kpi b{font:700 38px/1 var(--num);letter-spacing:.01em;color:var(--txt-hi);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.kpi .sube{color:var(--ok);font-weight:600}.kpi .baja{color:var(--mal);font-weight:600}
 @media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}}
-h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:26px;color:var(--txt-hi);margin:0 0 4px}
-.sub{font-size:13px;color:var(--muted);margin:0 0 14px}
-.bloque{margin-bottom:34px}
-.graf{position:relative;height:180px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--linea);padding-top:20px}
-.graf .col{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;position:relative;cursor:default}
-.graf .col i{display:block;width:100%;background:var(--oro);border-radius:3px 3px 0 0;min-height:1px}
+h2{font:900 24px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em;color:var(--txt-hi);margin:0 0 5px}
+.sub{font-size:13.5px;line-height:1.5;color:var(--muted);margin:0 0 16px}
+.bloque,.dos > div{background:var(--s1);border-radius:20px;padding:20px 18px;margin-bottom:12px;min-width:0}
+.dos.bloque{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:none;padding:0}
+.dos > div{margin:0}
+@media (max-width:640px){.dos.bloque{grid-template-columns:1fr}}
+.graf{position:relative;height:180px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--linea);padding-top:22px}
+.graf .col{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;position:relative;cursor:default;outline:none}
+.graf .col i{display:block;width:100%;background:var(--rojo);border-radius:4px 4px 0 0;min-height:1px;transition:background .15s}
 .graf .col:hover i,.graf .col:focus i{background:var(--txt-hi)}
-.ejes{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
-.tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--linea);color:var(--txt-hi);font-size:12.5px;padding:7px 10px;white-space:nowrap;pointer-events:none;z-index:3;display:none}
+.ejes{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+.tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--txt-hi);color:var(--tinta);border-radius:9px;font-size:12.5px;font-weight:500;padding:7px 10px;white-space:nowrap;pointer-events:none;z-index:3;display:none;box-shadow:0 8px 20px rgba(0,0,0,.5)}
 .graf .col:hover .tip,.graf .col:focus .tip{display:block}
-.max{position:absolute;top:0;left:0;font-size:11.5px;color:var(--muted)}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-@media (max-width:640px){.dos{grid-template-columns:1fr}}
-.rank{display:flex;flex-direction:column;gap:10px}
-.rk{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+.graf .col:nth-child(-n+8) .tip{left:0;transform:none}.graf .col:nth-last-child(-n+7) .tip{left:auto;right:0;transform:none}
+.max{position:absolute;top:0;left:0;font-size:12px;color:var(--muted)}
+.rank{display:flex;flex-direction:column;gap:12px}
+.rk{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14.5px}
 .rk span{color:var(--txt-hi);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rk b{font-weight:500;color:var(--txt);font-variant-numeric:tabular-nums}
-.rk .barra{grid-column:1/-1;height:6px;background:rgba(243,239,232,.06);border-radius:3px;overflow:hidden}
-.rk .barra i{display:block;height:100%;background:var(--oro);border-radius:3px}
-.vacio{border:1px dashed var(--linea);padding:20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
-.nota-priv{font-size:12.5px;line-height:1.6;color:var(--muted);border-top:1px solid var(--linea);padding-top:16px}
-.lv{display:flex;flex-direction:column;border-top:1px solid var(--linea)}
-.lv .v{display:grid;grid-template-columns:92px 1fr;gap:3px 14px;padding:12px 2px;border-bottom:1px solid var(--linea);font-size:14px}
-.lv .v time{grid-row:span 3;color:var(--txt-hi);font-variant-numeric:tabular-nums;line-height:1.3}
-.lv .v time b{display:block;font-family:var(--disp);font-weight:900;font-size:26px;line-height:1}
-.lv .v .o{color:var(--txt-hi)}.lv .v .o small{color:var(--muted);font-size:12.5px}
-.lv .v .pg{color:var(--muted);font-size:13px;line-height:1.45}
-.lv .v .ac{display:flex;flex-wrap:wrap;gap:5px}.lv .v .ac span{font-size:11.5px;border:1px solid var(--oro);color:var(--oro);padding:3px 8px;border-radius:99px}
-.lv-mas{margin-top:12px;background:none;border:1px solid var(--linea);color:var(--txt);padding:11px 16px;font-size:11px;font-weight:600;letter-spacing:.16em;cursor:pointer;width:100%}
+.rk b{font:600 19px/1.1 var(--num);letter-spacing:.02em;color:var(--txt-hi);font-variant-numeric:tabular-nums}
+.rk .barra{grid-column:1/-1;height:6px;background:var(--s3);border-radius:3px;overflow:hidden}
+.rk .barra i{display:block;height:100%;background:var(--rojo);border-radius:3px}
+.bloque .vacio,.dos .vacio{background:var(--s2);padding:22px 18px}
+.nota-priv{font-size:12.5px;line-height:1.6;color:var(--muted);margin:18px 2px 0}
+.lv{display:flex;flex-direction:column}
+.lv .v{display:grid;grid-template-columns:86px 1fr;gap:3px 14px;padding:13px 0;border-top:1px solid var(--linea);font-size:14px}
+.lv .v:first-child{border-top:0;padding-top:0}
+.lv .v time{grid-row:span 3;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums;line-height:1.3}
+.lv .v time b{display:block;font:700 27px/1.05 var(--num);letter-spacing:.01em;color:var(--txt-hi)}
+.lv .v .o{color:var(--txt-hi);font-weight:500}.lv .v .o small{color:var(--muted);font-size:13px;font-weight:400}
+.lv .v .pg{color:var(--txt);font-size:13.5px;line-height:1.45}
+.lv .v .ac{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}.lv .v .ac span{font-size:11.5px;font-weight:600;border:0;background:var(--rojo-t);color:#FF8F7A;padding:4px 9px;border-radius:99px}
+.lv-mas{margin-top:14px;background:var(--s2);border:0;border-radius:13px;color:var(--txt-hi);height:46px;font-size:12.5px;font-weight:600;letter-spacing:.06em;cursor:pointer;width:100%}
+@media (hover:hover){.lv-mas:hover{background:var(--s3)}}
+@media (min-width:1024px){.bloque,.dos > div{padding:24px}}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header class="cab"><a href="/admin/"><img src="/assets/logo.png" alt="花木"><span>HANAKI</span></a><div style="display:flex;gap:8px"><button type="button" id="idioma"></button><button id="salir" class="btn sec" style="width:auto;padding:10px 14px;font-size:10px" hidden>SALIR</button></div></header>
+  <header class="cab">
+    <a class="marca" href="/admin/"><img src="/assets/logo.png" alt="花木 Hanaki"></a>
+    <h1 class="tit">ESTADÍSTICAS</h1>
+    <div class="cab-acc"><button type="button" id="idioma"></button><button type="button" id="salir" title="Salir" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4H6.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M15 16l4-4-4-4M19 12H9.5"/></svg><span>Salir</span></button></div>
+  </header>
+  <nav class="tabs" data-on="estadisticas"></nav><script>window.HK_MENU && HK_MENU()</script>
 
   <div id="cargando" class="cargando">Cargando estadísticas…</div>
   <section id="panel" hidden>
-    <nav class="tabs" data-on="estadisticas"></nav>
     <div class="rango" role="group" aria-label="Periodo"><button type="button" data-d="7">7 DÍAS</button><button type="button" data-d="30">30 DÍAS</button><button type="button" data-d="90">90 DÍAS</button></div>
     <p class="periodo" id="periodo"></p>
 

@@ -24,6 +24,10 @@
     'Error': '出错了',
     // comunes
     'SALIR': '退出',
+    'Salir': '退出',
+    'PROMOCIONES': '促销',
+    '{n} por confirmar': '{n} 个待确认',
+    'Horas de reserva': '可预订时间',
     'RESERVAS': '预订',
     'FIDELIZACIÓN': '会员卡',
     'CARTA': '菜单',

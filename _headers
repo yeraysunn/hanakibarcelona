@@ -3,3 +3,5 @@
   Cache-Control: no-cache
 /admin/i18n.js
   Cache-Control: no-cache
+/admin/panel.css
+  Cache-Control: no-cache

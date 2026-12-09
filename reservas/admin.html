@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A0A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Reservas Hanaki">
 <link rel="icon" type="image/png" href="../fidelidad/icono.png">
@@ -14,69 +15,138 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../fidelidad/estilo.css">
-<script src="/admin/i18n.js?v=20261113"></script>
-<script src="/admin/tabs.js?v=20261113"></script>
+<link rel="stylesheet" href="/admin/panel.css?v=20261209">
+<script src="/admin/i18n.js?v=20261209"></script>
+<script src="/admin/tabs.js?v=20261209"></script>
 <style>
-#idioma{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid rgba(243,239,232,.35);color:var(--txt-hi);padding:9px 12px;font-size:12px;font-weight:600;letter-spacing:.08em;cursor:pointer}#idioma:hover{border-color:var(--oro);color:var(--oro)}#idioma span{font:inherit;letter-spacing:inherit;color:inherit}
 .wrap{max-width:760px}
-.dia{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.dia button{width:48px;height:48px;border:1px solid var(--linea);background:var(--bg2);color:var(--txt-hi);font-size:18px;cursor:pointer}
-.dia input{flex:1;min-width:0;height:48px;box-sizing:border-box;background:var(--bg2);border:1px solid var(--linea);color:var(--txt-hi);padding:0 12px;color-scheme:dark}
-.dia .hoy{width:auto;padding:0 14px;font-size:11px;font-weight:600;letter-spacing:.16em}
-.titdia{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:30px;color:var(--txt-hi);margin:4px 0 4px}
-.resumen{font-size:14px;color:var(--muted);margin-bottom:18px}
-.aviso{border:1px solid rgba(224,69,46,.55);background:rgba(224,69,46,.12);padding:12px 14px;font-size:14px;margin-bottom:18px;line-height:1.6}
-.aviso button{background:none;border:none;color:var(--oro);text-decoration:underline;cursor:pointer;font:inherit;padding:0 2px}
-.turno{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:600;letter-spacing:.24em;color:var(--oro2);margin:22px 0 10px;border-bottom:1px solid var(--linea);padding-bottom:8px}
-.turno span{letter-spacing:.06em;font-weight:500;color:var(--txt)}
-.res{border:1px solid var(--linea);background:var(--bg2);padding:14px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
-.res.cancelada,.res.no_vino{opacity:.5}
-.res .h{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:30px;line-height:1;color:var(--txt-hi);grid-row:span 2}
-.res h3{margin:0;font-size:16px;font-weight:600;color:var(--txt-hi);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.res p{margin:0;font-size:13.5px;color:var(--txt);line-height:1.5}
-.res p a{color:var(--txt-hi)}
-.chip{font-size:10px;font-weight:600;letter-spacing:.12em;padding:3px 7px;border:1px solid currentColor}
-.e-pendiente{color:#E9B949}.e-confirmada{color:#5FB37A}.e-cancelada{color:#E36B74}.e-llego{color:#7FB2F0}.e-no_vino{color:#A9A39A}
-.tag{font-size:11px;padding:2px 7px;background:#2a2622;color:var(--oro);letter-spacing:.06em}
-.tag.cli{background:var(--rojo);color:var(--tinta);font-weight:600}
-.acc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.acc .btn{width:auto;flex:1 1 120px;padding:12px 8px;font-size:10.5px;letter-spacing:.14em}
-.vacio{border:1px dashed var(--linea);padding:28px;text-align:center;color:var(--muted);font-size:14px}
-.cier{border:1px solid var(--linea);background:var(--bg2);margin-bottom:18px}
-.cier summary{list-style:none;cursor:pointer;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--txt-hi)}
+/* mes, botones de día y tira de la semana */
+.mes{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.mes b{font-size:15px;font-weight:600;color:var(--txt-hi)}
+.mes-acc{display:flex;align-items:center;gap:6px}
+.mes-acc button,.mes-acc .cal{position:relative;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:var(--s1);color:var(--txt-hi);cursor:pointer;transition:background .2s,transform .2s var(--sal)}
+.mes-acc button:active,.mes-acc .cal:active{transform:scale(.92)}
+.mes-acc svg{width:19px;height:19px}
+.mes-acc .hoy{width:auto;padding:0 15px;border-radius:99px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--rojo-hi)}
+.mes-acc .hoy.ya{color:var(--muted)}
+.cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;color-scheme:dark;border:0;padding:0}
+.cal:focus-within{outline:2px solid var(--rojo);outline-offset:3px}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:4px;margin-bottom:22px;background:var(--s1);border-radius:20px}
+.semana button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0 13px;border:0;border-radius:16px;background:none;color:var(--txt);cursor:pointer;transition:background .25s var(--sal),color .2s,transform .2s var(--sal)}
+.semana button:active{transform:scale(.94)}
+.semana small{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.semana b{font:600 25px/1 var(--num);letter-spacing:.01em;color:var(--txt-hi)}
+.semana .pasado b{color:var(--muted)}
+.semana .es-hoy b,.semana .es-hoy small{color:var(--rojo-hi)}
+.semana i{position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ambar)}
+.semana button[aria-pressed="true"]{background:var(--txt-hi)}
+.semana button[aria-pressed="true"] b,.semana button[aria-pressed="true"] small{color:var(--tinta)}
+.semana button[aria-pressed="true"] i{background:#9A6A00}
+.titdia{font:900 31px/1.02 var(--disp);text-transform:uppercase;letter-spacing:.005em;color:var(--txt-hi);margin:0 0 7px;text-wrap:balance}
+.resumen{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14.5px;color:var(--txt);margin-bottom:18px}
+.resumen b{color:var(--txt-hi);font-weight:600}
+.resumen .falta{font-size:12px;font-weight:600;letter-spacing:.03em;padding:4px 10px;border-radius:99px;background:var(--ambar-t);color:var(--ambar)}
+/* avisos y horas */
+.aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;border:0;background:var(--ambar-t);color:#F3DDA6;padding:11px 12px 11px 16px;font-size:14px;line-height:1.4;margin-bottom:10px}
+.aviso span{margin-right:4px}
+.aviso button{background:rgba(237,187,76,.16);border:0;border-radius:99px;color:var(--ambar);font:600 13px/1 var(--body);padding:8px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.aviso button b{font-weight:700;color:#F8E4B0;margin-left:5px}
+.cier{border:0;background:var(--s1);border-radius:16px;margin-bottom:22px}
+.cier summary{list-style:none;cursor:pointer;padding:15px 14px 15px 16px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--txt-hi)}
 .cier summary::-webkit-details-marker{display:none}
-.cier summary span{font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--muted)}
-.cier summary span.hay{color:#E36B74}
+.cier summary b{flex:1;font-weight:600}
+.cier summary span{font-size:13.5px;color:var(--muted)}
+.cier summary span.hay{color:var(--mal)}
+.cier summary::after{content:"";width:18px;height:18px;flex:none;transition:transform .3s var(--sal);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23928C82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat}
+.cier[open] summary::after{transform:rotate(180deg)}
 .cier .in{padding:0 14px 14px}
-.cier .nota{font-size:13px;color:var(--muted);margin:0 0 6px;line-height:1.5}
-.cier .tt{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--oro2);margin:14px 0 8px}
-.cier .tt button,.cier .todo button{background:none;border:1px solid var(--linea);color:var(--txt-hi);padding:7px 10px;font-size:10px;font-weight:600;letter-spacing:.12em;cursor:pointer}
+.cier .nota{font-size:13.5px;margin:0 0 4px;line-height:1.5}
+.cier .tt{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--muted);margin:16px 0 8px}
+.cier .tt button,.cier .todo button{background:var(--s2);border:0;border-radius:99px;color:var(--txt-hi);padding:8px 12px;font-size:11.5px;font-weight:600;letter-spacing:.05em;cursor:pointer}
 .hrs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.hrs button{background:#0f0f0f;border:1px solid var(--linea);color:var(--txt-hi);padding:11px 0;font:600 17px/1 var(--num,inherit);cursor:pointer}
-.hrs button.off{background:rgba(227,107,116,.14);border-color:rgba(227,107,116,.6);color:#E36B74;text-decoration:line-through}
-.hrs button:disabled,.cier button:disabled{opacity:.5}
-.cier .todo{display:flex;gap:8px;margin-top:14px}.cier .todo button{flex:1;padding:12px 8px}
-#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#141414;border:1px solid var(--oro);color:var(--txt-hi);padding:14px 18px;font-size:14px;max-width:calc(100% - 32px);text-align:center}
+.hrs button{background:var(--s2);border:0;border-radius:12px;color:var(--txt-hi);padding:11px 0;font:600 19px/1 var(--num);letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
+.hrs button.off{background:var(--mal-t);color:var(--mal);text-decoration:line-through}
+.hrs button:disabled,.cier button:disabled{opacity:.45}
+.cier .todo{display:flex;gap:8px;margin-top:14px}.cier .todo button{flex:1;padding:13px 8px;border-radius:12px}
+/* reservas */
+.turno{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--muted);margin:0 2px 10px}
+.turno span{letter-spacing:0;font-weight:500;font-size:13.5px;color:var(--txt)}
+.tur{margin-bottom:22px}
+.res{border:0;background:var(--s1);border-radius:20px;padding:16px;margin-bottom:8px}
+.res.cancelada,.res.no_vino{opacity:.55}
+.cabeza{display:flex;align-items:flex-start;gap:14px}
+.res .h{flex:none;min-width:66px;font:900 32px/.95 var(--disp);letter-spacing:.005em;color:var(--txt-hi)}
+.quien{flex:1;min-width:0}
+.res h3{margin:0 0 3px;font-size:17px;line-height:1.25;font-weight:600;color:var(--txt-hi);overflow-wrap:anywhere}
+.res p{margin:0;font-size:14px;color:var(--txt);line-height:1.45}
+.res p b{color:var(--txt-hi);font-weight:600}
+.chip{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 10px;border:0;white-space:nowrap}
+.e-pendiente{background:var(--ambar-t);color:var(--ambar)}.e-confirmada{background:var(--ok-t);color:var(--ok)}.e-cancelada{background:var(--mal-t);color:var(--mal)}.e-llego{background:var(--azul-t);color:var(--azul)}.e-no_vino{background:var(--gris-t);color:var(--txt)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:11.5px;font-weight:600;padding:5px 10px;background:var(--s3);color:var(--txt-hi);letter-spacing:.05em}
+.tag.cli{background:var(--rojo);color:var(--tinta)}
+.res .coment{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);color:var(--txt-hi);font-style:italic}
+.contacto{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;font-size:13.5px;color:var(--muted);min-width:0}
+.contacto .tel{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border-radius:99px;background:var(--s2);color:var(--txt-hi);font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums}
+.contacto .tel svg{width:15px;height:15px;color:var(--ok)}
+.contacto span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc{display:flex;gap:8px;margin-top:14px}
+.acc .btn{width:auto;flex:1 1 0;min-width:0;min-height:46px;padding:10px 6px;border-radius:13px;font-size:12.5px;letter-spacing:.06em}
+.acc .btn[data-e="cancelada"]{color:var(--mal)}
+.acc .btn[data-e="confirmada"]:not(.sec){flex-grow:1.7}
+.acc .btn[data-e="llego"]{flex-grow:1.25}
+/* mientras carga */
+.esq{display:grid;gap:10px;padding-top:6px}
+.esq i{display:block;border-radius:20px;background:var(--s1);animation:late 1.4s ease-in-out infinite}
+.esq i:nth-child(1){height:86px}.esq i:nth-child(2){height:54px;animation-delay:.12s}.esq i:nth-child(3){height:150px;animation-delay:.24s}.esq i:nth-child(4){height:150px;animation-delay:.36s}
+#panel:not([hidden]) + .esq{display:none}
+@keyframes late{50%{opacity:.45}}
+@media (hover:hover){.mes-acc button:hover,.mes-acc .cal:hover{background:var(--s2)}.semana button:not([aria-pressed="true"]):hover{background:var(--s2)}.hrs button:not(.off):hover,.cier .tt button:hover,.cier .todo button:not(:disabled):hover{background:var(--s3)}.contacto .tel:hover{background:var(--s3)}}
+@media (min-width:1024px){
+  .cal2{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:8px 40px;align-items:start;margin-bottom:6px}
+  .cal2 .dia-info{padding-top:6px}
+  .titdia{font-size:40px}
+  .semana{margin-bottom:0}
+  #lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:0 24px;align-items:start}
+  #lista .vacio{grid-column:1/-1}
+  .res:has(.btn.sec:only-child) .acc .btn{flex:0 1 170px}
+}
+@media (prefers-reduced-motion:reduce){.esq i{animation:none}}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header class="cab"><a href="/admin/"><img src="../assets/logo.png" alt="花木"><span>HANAKI</span></a><div style="display:flex;gap:8px"><button type="button" id="idioma"></button><button id="salir" class="btn sec" style="width:auto;padding:10px 14px;font-size:10px" hidden>SALIR</button></div></header>
+  <header class="cab">
+    <a class="marca" href="/admin/"><img src="../assets/logo.png" alt="花木 Hanaki"></a>
+    <h1 class="tit">RESERVAS</h1>
+    <div class="cab-acc"><button type="button" id="idioma"></button><button type="button" id="salir" title="Salir" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4H6.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M15 16l4-4-4-4M19 12H9.5"/></svg><span>Salir</span></button></div>
+  </header>
+  <nav class="tabs" data-on="reservas"></nav><script>window.HK_MENU && HK_MENU()</script>
 
   <section id="panel" hidden>
-    <nav class="tabs" data-on="reservas"></nav>
-    <div class="dia">
-      <button type="button" id="ant" aria-label="Día anterior">‹</button>
-      <input type="date" id="fecha" aria-label="Día">
-      <button type="button" id="sig" aria-label="Día siguiente">›</button>
-      <button type="button" id="hoy" class="hoy">HOY</button>
+    <div class="cal2">
+      <div>
+        <div class="mes">
+          <b id="mes"></b>
+          <div class="mes-acc">
+            <button type="button" id="hoy" class="hoy">HOY</button>
+            <button type="button" id="ant" aria-label="Día anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+            <button type="button" id="sig" aria-label="Día siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+            <label class="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M3.5 10.2h17M8 3v3.6M16 3v3.6"/></svg><input type="date" id="fecha" aria-label="Día"></label>
+          </div>
+        </div>
+        <div class="semana" id="semana"></div>
+      </div>
+      <div class="dia-info">
+        <div class="titdia" id="titdia"></div>
+        <div class="resumen" id="resumen"></div>
+      </div>
     </div>
-    <div class="titdia" id="titdia"></div>
-    <div class="resumen" id="resumen"></div>
     <div id="avisos"></div>
-    <details class="cier" id="cier"><summary><b id="cier-t" style="font-weight:600">HORAS DE RESERVA</b><span id="cier-res"></span></summary><div class="in" id="cier-in"></div></details>
+    <details class="cier" id="cier"><summary><b id="cier-t">Horas de reserva</b><span id="cier-res"></span></summary><div class="in" id="cier-in"></div></details>
     <div id="lista"></div>
   </section>
+  <div class="esq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </main>
 <div id="toast" hidden></div>
 <script>
@@ -89,6 +159,7 @@
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var tt; function toast(m){ var t = $('toast'); t.textContent = T(m); t.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ t.hidden = true; }, 3200); }
   function largo(fe){ return HK_FECHA(fe); }
+  function corto(fe){ var p = fe.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]).toLocaleDateString(HK_LOCALE, { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); }
   function mover(fe, n){ var p = fe.split('-').map(Number), d = new Date(p[0], p[1]-1, p[2] + n); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
   async function api(ruta, opt){
@@ -113,34 +184,55 @@
     pintar(j.pendientes); pintarCierres();
   }
 
+  // Tira de la semana (lunes a domingo) del día elegido; el punto ámbar marca días con reservas por confirmar
+  var LETRAS = window.HK_LANG === 'zh' ? ['一','二','三','四','五','六','日'] : ['L','M','X','J','V','S','D'];
+  function pintarSemana(pendientes){
+    var p = fechaSel.split('-').map(Number), d = new Date(p[0], p[1]-1, p[2]), lunes = mover(fechaSel, -((d.getDay() + 6) % 7)), mapa = {};
+    (pendientes || []).forEach(function(x){ mapa[x.fecha] = x.n; });
+    var mes = d.toLocaleDateString(HK_LOCALE, { month: 'long', year: 'numeric' });
+    $('mes').textContent = mes.charAt(0).toUpperCase() + mes.slice(1);
+    $('hoy').classList.toggle('ya', fechaSel === hoy);
+    $('semana').innerHTML = LETRAS.map(function(l, i){
+      var f = mover(lunes, i), n = mapa[f] || 0;
+      return '<button type="button" data-ir="' + f + '" class="' + (f === hoy ? 'es-hoy' : f < hoy ? 'pasado' : '') + '" aria-pressed="' + (f === fechaSel) + '" aria-label="' + esc(largo(f)) + (n ? ' · ' + esc(T('{n} por confirmar', {n: n})) : '') + '"><small>' + l + '</small><b>' + (+f.slice(8)) + '</b>' + (n ? '<i></i>' : '') + '</button>';
+    }).join('');
+  }
+
   function pintar(pendientes){
     $('fecha').value = fechaSel;
+    pintarSemana(pendientes);
+    if (window.HK_PENDIENTES) HK_PENDIENTES((pendientes || []).reduce(function(s, x){ return s + x.n; }, 0));
     var tl = largo(fechaSel); $('titdia').textContent = (fechaSel === hoy ? T('Hoy · ') : fechaSel === mover(hoy, 1) ? T('Mañana · ') : '') + tl.charAt(0).toUpperCase() + tl.slice(1);
     var activas = datos.filter(function(r){ return r.estado !== 'cancelada' && r.estado !== 'no_vino'; });
     var pers = function(lst){ return lst.reduce(function(s, r){ return s + r.adultos + r.ninos + r.bebes; }, 0); };
-    $('resumen').textContent = T(activas.length === 1 ? '{n} reserva · {p} personas' : '{n} reservas · {p} personas', {n: activas.length, p: pers(activas)});
+    var nPend = datos.filter(function(r){ return r.estado === 'pendiente'; }).length;
+    $('resumen').innerHTML = '<span>' + T(activas.length === 1 ? '{n} reserva · {p} personas' : '{n} reservas · {p} personas', {n: '<b>' + activas.length + '</b>', p: '<b>' + pers(activas) + '</b>'}) + '</span>' +
+      (nPend ? '<span class="falta">' + T('{n} por confirmar', {n: nPend}) + '</span>' : '');
     var otras = (pendientes || []).filter(function(p){ return p.fecha !== fechaSel; });
-    $('avisos').innerHTML = otras.length ? '<div class="aviso">' + T('Pendientes de confirmar en otros días: ') + otras.map(function(p){ return '<button type="button" data-ir="' + p.fecha + '">' + largo(p.fecha) + ' (' + p.n + ')</button>'; }).join(', ') + '</div>' : '';
+    $('avisos').innerHTML = otras.length ? '<div class="aviso"><span>' + T('Pendientes de confirmar en otros días: ') + '</span>' + otras.map(function(p){ return '<button type="button" data-ir="' + p.fecha + '" aria-label="' + esc(largo(p.fecha)) + ' (' + p.n + ')">' + esc(corto(p.fecha)) + '<b>' + p.n + '</b></button>'; }).join('') + '</div>' : '';
     if (!datos.length) { $('lista').innerHTML = '<div class="vacio">' + T('No hay reservas este día.') + '</div>'; return; }
     var grupos = [['MEDIODÍA', datos.filter(function(r){ return r.hora < '17:00'; })], ['NOCHE', datos.filter(function(r){ return r.hora >= '17:00'; })]];
     $('lista').innerHTML = grupos.filter(function(g){ return g[1].length; }).map(function(g){
       var act = g[1].filter(function(r){ return r.estado !== 'cancelada' && r.estado !== 'no_vino'; });
-      return '<div class="turno">' + T(g[0]) + '<span>' + T('{p} personas', {p: pers(act)}) + '</span></div>' + g[1].map(tarjeta).join('');
+      return '<section class="tur"><div class="turno">' + T(g[0]) + '<span>' + T('{p} personas', {p: pers(act)}) + '</span></div>' + g[1].map(tarjeta).join('') + '</section>';
     }).join('');
   }
 
+  var TEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 3.5h3.1l1.6 4.2-2.1 1.5a12.4 12.4 0 0 0 6.6 6.6l1.5-2.1 4.2 1.6v3.1a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 3.6 5.7a2 2 0 0 1 2-2.2z"/></svg>';
   function tarjeta(r){
     var p = [T(r.adultos === 1 ? '{n} adulto' : '{n} adultos', {n: r.adultos})]; if (r.ninos) p.push(T(r.ninos === 1 ? '{n} niño' : '{n} niños', {n: r.ninos})); if (r.bebes) p.push(T(r.bebes === 1 ? '{n} bebé' : '{n} bebés', {n: r.bebes}));
     var tags = (r.por_cliente ? '<span class="tag cli">' + T(r.estado === 'cancelada' ? 'CANCELADA POR EL CLIENTE' : 'CAMBIADA POR EL CLIENTE') + '</span>' : '') + (r.cumple ? '<span class="tag">' + T('CUMPLEAÑOS') + '</span>' : '') + (r.trona ? '<span class="tag">' + T('TRONA') + '</span>' : '') + (r.carrito ? '<span class="tag">' + T('CARRITO') + '</span>' : '');
     var b = function(est, txt, cls){ return '<button type="button" class="btn ' + (cls || 'sec') + '" data-id="' + r.id + '" data-e="' + est + '">' + T(txt) + '</button>'; };
-    var acc = r.estado === 'pendiente' ? b('confirmada', 'CONFIRMAR', '') + b('cancelada', 'CANCELAR')
+    var acc = r.estado === 'pendiente' ? b('confirmada', 'CONFIRMAR', ' ') + b('cancelada', 'CANCELAR')
       : r.estado === 'confirmada' ? b('llego', 'HA LLEGADO', 'oro') + b('no_vino', 'NO VINO') + b('cancelada', 'CANCELAR')
       : b(r.estado === 'cancelada' ? 'pendiente' : 'confirmada', 'DESHACER');
-    return '<div class="res ' + r.estado + '"><div class="h">' + r.hora + '</div>' +
-      '<h3>' + esc(r.nombre) + ' <span class="chip e-' + r.estado + '">' + T(ESTADO[r.estado]) + '</span>' + tags + '</h3>' +
-      '<p><b style="color:var(--txt-hi)">' + (r.adultos + r.ninos + r.bebes) + ' ' + T('pers.') + '</b> · ' + p.join(', ') + ' · <a href="tel:' + esc(r.telefono) + '">' + esc(r.telefono) + '</a>' + (r.email ? ' · ' + esc(r.email) : '') + '</p>' +
-      (r.comentarios ? '<p style="grid-column:1/-1;color:var(--txt-hi);font-style:italic">«' + esc(r.comentarios) + '»</p>' : '') +
-      '<div class="acc">' + acc + '</div></div>';
+    return '<article class="res ' + r.estado + '"><div class="cabeza"><div class="h">' + r.hora + '</div>' +
+      '<div class="quien"><h3>' + esc(r.nombre) + '</h3><p><b>' + (r.adultos + r.ninos + r.bebes) + ' ' + T('pers.') + '</b> · ' + p.join(', ') + '</p></div>' +
+      '<span class="chip e-' + r.estado + '">' + T(ESTADO[r.estado]) + '</span></div>' +
+      (tags ? '<div class="tags">' + tags + '</div>' : '') +
+      (r.comentarios ? '<p class="coment">«' + esc(r.comentarios) + '»</p>' : '') +
+      '<div class="contacto"><a class="tel" href="tel:' + esc(r.telefono) + '">' + TEL + esc(r.telefono) + '</a>' + (r.email ? '<span>' + esc(r.email) + '</span>' : '') + '</div>' +
+      '<div class="acc">' + acc + '</div></article>';
   }
 
   $('lista').addEventListener('click', async function(e){
@@ -161,7 +253,7 @@
     if (!HORAS) return;
     if (diaCierre !== fechaSel) { diaCierre = fechaSel; $('cier').open = cerradas.length > 0; }
     var total = HORAS.mediodia.length + HORAS.noche.length, n = cerradas.length;
-    $('cier-t').textContent = T('HORAS DE RESERVA');
+    $('cier-t').textContent = T('Horas de reserva');
     $('cier-res').className = n ? 'hay' : '';
     $('cier-res').textContent = !n ? T('Todas abiertas') : n === total ? T('Día cerrado') : T(n === 1 ? '{n} cerrada' : '{n} cerradas', {n: n});
     var turno = function(t, nom){
@@ -185,7 +277,10 @@
     } catch(ex){ toast(ex.message); b.disabled = false; }
   });
 
-  $('avisos').addEventListener('click', function(e){ var b = e.target.closest('[data-ir]'); if (b) { fechaSel = b.dataset.ir; cargar(); } });
+  var irA = function(e){ var b = e.target.closest('[data-ir]'); if (b) { fechaSel = b.dataset.ir; cargar(); } };
+  $('avisos').addEventListener('click', irA);
+  $('semana').addEventListener('click', irA);
+  $('fecha').addEventListener('click', function(){ try { this.showPicker(); } catch(e){} });
   $('fecha').addEventListener('change', function(){ if ($('fecha').value) { fechaSel = $('fecha').value; cargar(); } });
   $('ant').onclick = function(){ fechaSel = mover(fechaSel, -1); cargar(); };
   $('sig').onclick = function(){ fechaSel = mover(fechaSel, 1); cargar(); };

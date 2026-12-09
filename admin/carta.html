@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A0A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Admin Hanaki">
 <link rel="icon" type="image/png" href="/fidelidad/icono.png">
@@ -14,51 +15,60 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/fidelidad/estilo.css">
-<script src="/admin/i18n.js?v=20261113"></script>
-<script src="/admin/tabs.js?v=20261113"></script>
+<link rel="stylesheet" href="/admin/panel.css?v=20261209">
+<script src="/admin/i18n.js?v=20261209"></script>
+<script src="/admin/tabs.js?v=20261209"></script>
 <style>
-#idioma{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid rgba(243,239,232,.35);color:var(--txt-hi);padding:9px 12px;font-size:12px;font-weight:600;letter-spacing:.08em;cursor:pointer}#idioma:hover{border-color:var(--oro);color:var(--oro)}#idioma span{font:inherit;letter-spacing:inherit;color:inherit}
 .wrap{max-width:760px}
-.intro{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 16px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.seg button,.chips button{background:none;border:1px solid var(--linea);color:var(--txt);padding:11px 8px;font-size:11px;font-weight:600;letter-spacing:.16em;cursor:pointer}
-.seg button[aria-pressed="true"],.chips button[aria-pressed="true"]{border-color:var(--oro);color:var(--oro)}
-.buscar{width:100%;height:48px;background:var(--bg2);border:1px solid var(--linea);color:var(--txt-hi);padding:0 14px;margin-bottom:10px}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:6px}
-.chips button{flex:none;letter-spacing:.06em;font-weight:500;font-size:12.5px;padding:8px 12px}
-.resumen{font-size:13px;color:var(--muted);margin:10px 0 14px}
-.grupo{font-size:11px;font-weight:600;letter-spacing:.24em;color:var(--oro2);margin:22px 0 8px;border-bottom:1px solid var(--linea);padding-bottom:8px}
-.it{border:1px solid var(--linea);background:var(--bg2);padding:12px 14px;margin-bottom:6px}
-.it.oculto{opacity:.5}
-.fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.nom{flex:1 1 180px;min-width:0}
-.nom b{color:var(--txt-hi);font-size:15px;font-weight:600}
-.nom small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
-.nom .pr{color:var(--oro);font-weight:500;margin-left:6px}
-.chip{font-size:10px;font-weight:600;letter-spacing:.12em;padding:3px 7px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
-.c-ago{color:#E36B74}.c-ocu{color:#A9A39A}.c-mod{color:#7FB2F0}
+.intro{font-size:14px;line-height:1.55;color:var(--muted);margin:2px 2px 16px}
+.intro a{color:var(--txt-hi);text-underline-offset:3px}
+.buscar{width:100%;margin-bottom:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 4px;padding:0 16px 4px;scroll-padding:0 16px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:36px;padding:0 14px;border:0;background:var(--s1);color:var(--txt);font-size:13.5px;font-weight:500;letter-spacing:0;cursor:pointer}
+.resumen{font-size:13.5px;color:var(--muted);margin:10px 2px 0}
+.grupo{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--muted);margin:24px 2px 10px}
+/* cada grupo es una lista seguida, con líneas finas entre platos */
+.it{border:0;border-top:1px solid var(--linea);border-radius:0;background:var(--s1);padding:14px 16px;margin:0}
+.grupo + .it{border-top:0;border-radius:18px 18px 0 0}
+.it:has(+ .grupo),.it:last-child{border-radius:0 0 18px 18px}
+.grupo + .it:has(+ .grupo),.grupo + .it:last-child{border-radius:18px}
+.it.oculto .nom{opacity:.5}
+.fila{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.nom{flex:1 1 200px;min-width:0}
+.nom b{color:var(--txt-hi);font-size:15.5px;font-weight:600}
+.nom small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.nom .pr{color:var(--rojo-hi);font:600 19px/1 var(--num);letter-spacing:.02em;margin-left:8px}
+.chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border:0;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.c-ago{background:var(--mal-t);color:var(--mal)}.c-ocu{background:var(--gris-t);color:var(--txt)}.c-mod{background:var(--azul-t);color:var(--azul)}
 .acc{display:flex;gap:6px}
-.acc button{background:none;border:1px solid var(--linea);color:var(--txt-hi);padding:9px 10px;font-size:10.5px;font-weight:600;letter-spacing:.12em;cursor:pointer;white-space:nowrap}
-.acc button.on{background:#8E2A1B;border-color:#8E2A1B}
+.acc button{height:34px;padding:0 12px;border:0;border-radius:99px;background:var(--s2);color:var(--txt-hi);font-size:11.5px;font-weight:600;letter-spacing:.05em;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.acc button.on{background:var(--rojo-t);color:#FF8F7A}
 .acc button:disabled{opacity:.5}
-.ed{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ed label{display:flex;flex-direction:column;gap:6px;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--oro2)}
+.ed{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ed label{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--txt);min-width:0}
 .ed label.ancho{grid-column:1/-1}
-.ed input{height:44px;background:var(--bg);border:1px solid var(--linea);color:var(--txt-hi);padding:0 12px}
+.ed input{height:46px;background:var(--s2);border:1px solid transparent;border-radius:13px;color:var(--txt-hi);padding:0 13px;outline:none;min-width:0;font-weight:400;letter-spacing:0}
+.ed input:focus{border-color:var(--linea2)}
 .ed .bts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
-.ed .bts .btn{width:auto;flex:1 1 140px;padding:12px;font-size:10.5px}
-.vacio{border:1px dashed var(--linea);padding:28px;text-align:center;color:var(--muted);font-size:14px}
-#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#141414;border:1px solid var(--oro);color:var(--txt-hi);padding:14px 18px;font-size:14px;max-width:calc(100% - 32px);text-align:center}
-@media (max-width:480px){.acc{width:100%}.acc button{flex:1}}
+.ed .bts .btn{width:auto;flex:1 1 140px;min-height:46px;padding:10px 12px;font-size:12.5px}
+.ed .bts .btn.sec{background:var(--s3);border-color:var(--s3)}
+@media (max-width:520px){.acc{width:100%}.acc button{flex:1;padding:0 6px}}
+@media (hover:hover){.chips button:not([aria-pressed="true"]):hover,.acc button:not(.on):hover{background:var(--s3);color:var(--txt-hi)}}
+@media (min-width:1024px){.chips{flex-wrap:wrap;margin:0 0 4px;padding:0}}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header class="cab"><a href="/admin/"><img src="/assets/logo.png" alt="花木"><span>HANAKI</span></a><div style="display:flex;gap:8px"><button type="button" id="idioma"></button><button id="salir" class="btn sec" style="width:auto;padding:10px 14px;font-size:10px" hidden>SALIR</button></div></header>
+  <header class="cab">
+    <a class="marca" href="/admin/"><img src="/assets/logo.png" alt="花木 Hanaki"></a>
+    <h1 class="tit">CARTA</h1>
+    <div class="cab-acc"><button type="button" id="idioma"></button><button type="button" id="salir" title="Salir" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4H6.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M15 16l4-4-4-4M19 12H9.5"/></svg><span>Salir</span></button></div>
+  </header>
+  <nav class="tabs" data-on="carta"></nav><script>window.HK_MENU && HK_MENU()</script>
 
   <div id="cargando" class="cargando">Cargando la carta…</div>
   <section id="panel" hidden>
-    <nav class="tabs" data-on="carta"></nav>
     <p class="intro">Los cambios salen en <a href="/carta" target="_blank" rel="noopener">hanakisushi.com/carta</a> en menos de un minuto. «Agotado hoy» se quita solo mañana.</p>
     <div class="seg"><button type="button" data-sec="p" aria-pressed="true">PLATOS</button><button type="button" data-sec="b" aria-pressed="false">BEBIDAS</button></div>
     <input type="search" id="q" class="buscar" placeholder="Buscar plato o bebida" aria-label="Buscar plato o bebida">
