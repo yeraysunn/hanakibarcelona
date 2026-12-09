@@ -5,3 +5,5 @@
   Cache-Control: no-cache
 /admin/panel.css
   Cache-Control: no-cache
+/admin/marco.js
+  Cache-Control: no-cache

@@ -15,8 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/fidelidad/estilo.css">
-<link rel="stylesheet" href="/admin/panel.css?v=20261209">
+<link rel="stylesheet" href="/admin/panel.css?v=20261210">
 <script src="/admin/i18n.js?v=20261210"></script>
+<script src="/admin/marco.js?v=20261210"></script>
 <style>
 body{display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
 .bienvenida{width:100%;max-width:372px;text-align:center;position:relative}
@@ -56,7 +57,7 @@ body{display:flex;align-items:center;justify-content:center;padding:calc(24px + 
   var DESTINOS = { reservas: '/reservas/admin.html', fidelizacion: '/fidelidad/admin.html', carta: '/admin/carta.html', estadisticas: '/admin/estadisticas.html', promociones: '/admin/promociones.html' };
   var volver = new URLSearchParams(location.search).get('volver');
   // Sin destino pedido se entra por Fidelización, que es la pantalla que más se usa
-  function entrar(){ location.replace(DESTINOS[volver] || DESTINOS.fidelizacion); }
+  function entrar(){ HK_IR(DESTINOS[volver] || DESTINOS.fidelizacion); }
   function pedirPass(){ $('cargando').hidden = true; $('login').hidden = false; $('pass').focus(); }
 
   // Si ya hay sesión en este dispositivo, entra directo sin pedir contraseña

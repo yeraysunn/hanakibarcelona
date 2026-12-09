@@ -10,6 +10,7 @@
   --rojo:#E0452E;--rojo-hi:#F0573F;--rojo-t:rgba(224,69,46,.16);
   --ok:#69C28A;--ok-t:rgba(105,194,138,.15);--ambar:#EDBB4C;--ambar-t:rgba(237,187,76,.15);
   --azul:#8ABAF3;--azul-t:rgba(138,186,243,.15);--mal:#F07C85;--mal-t:rgba(240,124,133,.14);--gris-t:rgba(243,239,232,.08);
+  --tk:#1C1A18;--raya:rgba(243,239,232,.2);
   --barra:62px;--lado:252px;
   --sal:cubic-bezier(.16,1,.3,1);
 }
@@ -114,6 +115,22 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 #toast.mal{background:var(--rojo)}
 @keyframes toast-sube{from{opacity:0;transform:translate(-50%,14px)}}
 
+/* ---------- estilo «comanda»: títulos de bloque, papel de ticket y resguardo con línea de corte ---------- */
+.turno{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin:0 4px 10px;font:900 25px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;color:var(--txt-hi)}
+.turno span,.turno small{font:500 14px/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--txt)}
+.tk{position:relative;overflow:hidden;border:0;border-radius:14px;background:var(--tk);color:var(--txt-hi)}
+.resg{position:relative;border-top:2px dashed var(--raya)}
+.resg::before,.resg::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.resg::before{left:-8px}.resg::after{right:-8px}
+/* cifras en fila, separadas por líneas de corte */
+.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:0 2px 18px}
+.cifras>*{padding:13px 0 14px;border-bottom:2px dashed var(--raya);min-width:0;background:none;border-radius:0}
+.cifras b{display:block;font:900 42px/.9 var(--disp);letter-spacing:.005em;color:var(--txt-hi)}
+.cifras small{display:block;margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--txt-hi)}
+.cifras em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;line-height:1.35;color:var(--muted)}
+/* lo elegido va en rojo (día, filtro, opción) */
+.rango button[aria-pressed="true"],div.seg button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--rojo);border-color:var(--rojo)!important;color:var(--tinta)!important;box-shadow:none}
+
 /* ---------- escritorio: barra lateral ---------- */
 @media (min-width:1024px){
   body{padding:0 0 40px var(--lado)}
@@ -137,6 +154,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
   nav.tabs a.tb.on svg{color:var(--rojo)}
   nav.tabs .globo,nav.tabs a.tb:not(.on) .globo{position:absolute;top:50%;right:12px;margin-top:-10px;min-width:20px;height:20px;line-height:20px;font-size:14px;background:var(--rojo);box-shadow:none}
   #toast{left:calc(50% + var(--lado) / 2);bottom:28px}
+  .cifras{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+  .cifras b{font-size:50px}
 }
 
 /* ---------- transiciones entre pantallas ---------- */
