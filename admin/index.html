@@ -55,7 +55,8 @@ body{display:flex;align-items:center;justify-content:center;padding:calc(24px + 
   var $ = function(id){ return document.getElementById(id); };
   var DESTINOS = { reservas: '/reservas/admin.html', fidelizacion: '/fidelidad/admin.html', carta: '/admin/carta.html', estadisticas: '/admin/estadisticas.html', promociones: '/admin/promociones.html' };
   var volver = new URLSearchParams(location.search).get('volver');
-  function entrar(){ location.replace(DESTINOS[volver] || DESTINOS.reservas); }
+  // Sin destino pedido se entra por Fidelización, que es la pantalla que más se usa
+  function entrar(){ location.replace(DESTINOS[volver] || DESTINOS.fidelizacion); }
   function pedirPass(){ $('cargando').hidden = true; $('login').hidden = false; $('pass').focus(); }
 
   // Si ya hay sesión en este dispositivo, entra directo sin pedir contraseña
