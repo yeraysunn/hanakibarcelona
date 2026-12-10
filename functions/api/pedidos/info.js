@@ -3,6 +3,6 @@ import { json, db, handle, ajustes, horario, HORA_LIMITE_ALCOHOL, cartaPublica, 
 
 export const onRequestGet = handle(async ({ request, env }) => {
   const aj = await ajustes(db(env));
-  if (new URL(request.url).searchParams.get('e')) return json({ activo: aj.activo }, 200, { 'cache-control': 'public, max-age=60' }); // para los enlaces de la web
+  if (new URL(request.url).searchParams.get('e')) return json({ activo: aj.activo, abierta: horario(aj).abierta }, 200, { 'cache-control': 'public, max-age=60' }); // para los enlaces de la web
   return json({ ...horario(aj), alcoholHasta: HORA_LIMITE_ALCOHOL, categorias: CATEGORIAS, carta: cartaPublica(aj) });
 });
