@@ -92,7 +92,9 @@ export async function asegurarToken(DB, r) {
 // Horas cerradas de un día (array de 'HH:MM')
 // Cierres fijos por evento (no se pueden reabrir desde el panel; editar aquí)
 // Nochevieja: últimas llegadas a las 22:45 (última ronda 23:20, campanadas 00:00, cierre 00:30)
+// Nochebuena: abierto a mediodía como siempre, cerrado por la noche
 export const CIERRES_FIJOS = {
+  '2026-12-24': [...HORAS.noche],
   '2026-12-31': HORAS.noche.filter((h) => h > '22:45'),
 };
 export async function horasCerradas(DB, fecha) {

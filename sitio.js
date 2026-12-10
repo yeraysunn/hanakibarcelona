@@ -24,8 +24,9 @@
   /* Abierto / cerrado (hora de Barcelona) */
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value]));
   const T = { m: (+p.hour % 24) * 60 + +p.minute, d: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday) };
-  const open = (T.m >= 720 && T.m < 990) || (T.m >= 1200 && T.m < 1410);
-  const stTxt = open ? 'Abierto · cierra a las ' + (T.m < 990 ? '16:30' : '23:30') : T.m < 720 ? 'Abrimos a las 12:00' : T.m < 1200 ? 'Abrimos a las 20:00' : 'Abrimos mañana a las 12:00';
+  const sinNoche = ['2026-12-24'].includes(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date())); // días cerrados por la noche (Nochebuena)
+  const open = (T.m >= 720 && T.m < 990) || (!sinNoche && T.m >= 1200 && T.m < 1410);
+  const stTxt = open ? 'Abierto · cierra a las ' + (T.m < 990 ? '16:30' : '23:30') : T.m < 720 ? 'Abrimos a las 12:00' : (T.m < 1200 && !sinNoche) ? 'Abrimos a las 20:00' : 'Abrimos mañana a las 12:00';
   $$('[data-status]').forEach(s => { s.classList.toggle('is-open', open); s.querySelector('b').textContent = stTxt; });
   $$('#week li,[data-week] li').forEach(li => li.classList.toggle('is-today', [...li.parentNode.children].indexOf(li) === T.d));
 
