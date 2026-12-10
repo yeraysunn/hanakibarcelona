@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Impresora de tickets · Panel Hanaki</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="/fidelidad/icono.png">
+<link rel="apple-touch-icon" href="/fidelidad/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/fidelidad/estilo.css">
+<link rel="stylesheet" href="/admin/panel.css?v=20261210r">
+<script src="/admin/i18n.js?v=20261210r"></script>
+<script src="/admin/marco.js?v=20261210r"></script>
+<script src="/admin/tabs.js?v=20261210r"></script>
+<style>
+.wrap{max-width:760px}
+.volver{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:38px;height:38px;padding:0;border-radius:99px;background:var(--s2);color:var(--txt-hi);font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s var(--sal)}
+.volver svg{width:17px;height:17px;flex:none}
+.cab .volver span{display:none;font:inherit;letter-spacing:inherit;color:inherit}
+.volver:active{transform:scale(.94)}
+/* estado de la impresora: pieza con la palabra en grande */
+.est{margin-bottom:18px}
+.est .cabeza{padding:15px 16px 16px}
+.est .etq2{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--txt)}
+.est .gr{display:flex;align-items:center;gap:10px;margin:9px 0 0;font:900 34px/.92 var(--disp);letter-spacing:.012em;text-transform:uppercase;color:var(--txt-hi)}
+.est .gr::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--mal);margin-top:-.08em}
+.est .gr.on::before{background:var(--ok)}
+.est .gr.medio::before{background:var(--ambar)}
+.est p{margin:9px 0 0;font-size:14.5px;line-height:1.5;color:var(--txt)}
+.est p b{color:var(--txt-hi);font-weight:600}
+.intro{font-size:15px;line-height:1.6;margin:0 2px 26px;max-width:62ch;color:var(--txt);text-wrap:pretty}
+.intro b{color:var(--txt-hi);font-weight:600}
+/* los pasos, como comandas: el número en grande donde iría la hora */
+ol.guia{list-style:none;counter-reset:paso;margin:0 0 28px;padding:0;display:grid;gap:10px}
+ol.guia>li{counter-increment:paso;position:relative;border-radius:14px;background:var(--tk);padding:15px 16px 16px 72px;min-height:74px;font-size:14.5px;line-height:1.55;color:var(--txt)}
+ol.guia>li::before{content:counter(paso);position:absolute;left:16px;top:15px;width:44px;font:900 43px/.86 var(--disp);color:var(--txt-hi)}
+ol.guia h2{margin:0 0 4px;font:600 17px/1.25 var(--body);color:var(--txt-hi);letter-spacing:0;text-transform:none}
+ol.guia b{color:var(--txt-hi);font-weight:600}
+code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--s3);border:0;border-radius:6px;padding:2px 6px;color:var(--txt-hi);white-space:nowrap}
+.descarga{width:auto;margin:8px 0 2px;padding:12px 18px;text-decoration:none;text-align:left;text-wrap:balance}
+ul.fallos{list-style:none;margin:0;padding:4px 16px;font-size:14.5px;line-height:1.55;color:var(--txt)}
+ul.fallos li{padding:13px 0;border-top:1px dashed var(--raya)}
+ul.fallos li:first-child{border-top:0}
+ul.fallos b{color:var(--txt-hi);font-weight:600}
+ul.fallos a,.est a{color:var(--txt-hi)}
+.pie{margin:16px 2px 0}
+.esq{display:grid;gap:10px;padding-top:6px}
+.esq i{display:block;border-radius:14px;background:var(--s1);animation:late 1.4s ease-in-out infinite}
+.esq i:nth-child(1){height:110px}.esq i:nth-child(2){height:90px;animation-delay:.12s}.esq i:nth-child(3){height:90px;animation-delay:.24s}
+#panel:not([hidden]) + .esq{display:none}
+@keyframes late{50%{opacity:.45}}
+@media (hover:hover){.volver:hover{background:var(--s3)}}
+@media (min-width:1024px){.volver{width:auto;height:40px;padding:0 17px 0 13px}.cab .volver span{display:inline}main.wrap{max-width:860px}}
+@media (prefers-reduced-motion:reduce){.esq i{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="cab">
+    <a class="marca" href="/admin/"><img src="../assets/logo.png" alt="花木 Hanaki"></a>
+    <h1 class="tit">IMPRESORA</h1>
+    <div class="cab-acc"><a class="volver" href="/admin/pedidos.html" title="Volver a Pedidos" aria-label="Volver a Pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span>Pedidos</span></a><button type="button" id="idioma"></button></div>
+  </header>
+  <nav class="tabs" data-on="pedidos"></nav><script>window.HK_MENU && HK_MENU()</script>
+
+  <section id="panel" hidden>
+    <div id="estado"></div>
+    <p class="intro">La impresora de tickets del local va conectada al ordenador de la caja y no se conecta sola a internet. Un programa pequeño en ese ordenador pregunta a la web cada 5 segundos si ha entrado un pedido y manda el ticket directo a la impresora, sin Chrome ni ventanas de «Imprimir». Se instala una vez, en <b>el ordenador del local que tiene la impresora de tickets</b>.</p>
+
+    <h2 class="turno">Instalarla <span>7 pasos, una sola vez</span></h2>
+    <ol class="guia">
+      <li><h2>Comprueba la impresora en Windows</h2>En el ordenador del local: <b>Configuración → Dispositivos → Impresoras y escáneres</b>. Tiene que salir la impresora de tickets. Si la caja ya saca tickets con ella, ya está.</li>
+      <li><h2>Descarga el programa</h2><a class="btn descarga" href="/impresora/hanaki-impresora.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>DESCARGAR HANAKI IMPRESORA</a></li>
+      <li><h2>Descomprime el zip entero</h2>Botón derecho sobre el zip → <b>Extraer todo</b>, en una carpeta que no se vaya a borrar, por ejemplo <code>C:\Hanaki-impresora</code>. Dentro van dos archivos y tienen que estar siempre juntos: no abras el programa desde dentro del zip ni saques uno solo al escritorio.</li>
+      <li><h2>Ábrelo</h2>En esa carpeta, doble clic en <code>Hanaki-impresora</code> (el <code>.bat</code>). Si Windows dice «Windows protegió su PC», pulsa <b>Más información → Ejecutar de todas formas</b>.</li>
+      <li><h2>Contesta las 3 preguntas</h2><b>Clave</b>: pega la clave de la impresora (la tiene quien lleva la web: es <code>IMPRESORA_KEY</code>).<br><b>Impresora</b>: escribe el número de la impresora de tickets en la lista.<br><b>Papel</b>: 80 o 58 mm (el ancho del rollo).<br>Saldrá un <b>ticket de prueba</b>: si se lee bien, con la ñ y los acentos, está lista.</li>
+      <li><h2>Di que sí al arranque automático</h2>Así se abre solo cada vez que se encienda el ordenador. Deja la ventana negra abierta (se puede minimizar): mientras esté abierta, cada pedido sale solo.</li>
+      <li><h2>Si quieres un icono en el escritorio</h2>En la carpeta, botón derecho sobre <code>Hanaki-impresora</code> → <b>Enviar a → Escritorio (crear acceso directo)</b>. No copies el archivo al escritorio: solo no funciona.</li>
+    </ol>
+
+    <h2 class="turno">Si algo no va</h2>
+    <ul class="fallos tk">
+      <li><b>No sale el ticket de prueba o salen letras raras</b>: con la ventana abierta pulsa <code>C</code> y elige otra impresora de la lista (o el otro ancho de papel).</li>
+      <li><b>«La clave no es correcta»</b>: pulsa <code>C</code> y vuelve a pegarla, sin espacios.</li>
+      <li><b>Ticket de prueba cuando quieras</b>: pulsa <code>P</code> en la ventana.</li>
+      <li><b>La ventana se abre y se cierra sola</b>: ya hay otra copia abierta (mira la barra de tareas) o falta uno de los dos archivos: vuelve a descomprimir el zip entero.</li>
+      <li><b>La ventana se ha quedado parada</b>: si has hecho clic dentro de la ventana negra, Windows la pausa. Pulsa <code>Esc</code> y sigue.</li>
+      <li><b>Pone «SIN CONEXION»</b>: el ordenador no llega a la web (internet caído o un bloqueo de la operadora). El programa prueba solo las otras direcciones de la web y reintenta cada 15 segundos. Mientras tanto los pedidos siguen llegando a Telegram, y al volver salen los tickets que faltaban.</li>
+      <li><b>Se ha quedado un pedido sin salir</b>: en <a href="/admin/pedidos.html">Pedidos</a>, botón <b>A LA IMPRESORA</b> para mandarlo otra vez, o <b>IMPRIMIR AQUÍ</b> para sacarlo desde el navegador.</li>
+      <li><b>El ordenador estuvo apagado</b>: al encenderlo salen solos los pedidos de hoy y de ayer que no se imprimieron.</li>
+      <li><b>Salen dos tickets de cada pedido</b>: en <a href="/admin/pedidos.html">Pedidos</a>, deja en DESACTIVADO «Imprimir también desde este navegador» en ese ordenador.</li>
+    </ul>
+    <p class="nota pie">Lo que va pasando se apunta en <code>impresora.log</code>, en la misma carpeta del programa.</p>
+  </section>
+  <div class="esq" aria-hidden="true"><i></i><i></i><i></i></div>
+</main>
+<script>
+(function(){
+  var caja = document.getElementById('estado');
+  function pieza(cls, palabra, texto){ return '<div class="tk est"><div class="cabeza"><div class="etq2">IMPRESORA DEL LOCAL</div><div class="gr ' + cls + '">' + palabra + '</div><p>' + texto + '</p></div></div>'; }
+  async function ver(){
+    var r = await fetch('/api/pedidos/admin/lista', { cache: 'no-store' });
+    if (r.status === 401) { HK_IR('/admin/?volver=pedidos'); return; }
+    var j = await r.json().catch(function(){ return {}; });
+    document.getElementById('panel').hidden = false;
+    var i = j.impresora || {}, h;
+    if (!i.configurada) h = pieza('off', 'SIN CONFIGURAR', 'Falta poner la clave <b>IMPRESORA_KEY</b> en Cloudflare (Pages → proyecto de hanakisushi.com → Settings → Variables and secrets). Hasta entonces el programa no puede conectarse.');
+    else if (i.segundos == null) h = pieza('medio', 'SIN INSTALAR', 'La clave está puesta. El programa todavía no se ha conectado nunca: sigue los pasos de abajo en el ordenador del local.');
+    else if (i.segundos > 150) h = pieza('off', 'NO RESPONDE', 'El programa no responde desde hace ' + (i.segundos > 7200 ? Math.round(i.segundos / 3600) + ' h' : Math.max(3, Math.round(i.segundos / 60)) + ' min') + '. Abre «Hanaki-impresora» en el ordenador del local.');
+    else h = pieza('on', 'CONECTADA', 'El programa ha preguntado hace ' + i.segundos + ' s. Cada pedido sale solo por la impresora.');
+    caja.innerHTML = h;
+  }
+  ver().catch(function(){});
+  setInterval(function(){ if (!document.hidden) ver().catch(function(){}); }, 10000);
+})();
+</script>
+</body>
+</html>

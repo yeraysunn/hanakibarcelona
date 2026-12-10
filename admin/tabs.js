@@ -1,10 +1,11 @@
-// Menú del panel (Reservas · Fidelización · Carta · Estadísticas · Promos): barra inferior en el móvil y barra lateral en el ordenador.
+// Menú del panel (Reservas · Pedidos · Fidelización · Carta · Estadísticas · Promos): barra inferior en el móvil y barra lateral en el ordenador.
 // Uso: <nav class="tabs" data-on="reservas"></nav><script>HK_MENU()</script>   (los estilos están en /admin/panel.css)
 (function(){
   var I = function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   // [id, enlace, nombre, nombre en chino, icono]
   var TABS = [
     ['reservas', '/reservas/admin.html', 'Reservas', '预订', I('<rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M3.5 10.2h17M8 3v3.6M16 3v3.6"/><path d="M8.6 15.2l2.3 2.3 4.5-4.6"/>')],
+    ['pedidos', '/admin/pedidos.html', 'Pedidos', '订单', I('<path d="M5.2 8.4h13.6l-.9 10.4a2 2 0 0 1-2 1.8H8.1a2 2 0 0 1-2-1.8z"/><path d="M9 8.4V7a3 3 0 0 1 6 0v1.4"/><path d="M9.3 12.4a2.7 2.7 0 0 0 5.4 0"/>')],
     ['fidelizacion', '/fidelidad/admin.html', 'Fidelización', '会员卡', I('<rect x="2.5" y="5" width="19" height="14" rx="3.2"/><path d="M12 8.6l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z"/>')],
     ['carta', '/admin/carta.html', 'Carta', '菜单', I('<path d="M12 6.6C10.2 5.2 7.6 4.6 4 4.6v13.2c3.6 0 6.2.6 8 2 1.8-1.4 4.4-2 8-2V4.6c-3.6 0-6.2.6-8 2z"/><path d="M12 6.6v13.2"/>')],
     ['estadisticas', '/admin/estadisticas.html', 'Estadísticas', '统计', I('<path d="M4 20.2h16"/><path d="M7 16.4v-4.6M12 16.4V5.2M17 16.4V9.4" stroke-width="2.6"/>')],

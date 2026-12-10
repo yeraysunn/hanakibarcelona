@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Pedidos · Panel Hanaki</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedidos Hanaki">
+<link rel="icon" type="image/png" href="/fidelidad/icono.png">
+<link rel="apple-touch-icon" href="/fidelidad/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/fidelidad/estilo.css">
+<link rel="stylesheet" href="/admin/panel.css?v=20261210r">
+<script src="/admin/i18n.js?v=20261210r"></script>
+<script src="/admin/marco.js?v=20261210r"></script>
+<script src="/admin/tabs.js?v=20261210r"></script>
+<style>
+.wrap{max-width:760px}
+/* estado de los pedidos y de la impresora: dos piezas con la palabra en grande y los botones en el resguardo */
+.estados{display:grid;gap:10px;margin-bottom:26px}
+.est .cabeza{padding:15px 16px 14px}
+.est .etq2{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--txt)}
+.est .gr{display:flex;align-items:center;gap:10px;margin:9px 0 0;font:900 34px/.92 var(--disp);letter-spacing:.012em;text-transform:uppercase;color:var(--txt-hi)}
+.est .gr::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--mal);margin-top:-.08em}
+.est .gr.on::before{background:var(--ok)}
+.est .gr.medio::before{background:var(--ambar)}
+.est .nota{margin:9px 0 0;font-size:14px;line-height:1.5;color:var(--txt)}
+.est .resg{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px}
+.est .resg .btn{width:auto;flex:1 1 0;min-width:0;min-height:46px;padding:10px 8px;border-radius:13px;font-size:12.5px;letter-spacing:.06em}
+.est .resg .btn.sec,.est .resg .btn.sec:hover{background:none;border:1.5px solid rgba(243,239,232,.36);color:var(--txt-hi)}
+.est .aqui{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:500;color:var(--txt-hi);line-height:1.3}
+.est .aqui small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.est .aqui .btn{flex:none;min-width:132px}
+.est .resg .nota{flex:1 0 100%;margin:0;font-size:13px;color:var(--muted)}
+/* el día, en grande */
+.dia-info{margin:0 0 16px}
+.titdia{margin:0;font:900 clamp(46px,14.6vw,58px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.005em;color:var(--txt-hi)}
+.resumen{margin-top:9px;font-size:15px;color:var(--txt)}
+.resumen b{color:var(--txt-hi);font-weight:600}
+/* pedidos sin aceptar: barra roja con el número */
+.cola{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:10px;padding:11px 16px;min-height:56px;border:0;border-radius:14px;background:var(--rojo);color:var(--tinta);font:600 15.5px/1.3 var(--body);text-align:left;cursor:pointer}
+.cola b{font:700 33px/.8 var(--num);letter-spacing:.01em}
+/* cada pedido es una comanda: papel oscuro, hora grande, lo que lleva y el resguardo con los botones */
+.res{--pap:#1C1A18;--tin:#F3EFE8;--tin2:#BDB7AD;--raya:rgba(243,239,232,.2);position:relative;overflow:hidden;border:0;border-radius:14px;padding:0;margin-bottom:10px;background:var(--pap);color:var(--tin);scroll-margin-top:84px}
+.res.entregado{--pap:#121110;--tin2:#928C82}
+.res.rechazado,.res.cancelado{--pap:transparent;--tin:#BDB7AD;--tin2:#928C82;outline:1.5px dashed rgba(243,239,232,.24);outline-offset:-1.5px}
+.band{padding:8px 14px 7px;background:var(--rojo);color:var(--tinta);font:900 16px/1 var(--disp);letter-spacing:.07em;text-transform:uppercase}
+.res .cabeza{display:flex;align-items:flex-start;gap:14px;padding:14px 14px 13px}
+.res .h{flex:none;width:86px;min-width:0}
+.res .h b{display:block;font:900 43px/.86 var(--disp);letter-spacing:-.005em;color:var(--tin)}
+.res .h span{display:block;margin-top:7px;font-size:14px;font-weight:700;color:var(--tin)}
+.res.rechazado .h b,.res.cancelado .h b{text-decoration:line-through;text-decoration-thickness:3px}
+.quien{flex:1;min-width:0;padding-top:1px}
+.res h3{margin:0 0 2px;font-size:18px;line-height:1.2;font-weight:600;color:var(--tin);overflow-wrap:anywhere}
+.res p{margin:0;font-size:14px;color:var(--tin2);line-height:1.45}
+.chip{float:right;margin:3px 0 4px 8px;padding:0;border:0;font-size:11px;font-weight:700;letter-spacing:.06em;white-space:nowrap;background:none}
+.e-aceptado{color:var(--ok)}.e-aceptado::before{content:"✓ "}
+.e-en_camino{color:var(--azul)}
+.e-entregado{padding:5px 10px;margin-top:0;background:#F3EFE8;color:var(--tinta)}
+.e-rechazado,.e-cancelado{color:var(--mal)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{font-size:11px;font-weight:700;padding:4px 9px;background:#F3EFE8;color:var(--tinta);letter-spacing:.06em}
+.tag.cli{background:var(--rojo)}
+.tag.gris,.res.rechazado .tag,.res.cancelado .tag{background:var(--s3);color:var(--txt-hi)}
+.contacto{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:13.5px;color:var(--tin2);min-width:0}
+.contacto .tel{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 11px;border-radius:99px;background:rgba(243,239,232,.1);color:var(--tin);font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
+.contacto .tel svg{width:15px;height:15px;color:var(--ok)}
+.contacto span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res.rechazado .contacto .tel,.res.cancelado .contacto .tel{background:var(--s2)}
+.cuerpo{padding:13px 14px 14px;border-top:2px dashed var(--raya)}
+.cuerpo .dir{display:flex;align-items:flex-start;gap:8px;margin-bottom:12px;font-size:15px;color:var(--tin);line-height:1.4}
+.cuerpo .dir svg{flex:none;width:17px;height:17px;margin-top:2px;color:var(--tin2)}
+.cuerpo .dir a{color:var(--tin);font-weight:600;white-space:nowrap}
+.items{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.35;color:var(--tin)}
+.items>li{display:grid;grid-template-columns:38px 1fr;gap:0 6px;padding:5px 0}
+.items>li>b{font:700 21px/1 var(--num);letter-spacing:.01em}
+.items>li>b small{font:600 13px/1 var(--body);margin-left:2px;color:var(--tin2)}
+.items .box{font-weight:600}
+.items ul{list-style:none;margin:3px 0 0;padding:0;font-size:13.5px;color:var(--tin2)}
+.items ul li::before{content:"– "}
+.alerta{margin-top:10px!important;padding:9px 12px;border-radius:10px;background:var(--mal-t);color:#FBD3D6!important;font-weight:600}
+.res .coment{margin-top:10px;color:var(--tin);font-style:italic}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:12px;padding-top:11px;border-top:1px solid var(--raya)}
+.total span{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--tin2)}
+.total b{margin-left:auto;font:900 30px/.9 var(--disp);letter-spacing:.01em;color:var(--tin)}
+.total em{flex:1 0 100%;font-style:normal;font-size:14px;color:var(--tin2)}
+.cuerpo .imp{margin-top:9px;font-size:13px;color:var(--tin2)}
+.acc{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:12px 14px 14px;border-top:2px dashed var(--raya)}
+.acc::before,.acc::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.acc::before{left:-8px}.acc::after{right:-8px}
+.res.rechazado .acc::before,.res.rechazado .acc::after,.res.cancelado .acc::before,.res.cancelado .acc::after{display:none}
+.acc .lbl{flex:1 0 100%;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--tin2)}
+.acc .salto{flex:1 0 100%;height:0}
+.acc .btn{width:auto;flex:1 1 0;min-width:0;min-height:46px;padding:10px 6px;border-radius:13px;font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
+.acc .btn[data-m]{gap:4px;font:700 24px/1 var(--num);letter-spacing:.02em;min-height:52px}
+.acc .btn[data-m] small{font:600 10.5px/1 var(--body);letter-spacing:.08em;margin-top:7px}
+.acc .btn.sec,.acc .btn.sec:hover{background:none;border:1.5px solid rgba(243,239,232,.36);color:var(--tin)}
+.acc .btn.oro,.acc .btn.oro:hover{background:#F3EFE8;border-color:#F3EFE8;color:var(--tinta)}
+.acc .btn[data-e="rechazado"],.acc .btn[data-e="cancelado"]{color:var(--mal)}
+/* fila de abajo del resguardo: rechazar o cancelar y los botones de imprimir, más discretos */
+.acc .btn.q,.acc .btn.q:hover{flex:1 1 auto;min-height:40px;padding:8px 11px;border:0;border-radius:11px;background:rgba(243,239,232,.08);font-size:11.5px;letter-spacing:.045em}
+.res.rechazado .acc .btn.q,.res.cancelado .acc .btn.q{background:var(--s2);color:var(--txt-hi)}
+#lista .vacio{background:none;border:1.5px dashed rgba(243,239,232,.24);border-radius:14px}
+#lista.entra .res{animation:comanda .5s var(--sal) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes comanda{from{opacity:0;transform:translateY(14px)}}
+/* agotados y ocultos */
+.cier{border:0;background:var(--s1);border-radius:14px;margin-top:24px}
+.cier summary{list-style:none;cursor:pointer;padding:15px 14px 15px 16px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--txt-hi)}
+.cier summary::-webkit-details-marker{display:none}
+.cier summary b{flex:1;font-weight:600}
+.cier summary span{font-size:13.5px;color:var(--muted)}
+.cier summary span.hay{color:var(--mal)}
+.cier summary::after{content:"";width:18px;height:18px;flex:none;transition:transform .3s var(--sal);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23928C82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat}
+.cier[open] summary::after{transform:rotate(180deg)}
+.cier .in{padding:0 14px 14px}
+.cier .buscar{width:100%;margin-bottom:6px;background-color:var(--s2)}
+.cier .nota{margin:10px 2px 0;font-size:13.5px;line-height:1.5}
+.prod{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--raya);font-size:14.5px;color:var(--txt-hi)}
+.prod:first-child{border-top:0}
+.prod>span:first-child{min-width:0;overflow-wrap:anywhere}
+.prod .bts{display:flex;gap:6px;flex:none}
+.prod button{background:var(--s2);border:0;border-radius:99px;color:var(--txt-hi);padding:9px 12px;font-size:11.5px;font-weight:600;letter-spacing:.05em;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.prod button.on{background:var(--rojo);color:var(--tinta)}
+/* mientras carga */
+.esq{display:grid;gap:10px;padding-top:6px}
+.esq i{display:block;border-radius:14px;background:var(--s1);animation:late 1.4s ease-in-out infinite}
+.esq i:nth-child(1){height:150px}.esq i:nth-child(2){height:150px;animation-delay:.12s}.esq i:nth-child(3){height:60px;animation-delay:.24s}.esq i:nth-child(4){height:220px;animation-delay:.36s}
+#panel:not([hidden]) + .esq{display:none}
+@keyframes late{50%{opacity:.45}}
+@media (hover:hover){
+  .contacto .tel:hover{background:rgba(243,239,232,.18)}
+  .acc .btn.sec:not(:disabled):hover,.est .resg .btn.sec:not(:disabled):hover{background:rgba(243,239,232,.08);border-color:var(--txt-hi)}
+  .acc .btn.q:not(:disabled):hover{background:rgba(243,239,232,.16)}
+  .acc .btn.oro:not(:disabled):hover{background:#fff;border-color:#fff}
+  .prod button:not(.on):hover{background:var(--s3)}
+  .cola:hover{background:var(--rojo-hi)}
+}
+@media (min-width:1024px){
+  .estados{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+  .titdia{font-size:76px}
+  #lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:0 24px;align-items:start}
+  #lista .vacio{grid-column:1/-1}
+  .cier{max-width:548px}
+}
+@media (prefers-reduced-motion:reduce){.esq i,#lista.entra .res{animation:none}}
+/* ticket de 80 mm: al imprimir solo sale el ticket, en negro sobre blanco */
+#ticket{display:none}
+@media print{
+  @page{size:80mm auto;margin:0}
+  html,body{background:#fff!important;color:#000!important;min-height:0;padding:0!important;overflow:visible!important}
+  body>*:not(#ticket){display:none!important}
+  #ticket{display:block;width:72mm;margin:0 auto;padding:2mm 0 6mm;font:13px/1.35 'Courier New',monospace;color:#000}
+  #ticket h1{font:900 22px/1.1 Arial,sans-serif;text-align:center;margin:0 0 2mm;color:#000;text-transform:none}
+  #ticket .g{font-size:17px;font-weight:700}
+  #ticket hr{border:0;border-top:1px dashed #000;margin:2mm 0}
+  #ticket table{width:100%;border-collapse:collapse}#ticket td{vertical-align:top;padding:.5mm 0}#ticket td.r{text-align:right;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="cab">
+    <a class="marca" href="/admin/"><img src="../assets/logo.png" alt="花木 Hanaki"></a>
+    <h1 class="tit">PEDIDOS</h1>
+    <div class="cab-acc"><button type="button" id="idioma"></button><button type="button" id="salir" title="Salir" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4H6.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M15 16l4-4-4-4M19 12H9.5"/></svg><span>Salir</span></button></div>
+  </header>
+  <nav class="tabs" data-on="pedidos"></nav><script>window.HK_MENU && HK_MENU()</script>
+
+  <section id="panel" hidden>
+    <div class="estados">
+      <div class="tk est">
+        <div class="cabeza">
+          <div class="etq2">PEDIDOS ONLINE</div>
+          <div class="gr" id="estado"></div>
+          <p class="nota" id="estadoTxt"></p>
+        </div>
+        <div class="resg"><button type="button" class="btn sec" id="pausa">PAUSAR 30 MIN</button><button type="button" class="btn" id="activo"></button></div>
+      </div>
+      <div class="tk est">
+        <div class="cabeza">
+          <div class="etq2">IMPRESORA DEL LOCAL</div>
+          <div class="gr" id="impEst"></div>
+          <p class="nota" id="impTxt"></p>
+        </div>
+        <div class="resg">
+          <div class="aqui"><span>Imprimir también desde este navegador<small>Solo en este dispositivo</small></span><button type="button" class="btn sec" id="autoimp"></button></div>
+          <p class="nota">Déjalo desactivado en el ordenador que tiene el programa de la impresora, o cada ticket saldrá dos veces. Suena al entrar un pedido: deja esta página abierta.</p>
+          <a class="btn sec" href="/admin/impresora.html">INSTALAR · AYUDA</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dia-info">
+      <h2 class="titdia" id="tit">Hoy</h2>
+      <div class="resumen" id="resumen"></div>
+    </div>
+    <div id="avisos"></div>
+    <div id="lista"></div>
+
+    <details class="cier"><summary><b>Agotados hoy · ocultar productos</b><span id="prodRes"></span></summary>
+      <div class="in"><input class="buscar" id="buscar" type="search" placeholder="Buscar plato o número…"><div id="prods"></div></div></details>
+  </section>
+  <div class="esq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</main>
+<div id="toast" hidden></div>
+<div id="ticket"></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); };
+  var eur = function(c){ return (c / 100).toFixed(2).replace('.', ',') + ' €'; };
+  var EST = { pendiente: 'NUEVO · SIN ACEPTAR', aceptado: 'ACEPTADO', en_camino: 'EN CAMINO / LISTO', entregado: 'ENTREGADO', rechazado: 'RECHAZADO', cancelado: 'CANCELADO' };
+  var pintada = false;
+  var D = null, conocidos = null, modo = localStorage.getItem('hk-autoimp-modo') || (localStorage.getItem('hk-autoimp') === '1' ? 'aceptar' : 'no'), desde = localStorage.getItem('hk-autoimp-desde') || '', cola = [];
+  var tt; function toast(m){ $('toast').textContent = m; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(function(){ $('toast').hidden = true; }, 3500); }
+
+  async function api(ruta, datos){
+    var r = await fetch(ruta, datos ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) } : { cache: 'no-store' });
+    var j = await r.json().catch(function(){ return {}; });
+    if (r.status === 401) { HK_IR('/admin/?volver=pedidos'); throw new Error('sesión'); }
+    if (!r.ok) throw new Error(j.error || 'Error');
+    return j;
+  }
+  $('salir').onclick = async function(){ try { await fetch('/api/fidelidad/admin/login', { method: 'DELETE' }); } catch (e) {} HK_IR('/admin/'); };
+
+  // Sonido de aviso (necesita un toque en la página antes, por las normas del navegador)
+  var ac = null;
+  document.addEventListener('click', function(){ if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }, { once: true });
+  function pitido(){ if (!ac) return; [0, .25, .5].forEach(function(t){ var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.3, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + t + .2); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .2); }); }
+
+  async function cargar(){
+    var j = await api('/api/pedidos/admin/lista');
+    D = j; $('panel').hidden = false; $('salir').hidden = false;
+    var ids = j.pedidos.map(function(p){ return p.id; });
+    if (conocidos) { var nuevos = ids.filter(function(id){ return conocidos.indexOf(id) < 0; }); if (nuevos.length) { toast('Nuevo pedido'); pitido(); if (navigator.vibrate) navigator.vibrate([100, 60, 100]); } }
+    conocidos = ids;
+    // imprime solo lo aceptado después de activar la impresión en este dispositivo (y aún sin ticket)
+    // modo 'llegar': en cuanto entra el pedido · modo 'aceptar': cuando se acepta. Solo pedidos posteriores a activar la impresión aquí.
+    if (modo !== 'no') j.pedidos.slice().reverse().forEach(function(p){
+      if (p.impreso || cola.indexOf(p.id) >= 0 || ['rechazado', 'cancelado'].indexOf(p.estado) >= 0) return;
+      var ok = modo === 'llegar' ? p.creado >= desde : (p.estado !== 'pendiente' && p.aceptado && p.aceptado >= desde);
+      if (ok) cola.push(p.id);
+    });
+    pintar(); imprimirCola();
+    var pend = j.pedidos.filter(function(p){ return p.estado === 'pendiente'; }).length;
+    document.title = (pend ? '(' + pend + ') ' : '') + 'Pedidos · Panel Hanaki';
+  }
+
+  function pintar(){
+    var a = D.ajustes, h = D.horario;
+    var enPausa = !!(a.pausa && /volvemos/.test(h.motivo || ''));
+    $('estado').textContent = a.activo ? (h.abierta ? 'ABIERTOS' : enPausa ? 'EN PAUSA' : 'FUERA DE HORARIO') : 'CERRADOS'; $('estado').className = 'gr ' + (a.activo ? (h.abierta ? 'on' : 'medio') : 'off');
+    $('estadoTxt').textContent = a.activo ? (h.motivo || 'Los clientes pueden pedir en hanakisushi.com/pedir') : 'Nadie puede pedir online. Pulsa ABRIR para empezar a recibir pedidos.';
+    $('activo').textContent = a.activo ? 'CERRAR PEDIDOS' : 'ABRIR PEDIDOS';
+    $('activo').className = 'btn' + (a.activo ? ' sec' : '');
+    $('pausa').dataset.on = enPausa ? '1' : '';
+    $('pausa').textContent = $('pausa').dataset.on ? 'QUITAR PAUSA' : 'PAUSAR 30 MIN';
+    $('pausa').className = 'btn' + ($('pausa').dataset.on ? ' oro' : ' sec');
+    $('autoimp').textContent = { no: 'DESACTIVADO', llegar: 'AL LLEGAR EL PEDIDO', aceptar: 'AL ACEPTAR' }[modo];
+    $('autoimp').className = 'btn' + (modo === 'no' ? ' sec' : '');
+    var i = D.impresora || {}, viva = impViva();
+    $('impEst').textContent = !i.configurada ? 'SIN CONFIGURAR' : i.segundos == null ? 'SIN INSTALAR' : viva ? 'CONECTADA' : 'NO RESPONDE';
+    $('impEst').className = 'gr ' + (viva ? 'on' : 'off');
+    $('impTxt').textContent = !i.configurada ? 'Falta poner la clave IMPRESORA_KEY en Cloudflare. Hasta entonces los tickets no salen solos.'
+      : i.segundos == null ? 'El programa todavía no se ha instalado en el ordenador del local. Pulsa INSTALAR · AYUDA.'
+      : viva ? 'Cada pedido sale solo por la impresora en cuanto entra.'
+      : 'El programa no responde desde hace ' + (i.segundos > 7200 ? Math.round(i.segundos / 3600) + ' h' : Math.max(3, Math.round(i.segundos / 60)) + ' min') + '. Abre «Hanaki-impresora» en el ordenador del local. Los pedidos siguen llegando a Telegram.';
+    var vivos = D.pedidos.filter(function(p){ return ['rechazado','cancelado'].indexOf(p.estado) < 0; });
+    $('resumen').innerHTML = '<b>' + vivos.length + (vivos.length === 1 ? ' pedido' : ' pedidos') + '</b> · ' + eur(vivos.reduce(function(s, p){ return s + p.total; }, 0));
+    var pend = D.pedidos.filter(function(p){ return p.estado === 'pendiente'; }).length;
+    $('avisos').innerHTML = pend ? '<button type="button" class="cola" id="irPend"><b>' + pend + '</b> ' + (pend === 1 ? 'pedido por aceptar' : 'pedidos por aceptar') + '</button>' : '';
+    $('lista').innerHTML = D.pedidos.length ? D.pedidos.map(tarjeta).join('') : '<div class="vacio">Todavía no hay pedidos hoy.</div>';
+    // las comandas entran una vez, al abrir la página (no en cada refresco de 10 s)
+    if (!pintada) { pintada = true; $('lista').classList.add('entra'); setTimeout(function(){ $('lista').classList.remove('entra'); }, 1400); }
+    pintarProds();
+  }
+  function impViva(){ var i = D && D.impresora; return !!(i && i.configurada && i.segundos != null && i.segundos <= 150); }
+  var TEL = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+  var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.6a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></svg>';
+  function tarjeta(p, n){
+    var b = function(est, txt, cls, extra){ return '<button type="button" class="btn ' + (cls || 'sec') + '" data-id="' + p.id + '" data-e="' + est + '"' + (extra || '') + '>' + txt + '</button>'; };
+    var dom = p.tipo === 'domicilio', pend = p.estado === 'pendiente';
+    var imp = D.impresora && D.impresora.segundos != null ? b('reimprimir', 'A LA IMPRESORA', 'sec q') + b('imprimir', 'IMPRIMIR AQUÍ', 'sec q') : b('imprimir', 'IMPRIMIR TICKET', 'sec q');
+    var acc = pend ? '<span class="lbl">ACEPTAR Y TENERLO EN</span>' + [20, 30, 45, 60].map(function(m){ return b('aceptado', m + ' <small>MIN</small>', ' ', ' data-m="' + m + '" aria-label="Aceptar, ' + m + ' minutos"'); }).join('') + '<i class="salto"></i>' + b('rechazado', 'RECHAZAR', 'sec q')
+      : p.estado === 'aceptado' ? b('en_camino', dom ? 'SALE A REPARTO' : 'LISTO PARA RECOGER', 'oro') + b('entregado', 'ENTREGADO') + '<i class="salto"></i>' + b('cancelado', 'CANCELAR', 'sec q')
+      : p.estado === 'en_camino' ? b('entregado', 'ENTREGADO', 'oro') + '<i class="salto"></i>' + b('cancelado', 'CANCELAR', 'sec q') : '';
+    var estTxt = p.estado === 'en_camino' ? (dom ? 'EN CAMINO' : 'LISTO PARA RECOGER') : EST[p.estado];
+    var lugar = esc(p.direccion) + ', ' + esc(p.cp) + ' ' + esc(p.lugar || 'Salou') + (p.notas_dir ? ' · ' + esc(p.notas_dir) : '');
+    var mapa = 'https://maps.google.com/?q=' + (p.lat ? p.lat + ',' + p.lng : encodeURIComponent(p.direccion + ', ' + p.cp + ' ' + (p.lugar || 'Salou')));
+    var ticket = D.impresora && D.impresora.segundos != null && p.ticket !== 'antes' ? '<p class="imp">' + (p.ticket ? 'Ticket impreso en el local' : impViva() ? 'Ticket saliendo por la impresora del local' : 'Ticket en cola: saldrá cuando el programa de la impresora conecte') + '</p>' : '';
+    return '<article class="res ' + p.estado + '" id="ped-' + p.id + '" style="--i:' + (n || 0) + '">'
+      + (pend ? '<div class="band">' + EST.pendiente + '</div>' : '')
+      + '<div class="cabeza"><div class="h"><b>' + (p.hora ? esc(p.hora) : 'YA') + '</b><span>Nº ' + p.id + '</span></div>'
+      + '<div class="quien">' + (pend ? '' : '<span class="chip e-' + p.estado + '">' + estTxt + (p.minutos && p.estado !== 'entregado' && p.estado !== 'rechazado' && p.estado !== 'cancelado' ? ' · ' + p.minutos + ' MIN' : '') + '</span>')
+      + '<h3>' + esc(p.nombre) + '</h3>'
+      + '<p>' + (p.hora ? 'Para las ' + esc(p.hora) : 'Lo antes posible') + ' · pedido a las ' + horaLocal(p.creado) + '</p>'
+      + '<div class="tags">' + (p.prueba ? '<span class="tag cli">PRUEBA</span>' : '') + '<span class="tag">' + (dom ? 'A DOMICILIO' : 'RECOGE EN EL LOCAL') + '</span>' + (p.previos ? '<span class="tag gris">HABITUAL · ' + p.previos + '</span>' : '<span class="tag cli">CLIENTE NUEVO</span>') + '</div>'
+      + '<div class="contacto"><a class="tel" href="tel:' + esc(p.telefono) + '">' + TEL + esc(p.telefono.replace(/^\+34/, '')) + '</a>' + (p.email ? '<span>' + esc(p.email) + '</span>' : '') + '</div>'
+      + '</div></div>'
+      + '<div class="cuerpo">'
+      + (dom ? '<p class="dir">' + PIN + '<span>' + lugar + ' · <a target="_blank" rel="noopener" href="' + mapa + '">mapa</a></span></p>' : '')
+      + '<ul class="items">' + p.items.map(function(x){ return '<li><b>' + x.uds + '<small>×</small></b><span' + (x.box ? ' class="box"' : '') + '>' + (x.num ? x.num + '. ' : '') + esc(x.nombre) + (x.detalle ? '<ul>' + x.detalle.map(function(d){ return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') + '</span></li>'; }).join('') + '</ul>'
+      + (p.items.some(function(x){ return x.alcohol; }) ? '<p class="alerta">LLEVA ALCOHOL · pedir DNI al entregar</p>' : '')
+      + (p.comentarios ? '<p class="coment">«' + esc(p.comentarios) + '»</p>' : '')
+      + '<div class="total"><span>TOTAL</span><b>' + eur(p.total) + '</b><em>' + pago(p) + '</em></div>'
+      + ticket
+      + '</div>'
+      + '<div class="acc">' + acc + imp + '</div></article>';
+  }
+  function horaLocal(s){ var d = new Date(s.replace(' ', 'T') + 'Z'); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function pago(p){ return p.pago === 'tarjeta' ? 'Tarjeta (datáfono)' : 'Efectivo' + (p.cambio ? ' · paga con ' + eur(p.cambio) + ' → cambio ' + eur(p.cambio - p.total) : ''); }
+
+  // ---------- ticket 80 mm ----------
+  function ticket(p){
+    var dom = p.tipo === 'domicilio';
+    $('ticket').innerHTML = (p.prueba ? '<div class="g" style="text-align:center">*** PRUEBA · NO PREPARAR ***</div>' : '') + '<h1>HANAKI BARCELONA</h1><div style="text-align:center">Carrer de Joan Güell, 212 · 931 94 22 61</div><hr>'
+      + '<div class="g">' + (dom ? 'A DOMICILIO' : 'PARA RECOGER') + ' · Nº ' + p.id + '</div>'
+      + '<div class="g">' + (p.hora ? 'PARA LAS ' + p.hora : 'LO ANTES POSIBLE') + '</div>'
+      + '<div>Pedido: ' + p.fecha.split('-').reverse().join('/') + ' ' + horaLocal(p.creado) + (p.minutos ? ' · ' + p.minutos + ' min' : '') + '</div><hr>'
+      + '<div class="g">' + esc(p.nombre) + '</div><div>Tel. ' + esc(p.telefono.replace(/^\+34/, '')) + '</div>'
+      + (dom ? '<div class="g">' + esc(p.direccion) + '</div><div>' + esc(p.cp) + (p.notas_dir ? ' · ' + esc(p.notas_dir) : '') + '</div>' : '') + '<hr>'
+      + '<table>' + p.items.map(function(x){ return '<tr><td><b>' + x.uds + 'x</b> ' + (x.num ? x.num + '. ' : '') + esc(x.nombre) + '</td><td class="r">' + eur(x.precio * x.uds) + '</td></tr>' + (x.detalle || []).map(function(d){ return '<tr><td style="padding-left:14px"><b>- ' + esc(d) + '</b></td><td></td></tr>'; }).join(''); }).join('') + '</table>'
+      + (p.items.some(function(x){ return x.alcohol; }) ? '<hr><div class="g">*** LLEVA ALCOHOL ***<br>PEDIR DNI · SOLO +18</div>' : '')
+      + (p.comentarios ? '<hr><div class="g">NOTA: ' + esc(p.comentarios) + '</div>' : '') + '<hr>'
+      + '<table><tr><td>Subtotal</td><td class="r">' + eur(p.subtotal) + '</td></tr>' + (p.descuento ? '<tr><td>Dto. por recoger</td><td class="r">−' + eur(p.descuento) + '</td></tr>' : '') + (dom ? '<tr><td>Envío</td><td class="r">' + (p.envio ? eur(p.envio) : 'Gratis') + '</td></tr>' : '')
+      + '<tr><td class="g">TOTAL</td><td class="r g">' + eur(p.total) + '</td></tr></table>'
+      + '<div class="g">' + (p.pago === 'tarjeta' ? 'COBRAR CON TARJETA' : 'COBRAR EN EFECTIVO') + '</div>'
+      + (p.pago === 'efectivo' && p.cambio ? '<div>Paga con ' + eur(p.cambio) + ' → llevar cambio ' + eur(p.cambio - p.total) + '</div>' : '')
+      + '<hr><div style="text-align:center">IVA incluido · Gracias por tu pedido</div>';
+  }
+  var imprimiendo = false;
+  function imprimirCola(){
+    if (imprimiendo || !cola.length) return;
+    var id = cola.shift(), p = D.pedidos.find(function(x){ return x.id === id; });
+    if (!p) return imprimirCola();
+    imprimiendo = true; ticket(p);
+    setTimeout(function(){
+      window.print();
+      api('/api/pedidos/admin/estado', { id: id, impreso: 1 }).catch(function(){});
+      p.impreso = 1; imprimiendo = false; setTimeout(imprimirCola, 800);
+    }, 50);
+  }
+
+  $('lista').addEventListener('click', async function(e){
+    var b = e.target.closest('button[data-e]'); if (!b) return;
+    var id = +b.dataset.id, est = b.dataset.e;
+    if (est === 'imprimir') { cola.push(id); return imprimirCola(); }
+    if (est === 'reimprimir') {
+      b.disabled = true;
+      try { await api('/api/pedidos/admin/estado', { id: id, reimprimir: 1 }); toast(impViva() ? 'Enviado a la impresora del local' : 'En cola: saldrá cuando el programa de la impresora conecte'); await cargar(); }
+      catch (ex) { toast(ex.message); b.disabled = false; }
+      return;
+    }
+    var d = { id: id, estado: est, minutos: b.dataset.m };
+    if (est === 'rechazado' || est === 'cancelado') { var m = prompt('Motivo (opcional, lo verá el cliente):', ''); if (m === null) return; d.motivo = m; }
+    b.disabled = true;
+    try { await api('/api/pedidos/admin/estado', d); await cargar(); }
+    catch (ex) { toast(ex.message); b.disabled = false; }
+  });
+  $('avisos').addEventListener('click', function(){ var r = document.querySelector('#lista .res.pendiente'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('activo').onclick = async function(){ await api('/api/pedidos/admin/ajustes', { activo: !D.ajustes.activo }); cargar(); };
+  $('pausa').onclick = async function(){ await api('/api/pedidos/admin/ajustes', { pausa: this.dataset.on ? 0 : 30 }); cargar(); };
+  $('autoimp').onclick = function(){
+    var antes = modo; modo = { no: 'llegar', llegar: 'aceptar', aceptar: 'no' }[modo];
+    localStorage.setItem('hk-autoimp-modo', modo);
+    if (antes === 'no') { desde = new Date().toISOString().slice(0, 19).replace('T', ' '); localStorage.setItem('hk-autoimp-desde', desde); }
+    pintar();
+  };
+
+  function pintarProds(){
+    var q = $('buscar').value.trim().toLowerCase(), a = D.ajustes;
+    var l = D.carta.filter(function(x){ return !q || (x.num + ' ' + x.nombre).toLowerCase().indexOf(q) >= 0 || a.agotados[x.id] || a.ocultos.indexOf(x.id) >= 0; });
+    if (!q) l = l.filter(function(x){ return a.agotados[x.id] || a.ocultos.indexOf(x.id) >= 0; });
+    var nAg = D.carta.filter(function(x){ return a.agotados[x.id]; }).length, nOc = D.carta.filter(function(x){ return a.ocultos.indexOf(x.id) >= 0; }).length;
+    $('prodRes').textContent = nAg || nOc ? [nAg ? nAg + (nAg === 1 ? ' agotado' : ' agotados') : '', nOc ? nOc + (nOc === 1 ? ' oculto' : ' ocultos') : ''].filter(Boolean).join(' · ') : 'Ninguno';
+    $('prodRes').className = nAg || nOc ? 'hay' : '';
+    $('prods').innerHTML = (l.map(function(x){
+      var ag = !!a.agotados[x.id], oc = a.ocultos.indexOf(x.id) >= 0;
+      return '<div class="prod"><span>' + (x.num ? x.num + '. ' : '') + esc(x.nombre) + '</span><span class="bts"><button type="button" data-ag="' + x.id + '" class="' + (ag ? 'on' : '') + '" aria-pressed="' + ag + '">' + (ag ? 'AGOTADO HOY' : 'AGOTAR HOY') + '</button><button type="button" data-oc="' + x.id + '" class="' + (oc ? 'on' : '') + '" aria-pressed="' + oc + '">' + (oc ? 'OCULTO' : 'OCULTAR') + '</button></span></div>';
+    }).join('')) || '<p class="nota">Busca un plato para marcarlo como agotado hoy (se quita solo mañana) u ocultarlo.</p>';
+  }
+  $('buscar').oninput = pintarProds;
+  $('prods').addEventListener('click', async function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var d = b.dataset.ag ? { agotado: b.dataset.ag, valor: !b.classList.contains('on') } : { oculto: b.dataset.oc, valor: !b.classList.contains('on') };
+    var j = await api('/api/pedidos/admin/ajustes', d); D.ajustes = j.ajustes; pintarProds();
+  });
+
+  cargar().catch(function(){});
+  setInterval(function(){ cargar().catch(function(){}); }, 10000);
+})();
+</script>
+</body>
+</html>
