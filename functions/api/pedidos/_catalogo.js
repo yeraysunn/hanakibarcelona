@@ -1,4 +1,4 @@
-// Carta para recoger: platos con los precios de la carta en papel del local (fotos de Yeray, 10-12-2026); combos, postres y bebidas, con los de Uber Eats. En céntimos.
+// Carta para recoger: platos y combos con los precios de las cartas en papel del local (fotos de Yeray, 10-12-2026); postres y bebidas, con los de Uber Eats. En céntimos.
 // El servidor SIEMPRE recalcula el total con estos precios. alq = alérgenos sin confirmar: la web dice «pregúntanos».
 export const CATEGORIAS = ["Especiales", "Combos", "Entrantes", "Uramakis", "Nigiris", "Makis y temakis", "Sashimi y gunkan", "Plancha", "Platos calientes", "Arroz y fideos", "Postres", "Bebidas", "Cerveza y vino"];
 export const CATALOGO = [
@@ -16,14 +16,14 @@ export const CATALOGO = [
   {"id": "p61", "num": "61", "cat": "Especiales", "nombre": "Onigiri de salmón", "desc": "1 ud. · salmón frito y sésamo", "precio": 350, "al": "P Se", "foto": "/assets/platos/61.jpg"},
   {"id": "p62", "num": "62", "cat": "Especiales", "nombre": "Onigiri picante", "desc": "1 ud. · salmón frito y sésamo", "precio": 350, "al": "P Se Pi", "foto": "/assets/platos/62.jpg"},
   {"id": "p133", "num": "133", "cat": "Especiales", "nombre": "Gunkan Hanaki", "desc": "8 uds.", "precio": 800, "al": "G P S L M", "foto": "/assets/platos/133.jpg"},
-  {"id": "pB1", "num": "B1", "cat": "Combos", "nombre": "Combo maki", "desc": "20 uds. · salmón, aguacate, atún, salmón con aguacate y queso Philadelphia", "precio": 1495, "al": "", "foto": "", "alq": 1},
-  {"id": "pB5", "num": "B5", "cat": "Combos", "nombre": "Combo uramaki", "desc": "16 uds.", "precio": 1650, "al": "", "foto": "", "alq": 1},
-  {"id": "pB4", "num": "B4", "cat": "Combos", "nombre": "Combo de salmón S", "desc": "18 uds. · nigiri y maki de salmón, uramaki de salmón con queso", "precio": 1795, "al": "", "foto": "", "alq": 1},
-  {"id": "pB7", "num": "B7", "cat": "Combos", "nombre": "Combo cocido", "desc": "18 uds. · uramaki de langostino y de pollo con aguacate, temaki de pollo y de langostino", "precio": 2350, "al": "", "foto": "", "alq": 1},
-  {"id": "pB8", "num": "B8", "cat": "Combos", "nombre": "Combo nigiri flameado", "desc": "16 uds. · salmón, atún y pez mantequilla flameados", "precio": 2450, "al": "", "foto": "", "alq": 1},
-  {"id": "pB6", "num": "B6", "cat": "Combos", "nombre": "Combo tempurizado", "desc": "24 uds. · uramaki tempurizado de langostino, salmón y surimi", "precio": 2455, "al": "", "foto": "", "alq": 1},
-  {"id": "pB2", "num": "B2", "cat": "Combos", "nombre": "Combo mix", "desc": "28 uds. · nigiris y makis variados", "precio": 2850, "al": "", "foto": "", "alq": 1},
-  {"id": "pB3", "num": "B3", "cat": "Combos", "nombre": "Combo de salmón M", "desc": "20 uds. · uramaki cubierto de salmón, nigiri de salmón y nigiri de salmón flameado", "precio": 2855, "al": "", "foto": "", "alq": 1},
+  {"id": "pB1", "num": "B1", "cat": "Combos", "nombre": "Combo maki", "desc": "20 uds. · salmón, aguacate, atún, salmón con aguacate y queso Philadelphia", "precio": 1390, "al": "", "foto": "", "alq": 1},
+  {"id": "pB5", "num": "B5", "cat": "Combos", "nombre": "Combo uramaki", "desc": "16 uds.", "precio": 1550, "al": "", "foto": "", "alq": 1},
+  {"id": "pB4", "num": "B4", "cat": "Combos", "nombre": "Combo de salmón S", "desc": "18 uds. · nigiri y maki de salmón, uramaki de salmón con queso", "precio": 1695, "al": "", "foto": "", "alq": 1},
+  {"id": "pB7", "num": "B7", "cat": "Combos", "nombre": "Combo cocido", "desc": "18 uds. · uramaki de langostino y de pollo con aguacate, temaki de pollo y de langostino", "precio": 2250, "al": "", "foto": "", "alq": 1},
+  {"id": "pB8", "num": "B8", "cat": "Combos", "nombre": "Combo nigiri flameado", "desc": "16 uds. · salmón, atún y pez mantequilla flameados", "precio": 2350, "al": "", "foto": "", "alq": 1},
+  {"id": "pB6", "num": "B6", "cat": "Combos", "nombre": "Combo tempurizado", "desc": "24 uds. · uramaki tempurizado de langostino, salmón y surimi", "precio": 2355, "al": "", "foto": "", "alq": 1},
+  {"id": "pB2", "num": "B2", "cat": "Combos", "nombre": "Combo mix", "desc": "28 uds. · nigiris y makis variados", "precio": 2750, "al": "", "foto": "", "alq": 1},
+  {"id": "pB3", "num": "B3", "cat": "Combos", "nombre": "Combo de salmón M", "desc": "20 uds. · uramaki cubierto de salmón, nigiri de salmón y nigiri de salmón flameado", "precio": 2355, "al": "", "foto": "", "alq": 1},
   {"id": "p107", "num": "107", "cat": "Entrantes", "nombre": "Ensalada Hanaki", "desc": "", "precio": 450, "al": "G P H S Se M", "foto": "/assets/platos/107.jpg"},
   {"id": "p108", "num": "108", "cat": "Entrantes", "nombre": "Ensalada poke", "desc": "", "precio": 550, "al": "G P Se", "foto": "/assets/platos/108.jpg"},
   {"id": "p2", "num": "2", "cat": "Entrantes", "nombre": "Ramen de ternera", "desc": "", "precio": 600, "al": "G H S Se Pi", "foto": "/assets/platos/ramen-de-ternera.jpg"},
