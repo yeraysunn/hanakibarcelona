@@ -23,10 +23,10 @@
       Array.prototype.forEach.call(document.body.children, function(el){ el.hidden = true; });
       caja = document.createElement('div'); caja.id = 'hk-marco';
       // el marco ocupa solo la zona segura: así la hora de arriba y la raya de abajo del iPhone no pisan nada
-      caja.style.cssText = 'position:fixed;inset:0;z-index:100;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:linear-gradient(#0A0A0A 0 50%,#100F0E 50% 100%)';
+      caja.style.cssText = 'position:fixed;inset:0;z-index:100;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:linear-gradient(#0A0A0A 0 50%,#100F0E 50% 100%)';
       m = document.createElement('iframe');
       m.title = 'Panel Hanaki'; m.setAttribute('allow', 'camera; clipboard-write; web-share');
-      m.style.cssText = 'display:block;width:100%;height:100%;border:0;background:#0A0A0A';
+      m.style.cssText = 'display:block;width:100%;max-width:100%;height:100%;border:0;background:#0A0A0A';
       // Si el iPhone ya le da a la página de dentro los márgenes de la zona segura, el marco ocupa toda la pantalla y no se ponen dos veces
       m.addEventListener('load', function(){
         try {
@@ -39,7 +39,11 @@
         } catch(e){}
       });
       caja.appendChild(m); document.body.appendChild(caja);
-      document.documentElement.style.overflow = 'hidden'; document.body.style.padding = '0';
+      // la página de arriba queda clavada: no se puede arrastrar ni rebota hacia ningún lado
+      var h = document.documentElement.style, c = document.body.style;
+      h.overflow = 'hidden'; h.overscrollBehavior = 'none'; h.height = '100%';
+      c.position = 'fixed'; c.top = c.left = c.right = c.bottom = '0'; c.width = '100%'; c.height = '100%'; c.minHeight = '0';
+      c.margin = '0'; c.padding = '0'; c.overflow = 'hidden'; c.overscrollBehavior = 'none';
     } else m = caja.firstChild;
     m.src = url;
   }

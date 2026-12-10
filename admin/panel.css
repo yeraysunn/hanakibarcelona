@@ -18,6 +18,10 @@
 /* ---------- base ---------- */
 html{background:var(--bg);scrollbar-color:#3A3733 transparent;-webkit-text-size-adjust:100%}
 body{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom) + 8px);-webkit-tap-highlight-color:transparent}
+/* La pantalla solo sube y baja: no se desliza hacia los lados ni se amplía con los dedos (en el iPhone se quedaba movida y cortada).
+   Las filas que sí se deslizan de lado (las categorías de la Carta) siguen funcionando: tienen su propio desplazamiento. */
+html{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}
+body{overflow-x:clip}
 a,button,summary,label,input,select{touch-action:manipulation}
 button,summary,nav.tabs,.cab{-webkit-user-select:none;user-select:none}
 .wrap{padding:0 16px 28px}
