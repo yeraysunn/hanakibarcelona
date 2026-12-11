@@ -1,9 +1,10 @@
 // Pedidos para recoger (Barcelona no reparte a domicilio) — utilidades compartidas (no crea ninguna ruta)
 // Pago al recibir (efectivo o datáfono del repartidor). Sin verificación: el cliente deja móvil y email,
 // el local ve en Telegram si es cliente nuevo o habitual (y llama si hace falta). El email avisa al cliente de cada paso.
-import { HttpError, enviarEmail, escapar } from '../fidelidad/_lib.js';
+import { HttpError, enviarEmail } from '../fidelidad/_lib.js';
 import { hoyMadrid, horaMadrid } from '../reservas/_comun.js';
 import { CATALOGO, POR_ID, CATEGORIAS } from './_catalogo.js';
+import { emailPedido, tieneEmail } from './_email.js';
 export { json, db, handle, body, HttpError, normalizarTelefono, nuevoToken, escapar } from '../fidelidad/_lib.js';
 export { hoyMadrid, horaMadrid, CATALOGO, POR_ID, CATEGORIAS };
 
@@ -250,48 +251,9 @@ export async function previos(DB, tel, sinId = 0) {
 }
 
 // ---------- emails al cliente ----------
-const ASUNTO = {
-  pendiente: 'Hemos recibido tu pedido', aceptado: 'Tu pedido está aceptado', en_camino: 'Tu pedido está en camino',
-  rechazado: 'No podemos atender tu pedido', cancelado: 'Tu pedido se ha cancelado',
-};
-function horaLlegada(p) {
-  if (!p.aceptado || !p.minutos) return p.hora || '';
-  const t = new Date(Date.parse(p.aceptado.replace(' ', 'T') + 'Z') + p.minutos * 60000);
-  const h = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false }).format(t);
-  return p.hora && p.hora > h ? p.hora : h;
-}
-export function emailPedido(p, base) {
-  const dom = p.tipo === 'domicilio', titulo = p.estado === 'en_camino' && !dom ? 'Tu pedido está listo para recoger' : ASUNTO[p.estado];
-  const llega = horaLlegada(p);
-  const intro = {
-    pendiente: 'gracias por tu pedido. El restaurante lo está revisando y te avisaremos por email en cuanto lo acepte.',
-    aceptado: dom ? `ya lo estamos preparando. Llegará aproximadamente a las <b style="color:#F2EEE8">${llega}</b>.` : `ya lo estamos preparando. Estará listo aproximadamente a las <b style="color:#F2EEE8">${llega}</b> en Carrer de Joan Güell, 212.`,
-    en_camino: dom ? 'el repartidor ya ha salido hacia tu casa.' : 'ya puedes pasar a recogerlo por Carrer de Joan Güell, 212 · Barcelona.',
-    rechazado: 'lo sentimos mucho: ahora mismo no podemos atender tu pedido. No se te ha cobrado nada.' + (p.motivo && p.motivo !== 'desde Telegram' ? ` Motivo: ${escapar(p.motivo)}.` : '') + ' Si quieres, llámanos al 931 94 22 61.',
-    cancelado: 'tu pedido se ha cancelado. Si crees que es un error, llámanos al 931 94 22 61.',
-  }[p.estado];
-  const enlace = `${base}/pedir/pedido?t=${p.token}`;
-  const filas = itemsDe(p).map((x) => `<tr><td style="padding:8px 16px;border-top:1px solid #2a2a2a">${x.uds} × ${escapar(x.nombre)}${(x.detalle || []).map((d) => `<br><span style="color:#BDB7AE;font-size:13px">· ${escapar(d)}</span>`).join('')}</td><td style="padding:8px 16px;border-top:1px solid #2a2a2a;text-align:right;white-space:nowrap">${euros(x.precio * x.uds)}</td></tr>`).join('')
-    + (p.descuento ? `<tr><td style="padding:8px 16px;border-top:1px solid #2a2a2a">Descuento por recoger</td><td style="padding:8px 16px;border-top:1px solid #2a2a2a;text-align:right;white-space:nowrap">−${euros(p.descuento)}</td></tr>` : '')
-    + (dom ? `<tr><td style="padding:8px 16px;border-top:1px solid #2a2a2a">Envío</td><td style="padding:8px 16px;border-top:1px solid #2a2a2a;text-align:right">${p.envio ? euros(p.envio) : 'Gratis'}</td></tr>` : '')
-    + `<tr><td style="padding:12px 16px;border-top:1px solid #3a3836;font-weight:bold">Total · ${p.pago === 'tarjeta' ? 'tarjeta' : 'efectivo'} al ${dom ? 'recibir' : 'recoger'}</td><td style="padding:12px 16px;border-top:1px solid #3a3836;text-align:right;font-weight:bold">${euros(p.total)}</td></tr>`;
-  const html = `<!doctype html><html><body style="margin:0;background:#0A0A0A;font-family:Helvetica,Arial,sans-serif">
-  <div style="max-width:480px;margin:0 auto;padding:36px 24px;color:#BDB7AE">
-    <div style="font-family:Georgia,serif;font-size:22px;letter-spacing:.3em;color:#F2EEE8">HANAKI</div>
-    <div style="font-size:11px;letter-spacing:.26em;color:#E0452E;margin-top:4px">PEDIDO Nº ${p.id} · ${dom ? 'A DOMICILIO' : 'PARA RECOGER'}</div>
-    <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#F2EEE8;margin:28px 0 10px">${titulo}</h1>
-    <p style="font-size:15px;line-height:1.6;margin:0 0 20px">Hola ${escapar(p.nombre)}, ${intro}</p>
-    <table style="width:100%;border-collapse:collapse;font-size:14.5px;color:#F2EEE8;background:#141414;border:1px solid #3a3836">${filas}</table>
-    ${dom ? `<p style="font-size:14px;line-height:1.6;margin:16px 0 0">Entrega en: ${escapar(p.direccion)}, ${escapar(p.cp)} ${escapar(p.lugar || 'Salou')}${p.notas_dir ? ' · ' + escapar(p.notas_dir) : ''}</p>` : ''}
-    ${['pendiente', 'aceptado', 'en_camino'].includes(p.estado) ? `<a href="${enlace}" style="display:block;margin:22px 0 0;padding:15px 18px;background:#E0452E;border-radius:999px;color:#0A0A0A;text-align:center;text-decoration:none;font-size:12px;font-weight:bold;letter-spacing:.2em">VER MI PEDIDO</a>` : ''}
-    <p style="font-size:13px;line-height:1.6;margin:22px 0 0">Hanaki Sushi Barcelona · Carrer de Joan Güell, 212 · 08028 Barcelona<br>Teléfono: 931 94 22 61</p>
-  </div></body></html>`;
-  const texto = `${titulo}. Pedido nº ${p.id}, total ${euros(p.total)}.${llega && ['aceptado'].includes(p.estado) ? ' Hora aproximada: ' + llega + '.' : ''} Sigue tu pedido: ${enlace} · Hanaki Sushi Barcelona, 931 94 22 61`;
-  return { asunto: `${titulo} · Pedido nº ${p.id}`, html, texto };
-}
 // Envía el email del estado actual (si el cliente dejó email). Nunca lanza: el pedido no debe fallar por un email.
 export async function avisarCliente(env, p, base) {
-  if (!p.email || !ASUNTO[p.estado]) return;
+  if (!p.email || !tieneEmail(p.estado)) return;
   if (!base || /pages\.dev/.test(base)) base = 'https://hanakisushi.com'; // el webhook de Telegram puede llegar por *.pages.dev
   try {
     const m = emailPedido(p, base);
