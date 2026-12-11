@@ -193,7 +193,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   }).catch(function(){ $('carta').innerHTML = '<p class="aviso">No se pudo cargar la carta. Recarga la página o llámanos al 931 94 22 61.</p>'; });
 
   // Platos de la primera sección (ids del catálogo): se cambian aquí
-  var DESTACADOS = ['p106', 'pB2', 'p86', 'p143', 'p7', 'p3'];
+  var DESTACADOS = ['p106', 'pB2', 'p86', 'p143', 'p7', 'p3', 'p88', 'p125', 'p21', 'pB1', 'p127', 'p2', 'p6', 'p133'];
   function pintarCarta(){
     var cats = info.categorias.filter(function(c){ return info.carta.some(function(x){ return x.cat === c; }); });
     var dest = DESTACADOS.map(function(id){ return porId[id]; }).filter(function(x){ return x && !x.agotado; });
