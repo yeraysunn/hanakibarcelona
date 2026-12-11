@@ -12,39 +12,69 @@
 <link rel="stylesheet" href="/fidelidad/estilo.css">
 <style>
 body{padding-bottom:110px}
-.top{max-width:1180px;margin:0 auto;padding:22px 18px 0}
-.top .cab{margin-bottom:22px}
-.volver{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(243,239,232,.35);border-radius:99px;padding:11px 16px;text-decoration:none}
-.it h3,.lin span{overflow-wrap:anywhere}
-.hero h1{font-size:clamp(54px,14vw,120px);margin:10px 0 14px}
-.hero .lead{max-width:560px;margin-bottom:18px}
-.reglas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
-.reglas li{border:1px solid var(--linea);border-radius:99px;padding:9px 14px;font-size:13.5px;color:var(--txt-hi)}
-.reglas b{color:var(--rojo);font-weight:600}
+.port{position:relative;height:clamp(190px,34vw,340px);background:#161514 url(/assets/recien-hecho.jpg) center 42%/cover}
+.port::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,0) 45%)}
+.port a{position:absolute;z-index:1;top:calc(16px + env(safe-area-inset-top));left:16px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(10,10,10,.72);color:var(--txt-hi);text-decoration:none;font-size:18px}
+.ficha{position:relative;max-width:1180px;margin:-26px auto 0;background:var(--bg);border-radius:26px 26px 0 0;padding:22px 18px 4px}
+.loc{display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center;margin-bottom:18px}
+.loc__logo{width:68px;height:68px;border-radius:50%;border:1px solid var(--linea);background:#0A0A0A;display:grid;place-items:center}.loc__logo img{width:46px;height:auto}
+.loc h1{font-size:clamp(38px,10vw,56px);line-height:.95;margin:0 0 5px}
+.loc p{margin:0;font-size:14px;line-height:1.45}
+.cond{border:1px solid var(--linea);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.cond__2{display:grid;grid-template-columns:1fr 1fr}
+.cond__2 div{padding:14px 10px;text-align:center}.cond__2 div+div{border-left:1px solid var(--linea)}
+.cond__2 b{display:block;font-size:16.5px;font-weight:600;color:var(--txt-hi)}
+.cond__2 small{display:block;font-size:13px;margin-top:2px;color:var(--oro2)}
+.cond details{border-top:1px solid var(--linea)}
+.cond summary{padding:14px;font-size:14px;font-weight:600;color:var(--txt-hi);cursor:pointer}
+.cond ul{margin:0;padding:0 16px 16px 32px;font-size:14px;line-height:1.6}.cond li b{color:var(--txt-hi);font-weight:600}
+.entrega{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg2);border:1px solid var(--linea);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--txt-hi)}
+.cond .entrega{border:0;border-top:1px solid var(--linea);border-radius:0;background:none}
+.entrega small{display:block;color:var(--muted);font-size:12px}
+.entrega__t{display:flex;align-items:center;gap:12px}
+.entrega svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--txt-hi);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.entrega svg .a{stroke:var(--rojo)}
+.entrega .llegar{text-decoration:none;flex:none;border:1px solid rgba(243,239,232,.35);color:var(--txt-hi);border-radius:99px;padding:9px 14px;font-size:11px;font-weight:600;letter-spacing:.14em}
+.hoja .entrega{margin:16px 0}
 .aviso{background:var(--bg2);border-left:3px solid var(--rojo);border-radius:10px;padding:14px 16px;font-size:14.5px;line-height:1.55;color:var(--txt-hi);margin:6px 0 10px}
-.cats{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
-.cats div{max-width:1180px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:12px 18px;scrollbar-width:none}
-.cats div::-webkit-scrollbar{display:none}
-.cats a{flex:none;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--linea);border-radius:99px;padding:10px 14px;color:var(--txt)}
-.cats a.on{background:var(--txt-hi);color:var(--tinta);border-color:var(--txt-hi)}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--linea);padding-top:env(safe-area-inset-top)}
+.busca{max-width:1180px;margin:0 auto;padding:10px 18px 4px;position:relative}
+.busca input{width:100%;height:46px;border-radius:99px;border:1px solid transparent;background:#1F1E1C;color:var(--txt-hi);padding:0 18px 0 46px;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:var(--oro2)}
+.busca svg{position:absolute;left:34px;top:23px;width:19px;height:19px;fill:none;stroke:var(--txt);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.tabs{max-width:1180px;margin:0 auto;display:flex;padding:0 18px}
+.tabs button{flex:none;width:44px;height:48px;margin-left:-12px;border:0;background:none;color:var(--txt-hi);font-size:21px;cursor:pointer}
+#cats{display:flex;overflow-x:auto;scrollbar-width:none;position:relative}#cats::-webkit-scrollbar{display:none}
+#cats a{flex:none;display:flex;align-items:center;height:48px;padding:0 13px;font-size:15px;font-weight:500;color:var(--txt);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+#cats a.on{color:var(--txt-hi);border-color:var(--rojo)}
+#indice a{display:block;padding:15px 4px;border-bottom:1px solid var(--linea);font-size:17px;text-decoration:none}
+.fila{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(150px,42vw,210px);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.fila::-webkit-scrollbar{display:none}.fila>*{scroll-snap-align:start}
+.fila-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}.fila-cab h2{margin-right:auto}
+.fila-cab span{font-size:12.5px;color:var(--oro2);margin:0 0 16px;white-space:nowrap}
+body.buscando #cdestSec{display:none}
 .carta{max-width:1180px;margin:0 auto;padding:8px 18px 30px}
-.cat h2{font:900 clamp(34px,7vw,52px)/1 var(--disp);text-transform:uppercase;color:var(--txt-hi);margin:34px 0 14px;scroll-margin-top:70px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
-.it{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--bg2);border-radius:18px;padding:10px;position:relative}
-.it.ago{opacity:.45}
-.it__img{width:96px;height:96px;border-radius:12px;overflow:hidden;background:#201f1d}
-.it__img img{width:100%;height:100%;object-fit:cover;display:block}
-.it__img.beb{box-sizing:border-box;padding:9px}.it__img.beb img{width:100%;height:100%;object-fit:contain;object-position:center}
-.it h3{margin:0;font-size:15.5px;font-weight:600;color:var(--txt-hi);line-height:1.25}
-.it h3 em{font-style:normal;color:var(--muted);font-weight:500;font-size:12.5px;margin-right:6px}
-.it p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.35}
+.cat h2{font:900 clamp(34px,7vw,52px)/1 var(--disp);text-transform:uppercase;color:var(--txt-hi);margin:34px 0 14px;scroll-margin-top:122px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:22px 12px}
+.it{min-width:0}
+.it.ago .it__img>img{opacity:.35}
+.it__foto{position:relative;margin-bottom:9px}
+.it__img{aspect-ratio:1;border-radius:16px;overflow:hidden;background:#1C1B1A;display:grid;place-items:center}
+.it__img img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.it__img.beb{padding:18px}.it__img.beb img{object-fit:contain}
+.it__img.sin img{width:42%;height:auto;opacity:.22}
+.it h3{margin:0;font-size:16px;font-weight:600;color:var(--txt-hi);line-height:1.25;overflow-wrap:anywhere}
+.it p{margin:3px 0 0;font-size:13.5px;color:var(--oro2);line-height:1.4}
 .it .al{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.it .al img{width:18px;height:18px}
-.it__pie{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}
-.it__pie b{font:700 22px/1 var(--num);color:var(--txt-hi)}
+.pr-l{margin-top:3px;font-size:15px;color:var(--txt-hi)}
+.lin span{overflow-wrap:anywhere}
 .mas{display:flex;align-items:center;gap:8px}
-.mas button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(243,239,232,.35);background:none;color:var(--txt-hi);font-size:20px;line-height:1;cursor:pointer}
+.mas button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,239,232,.35);background:none;color:var(--txt-hi);font-size:20px;line-height:1;cursor:pointer}
 .mas button.add{background:var(--rojo);border-color:var(--rojo);color:var(--tinta)}
 .mas output{font:700 20px/1 var(--num);min-width:18px;text-align:center;color:var(--txt-hi)}
+.it .mas{position:absolute;right:8px;bottom:8px;gap:2px;background:var(--txt-hi);border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.it .mas button,.it .mas button.add{width:42px;height:42px;border:0;background:none;color:var(--tinta);font-size:23px}
+.it .mas output{color:var(--tinta)}
+.it .chip-ago{position:absolute;left:8px;top:8px;background:var(--bg);border-radius:99px;padding:6px 10px}
 .chip-ago{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rojo)}
 /* barra del carrito */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 60%,rgba(10,10,10,0))}
@@ -81,17 +111,16 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
 <script src="/estadisticas.js" defer></script>
 </head>
 <body>
-<div class="top">
-  <header class="cab"><a href="/"><img src="/assets/logo.png" alt="花木"><span>HANAKI</span></a><a class="volver" href="/">← Inicio</a></header>
-  <section class="hero">
-    <div class="etq">Para recoger · Joan Güell, 212</div>
-    <h1>Pide y<br>recoge<em>.</em></h1>
-    <p class="lead">Elige tus platos, dinos a qué hora vienes y lo tendremos listo. Pagas al recoger, en efectivo o con tarjeta.</p>
-    <ul class="reglas"><li>Pedidos hasta las <b>16:00</b> y las <b>23:00</b></li><li>Recogida hasta las <b>16:30</b> y las <b>23:30</b></li><li><b>Sin</b> pedido mínimo</li></ul>
-    <div class="aviso" id="aviso" hidden></div>
-  </section>
-</div>
-<nav class="cats" aria-label="Categorías"><div id="cats"></div></nav>
+<div class="port"><a href="/" aria-label="Volver al inicio">✕</a></div>
+<header class="ficha">
+  <div class="loc"><span class="loc__logo"><img src="/assets/logo.png" alt=""></span><div><h1>Hanaki Barcelona</h1><p>Para recoger · Joan Güell, 212 · Les Corts</p></div></div>
+  <div class="cond"><div class="cond__2"><div><b>Sin mínimo</b><small>de pedido</small></div><div><b>Pagas al recoger</b><small>efectivo o tarjeta</small></div></div><div class="entrega"><div class="entrega__t"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10.5 17h27l-3.4 23.3a2 2 0 0 1-2 1.7H15.9a2 2 0 0 1-2-1.7z"/><path d="M10.5 17l4.5-7.5h18l4.5 7.5"/><path class="a" d="M19 9.5c0-5.5 10-5.5 10 0"/><circle class="a" cx="24" cy="29" r="4.5"/></svg><div><small>Recoges en</small>Carrer de Joan Güell, 212</div></div><a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Hanaki+Sushi+Carrer+de+Joan+G%C3%BCell+212+Barcelona" target="_blank" rel="noopener">CÓMO LLEGAR</a></div><details><summary>Horario y condiciones</summary><ul><li>Pedidos hasta las <b>16:00</b> y las <b>23:00</b></li><li>Recogida hasta las <b>16:30</b> y las <b>23:30</b></li><li>Bebidas con alcohol solo para recoger antes de las <b>22:00</b>, y te pediremos el DNI</li><li>Te confirmamos el pedido y la hora por email</li></ul></details></div>
+  <div class="aviso" id="aviso" hidden></div>
+</header>
+<nav class="nav" aria-label="Carta">
+  <div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><input id="busca" type="search" placeholder="Buscar en Hanaki" aria-label="Buscar en la carta" autocomplete="off" enterkeyhint="search"></div>
+  <div class="tabs"><button type="button" id="verIndice" aria-label="Ver todas las categorías">☰</button><div id="cats"></div></div>
+</nav>
 <main class="carta" id="carta"><p class="nota">Cargando la carta…</p></main>
 
 <div class="barra" id="barra" hidden><button class="btn" id="verPedido" type="button"><span>VER MI PEDIDO · <span id="bUds">0</span></span><span id="bTot">0,00 €</span></button></div>
@@ -100,6 +129,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   <div class="hoja__in">
     <div class="hoja__cab"><h2 id="hTit">Tu pedido</h2><button class="cerrar" type="button" id="cerrar" aria-label="Cerrar">✕</button></div>
     <div id="lineas"></div>
+    <div class="entrega"><div class="entrega__t"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10.5 17h27l-3.4 23.3a2 2 0 0 1-2 1.7H15.9a2 2 0 0 1-2-1.7z"/><path d="M10.5 17l4.5-7.5h18l4.5 7.5"/><path class="a" d="M19 9.5c0-5.5 10-5.5 10 0"/><circle class="a" cx="24" cy="29" r="4.5"/></svg><div><small>Recoges en</small>Carrer de Joan Güell, 212</div></div><a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Hanaki+Sushi+Carrer+de+Joan+G%C3%BCell+212+Barcelona" target="_blank" rel="noopener">CÓMO LLEGAR</a></div>
     <div class="tot" id="tot"></div>
     <p class="falta" id="falta" hidden></p>
 
@@ -134,6 +164,8 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   </div>
 </div>
 
+<div class="hoja" id="indice" hidden role="dialog" aria-modal="true" aria-label="Categorías"><div class="hoja__in"><div class="hoja__cab"><h2>La carta</h2><button class="cerrar" type="button" aria-label="Cerrar">✕</button></div><div id="indiceL"></div></div></div>
+
 <div class="hoja" id="confirmar" hidden role="dialog" aria-modal="true" aria-labelledby="cfTit" style="z-index:70">
   <div class="hoja__in">
     <div class="etq">Último paso</div>
@@ -160,22 +192,27 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     pintarCarta(); pintar();
   }).catch(function(){ $('carta').innerHTML = '<p class="aviso">No se pudo cargar la carta. Recarga la página o llámanos al 931 94 22 61.</p>'; });
 
+  // Platos de la primera sección (ids del catálogo): se cambian aquí
+  var DESTACADOS = ['p106', 'pB2', 'p86', 'p143', 'p7', 'p3'];
   function pintarCarta(){
     var cats = info.categorias.filter(function(c){ return info.carta.some(function(x){ return x.cat === c; }); });
-    $('cats').innerHTML = cats.map(function(c, i){ return '<a href="#c' + i + '">' + esc(c) + '</a>'; }).join('');
-    $('carta').innerHTML = cats.map(function(c, i){
+    var dest = DESTACADOS.map(function(id){ return porId[id]; }).filter(function(x){ return x && !x.agotado; });
+    $('cats').innerHTML = (dest.length ? '<a href="#cdest">Destacados</a>' : '') + cats.map(function(c, i){ return '<a href="#c' + i + '">' + esc(c) + '</a>'; }).join('');
+    $('carta').innerHTML = (dest.length ? '<section class="cat" id="cdestSec"><div class="fila-cab"><h2 id="cdest">Destacados</h2><span aria-hidden="true">Desliza →</span></div><div class="grid fila">' + dest.map(tarjeta).join('') + '</div></section>' : '') + cats.map(function(c, i){
       var nota = info.carta.some(function(x){ return x.cat === c && x.alcohol; }) ? '<p class="aviso" style="margin:-4px 0 14px">🔞 Solo mayores de 18 años: te pediremos el DNI al recoger. Bebidas con alcohol solo para recoger antes de las ' + esc(info.alcoholHasta) + '.</p>' : '';
-      return '<section class="cat"><h2 id="c' + i + '">' + esc(c) + '</h2>' + nota + '<div class="grid">' + info.carta.filter(function(x){ return x.cat === c; }).map(tarjeta).join('') + '</div></section>';
-    }).join('') + '<p class="nota" style="margin-top:30px">Precios con IVA incluido. Iconos: alérgenos según el Reglamento (UE) 1169/2011. Si tienes una alergia, indícalo en comentarios o llámanos antes de pedir.</p>';
+      return '<section class="cat" data-sec><h2 id="c' + i + '">' + esc(c) + '</h2>' + nota + '<div class="grid">' + info.carta.filter(function(x){ return x.cat === c; }).map(tarjeta).join('') + '</div></section>';
+    }).join('') + '<p class="nota" style="margin-top:30px"><span id="nadaBusca" hidden style="display:block;font-size:16px;color:var(--txt-hi);margin-bottom:14px">No hay ningún plato con ese nombre.</span>Precios con IVA incluido. Iconos: alérgenos según el Reglamento (UE) 1169/2011. Si tienes una alergia, indícalo en comentarios o llámanos antes de pedir.</p>';
+    marcar();
   }
   function tarjeta(x){
     var img = x.foto ? '<div class="it__img"><img src="' + esc(x.foto) + '" alt="" loading="lazy"></div>'
-      : '<div class="it__img beb">' + (x.bebida ? '<img src="/assets/bebidas/' + esc(x.bebida) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>';
+      : x.bebida ? '<div class="it__img beb"><img src="/assets/bebidas/' + esc(x.bebida) + '" alt="" loading="lazy" onerror="this.remove()"></div>'
+      : '<div class="it__img sin"><img src="/assets/logo.png" alt=""></div>';
     var al = (x.al || '').split(' ').filter(function(k){ return ALC[k]; }).map(function(k){ return '<img src="/assets/alergenos/' + ALC[k] + '.png" alt="' + ALK[k] + '" title="' + ALK[k] + '" loading="lazy">'; }).join('');
-    return '<article class="it' + (x.agotado ? ' ago' : '') + '">' + img + '<div><h3>' + (x.num ? '<em>Nº ' + esc(x.num) + '</em>' : '') + esc(x.nombre) + '</h3>'
-      + (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + (al ? '<div class="al">' + al + '</div>' : x.alq ? '<p>Alérgenos: pregúntanos</p>' : '')
-      + '<div class="it__pie"><b>' + eur(x.precio) + '</b>' + (x.agotado ? '<span class="chip-ago">Agotado hoy</span>' : '<div class="mas" data-id="' + esc(x.id) + '"></div>') + '</div></div></article>';
+    return '<article class="it' + (x.agotado ? ' ago' : '') + '" data-q="' + esc(llano((x.num || '') + ' ' + x.nombre + ' ' + (x.desc || '') + ' ' + x.cat)) + '"><div class="it__foto">' + img + (x.agotado ? '<span class="chip-ago">Agotado hoy</span>' : '<div class="mas" data-id="' + esc(x.id) + '"></div>') + '</div><h3>' + (x.num ? esc(x.num) + '. ' : '') + esc(x.nombre) + '</h3>'
+      + '<div class="pr-l">' + eur(x.precio) + '</div>' + (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + (al ? '<div class="al">' + al + '</div>' : x.alq ? '<p>Alérgenos: pregúntanos</p>' : '') + '</article>';
   }
+  function llano(t){ return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function uds(){ return Object.keys(st.cart).reduce(function(s, k){ return s + st.cart[k]; }, 0) ; }
   function sueltos(){ return Object.keys(st.cart).reduce(function(s, k){ return s + (porId[k] ? porId[k].precio * st.cart[k] : 0); }, 0); }
   function subtotal(){ return sueltos(); }
@@ -221,6 +258,32 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   $('verPedido').onclick = function(){ $('hoja').hidden = false; document.body.style.overflow = 'hidden'; if (window.HK_STATS) HK_STATS.evento('pedido_carrito'); };
   $('cerrar').onclick = function(){ $('hoja').hidden = true; document.body.style.overflow = ''; };
   $('hoja').addEventListener('click', function(e){ if (e.target === $('hoja')) $('cerrar').onclick(); });
+
+  // ---------- buscador, índice y pestaña activa ----------
+  $('busca').addEventListener('input', function(){
+    var ps = llano(this.value.trim()).split(/\s+/).filter(Boolean), hay = 0;
+    document.body.classList.toggle('buscando', !!ps.length);
+    document.querySelectorAll('[data-sec]').forEach(function(sec){
+      var v = 0; sec.querySelectorAll('.it').forEach(function(a){ var si = ps.every(function(p){ return a.dataset.q.indexOf(p) >= 0; }); a.hidden = !si; if (si) v++; });
+      sec.hidden = !v; hay += v;
+    });
+    $('nadaBusca').hidden = hay > 0;
+    if (ps.length) { var y = $('carta').getBoundingClientRect().top + scrollY - document.querySelector('.nav').offsetHeight; scrollTo(0, y); }
+    marcar();
+  });
+  function limpiarBusca(){ if ($('busca').value) { $('busca').value = ''; $('busca').dispatchEvent(new Event('input')); } }
+  $('cats').addEventListener('click', limpiarBusca);
+  $('verIndice').onclick = function(){ $('indiceL').innerHTML = [].map.call(document.querySelectorAll('#cats a'), function(a){ return '<a href="' + a.getAttribute('href') + '">' + a.innerHTML + '</a>'; }).join(''); $('indice').hidden = false; };
+  $('indice').addEventListener('click', function(e){ var a = e.target.closest('a'); if (a) limpiarBusca(); if (a || e.target === $('indice') || e.target.closest('.cerrar')) $('indice').hidden = true; });
+  var mk = 0;
+  function marcar(){
+    mk = 0; var act = null;
+    document.querySelectorAll('#cats a').forEach(function(a){ var h = document.querySelector(a.getAttribute('href')); if (h && h.offsetParent && (!act || h.getBoundingClientRect().top < 150)) act = a; });
+    if (!act || act.classList.contains('on')) return;
+    document.querySelectorAll('#cats a').forEach(function(a){ a.classList.toggle('on', a === act); });
+    $('cats').scrollTo({ left: act.offsetLeft - 20, behavior: 'smooth' });
+  }
+  addEventListener('scroll', function(){ if (!mk) mk = requestAnimationFrame(marcar); }, { passive: true });
 
   var err = $('err');
   function fallo(m){ err.textContent = m; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
