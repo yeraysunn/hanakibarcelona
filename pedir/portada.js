@@ -1,7 +1,7 @@
 /* Ventana de bienvenida de la portada: «¿Qué te apetece hoy?» → recoger · comer en el restaurante.
    Sale una vez por visita y SOLO si en ese momento se aceptan pedidos (panel → Pedidos). Si el cliente aún no ha elegido
    cookies, espera a que elija. Para apagarla: PUBLICO = false. Verla siempre: hanakisushi.com/?pedidos=ver
-   El «15 %» es la media de la comida frente a los precios sin oferta de Uber Eats (10-12-2026: 14,5–15,8 %).
+   El «hasta 15 %» (decisión del usuario 12-12-2026, antes «≈ 15 %») sale de la media de la comida frente a los precios sin oferta de Uber Eats (10-12-2026: 14,5–15,8 %).
    Si cambian los precios de /pedir o los de Uber, hay que volver a calcularlo. */
 (function () {
   var PUBLICO = true;
@@ -43,7 +43,7 @@
     '<button class="hkp__x" type="button" aria-label="Cerrar">✕</button>' +
     '<div class="hkp__etq">Hanaki Barcelona</div>' +
     '<h2 id="hkpTit">¿Qué te apetece<br>hoy<em>?</em></h2>' +
-    '<a class="hkp__op hkp__op--rojo" href="/pedir/" data-ev="portada_recoger"><i>' + ICO.caja + '</i><span><b>Pedir para recoger</b><small><mark>≈ 15 % menos</mark> que en Uber Eats · pagas al recoger</small></span><span>→</span></a>' +
+    '<a class="hkp__op hkp__op--rojo" href="/pedir/" data-ev="portada_recoger"><i>' + ICO.caja + '</i><span><b>Pedir para recoger</b><small><mark>hasta 15 % menos</mark> que en Uber Eats · pagas al recoger</small></span><span>→</span></a>' +
     '<a class="hkp__op" href="/reservas/" data-ev="portada_reservar"><i>' + ICO.bol + '</i><span><b>Comer en el restaurante</b><small>Reserva tu mesa en el buffet libre</small></span><span>→</span></a>' +
     '<button class="hkp__no" type="button">Solo quiero ver la web</button>' +
     '</div>';
