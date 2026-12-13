@@ -74,7 +74,7 @@ export const CATALOGO = [
   {"id": "p117", "num": "117", "cat": "Nigiris", "nombre": "Nigiri de atún", "desc": "2 uds.", "precio": 300, "al": "P", "foto": "/assets/platos/117.jpg"},
   {"id": "p146", "num": "146", "cat": "Nigiris", "nombre": "Nigiri de atún flameado", "desc": "", "precio": 300, "al": "P S L Se Pi", "foto": "/assets/platos/146.jpg"},
   {"id": "p153", "num": "153", "cat": "Nigiris", "nombre": "Nigiri de pez mantequilla flameado", "desc": "", "precio": 300, "al": "G P S Se", "foto": "/assets/platos/153.jpg"},
-  {"id": "p64", "num": "64", "cat": "Makis y temakis", "nombre": "Maki tempurizado de salmón", "desc": "4 uds. · salmón, queso y fresa", "precio": 350, "al": "G P H S L", "foto": "/assets/platos/64.jpg"},
+  {"id": "p64", "num": "64", "cat": "Makis y temakis", "nombre": "Maki tempurizado de salmón", "desc": "4 uds. · salmón, queso y fresa", "precio": 350, "al": "G P H S L", "foto": "/assets/platos/67.jpg"},
   {"id": "p64-maki-de-salmon-frito", "num": "64", "cat": "Makis y temakis", "nombre": "Maki de salmón frito", "desc": "4 uds. · salsa teriyaki", "precio": 300, "al": "G P H S L", "foto": "/assets/platos/64.jpg"},
   {"id": "p63", "num": "63", "cat": "Makis y temakis", "nombre": "Maki tempura de salmón y mango", "desc": "4 uds.", "precio": 350, "al": "G P L", "foto": "/assets/platos/63.jpg"},
   {"id": "p58", "num": "58", "cat": "Makis y temakis", "nombre": "Maki de salmón", "desc": "4 uds.", "precio": 300, "al": "P", "foto": "/assets/platos/58.jpg"},
