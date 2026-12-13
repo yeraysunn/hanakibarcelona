@@ -3,8 +3,7 @@
 export const CATEGORIAS = ["Especiales", "Combos", "Entrantes", "Uramakis", "Nigiris", "Makis y temakis", "Sashimi y gunkan", "Plancha", "Platos calientes", "Arroz y fideos", "Postres", "Bebidas", "Cerveza y vino"];
 export const CATALOGO = [
   {"id": "p106", "num": "106", "cat": "Especiales", "nombre": "Sushi mixto", "desc": "12 uds.", "precio": 1050, "al": "G C P S Se M", "foto": "/assets/platos/106.jpg"},
-  {"id": "p143", "num": "143", "cat": "Especiales", "nombre": "Cookie de salmón", "desc": "2 uds. · queso Philadelphia, salmón y salsa de maracuyá", "precio": 450, "al": "G P L", "foto": "/assets/platos/143.jpg"},
-  {"id": "p143-mini-cookie-de-queso-y-salmon", "num": "143", "cat": "Especiales", "nombre": "Mini cookie de queso y salmón", "desc": "Salmón, mango, queso y salsa de maracuyá", "precio": 550, "al": "G P L", "foto": "/assets/platos/143.jpg"},
+  {"id": "p143", "num": "143", "cat": "Especiales", "nombre": "Cookie de salmón", "desc": "2 uds. · mango, queso Philadelphia y salsa de maracuyá", "precio": 450, "al": "G P L", "foto": "/assets/platos/143.jpg"},
   {"id": "p127", "num": "127", "cat": "Especiales", "nombre": "Tartar de salmón", "desc": "", "precio": 400, "al": "G P S Se", "foto": "/assets/platos/127.jpg"},
   {"id": "p129", "num": "129", "cat": "Especiales", "nombre": "Tartar de atún", "desc": "", "precio": 400, "al": "G P S Se", "foto": "/assets/platos/129.jpg"},
   {"id": "p147", "num": "147", "cat": "Especiales", "nombre": "Tartar de salmón y mango", "desc": "", "precio": 400, "al": "G P S L Se", "foto": "/assets/platos/147.jpg"},
@@ -74,8 +73,8 @@ export const CATALOGO = [
   {"id": "p117", "num": "117", "cat": "Nigiris", "nombre": "Nigiri de atún", "desc": "2 uds.", "precio": 300, "al": "P", "foto": "/assets/platos/117.jpg"},
   {"id": "p146", "num": "146", "cat": "Nigiris", "nombre": "Nigiri de atún flameado", "desc": "", "precio": 300, "al": "P S L Se Pi", "foto": "/assets/platos/146.jpg"},
   {"id": "p153", "num": "153", "cat": "Nigiris", "nombre": "Nigiri de pez mantequilla flameado", "desc": "", "precio": 300, "al": "G P S Se", "foto": "/assets/platos/153.jpg"},
-  {"id": "p64", "num": "64", "cat": "Makis y temakis", "nombre": "Maki tempurizado de salmón", "desc": "4 uds. · salmón, queso y fresa", "precio": 350, "al": "G P H S L", "foto": "/assets/platos/67.jpg"},
-  {"id": "p64-maki-de-salmon-frito", "num": "64", "cat": "Makis y temakis", "nombre": "Maki de salmón frito", "desc": "4 uds. · salsa teriyaki", "precio": 300, "al": "G P H S L", "foto": "/assets/platos/64.jpg"},
+  {"id": "p67", "num": "67", "cat": "Makis y temakis", "nombre": "Maki tempura de fresa con queso", "desc": "4 uds.", "precio": 350, "al": "G L", "foto": "/assets/platos/67.jpg"},
+  {"id": "p64", "num": "64", "cat": "Makis y temakis", "nombre": "Maki de salmón frito", "desc": "4 uds. · salsa teriyaki", "precio": 300, "al": "G P H S L", "foto": "/assets/platos/64.jpg"},
   {"id": "p63", "num": "63", "cat": "Makis y temakis", "nombre": "Maki tempura de salmón y mango", "desc": "4 uds.", "precio": 350, "al": "G P L", "foto": "/assets/platos/63.jpg"},
   {"id": "p58", "num": "58", "cat": "Makis y temakis", "nombre": "Maki de salmón", "desc": "4 uds.", "precio": 300, "al": "P", "foto": "/assets/platos/58.jpg"},
   {"id": "p59", "num": "59", "cat": "Makis y temakis", "nombre": "Maki de atún", "desc": "4 uds.", "precio": 300, "al": "P", "foto": "/assets/platos/59.jpg"},
