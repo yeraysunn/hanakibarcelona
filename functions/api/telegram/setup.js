@@ -36,7 +36,7 @@ export async function onRequestGet({ request, env }) {
     if (antes.url && antes.url !== destino && url.searchParams.get('forzar') !== '1') {
       return salida({ ok: false, error: `Este bot ya manda sus avisos a otra web (${antes.url}). Si es el bot de otro local, crea uno nuevo para Hanaki BCN. Para moverlo aquí de todos modos, añade &forzar=1.`, diagnostico: diag }, 409);
     }
-    await tg(env, 'setWebhook', { url: destino, secret_token: secreto, allowed_updates: ['callback_query'] });
+    await tg(env, 'setWebhook', { url: destino, secret_token: secreto, allowed_updates: ['callback_query', 'message'] });
     if (grupo) {
       try {
         const g = await tg(env, 'getChat', { chat_id: grupo });
