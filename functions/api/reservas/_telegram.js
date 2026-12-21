@@ -33,7 +33,7 @@ export function textoReserva(r, tipo = 'nueva', antes = null) {
 }
 
 // Botones ✅ Aceptar / ❌ Rechazar (solo en reservas pendientes: nuevas o cambiadas por el cliente)
-const botones = (r) => ({ inline_keyboard: [[{ text: '✅ Aceptar', callback_data: `ok:${r.id}` }, { text: '❌ Rechazar', callback_data: `no:${r.id}` }]] });
+export const botones = (r) => ({ inline_keyboard: [[{ text: '✅ Aceptar', callback_data: `ok:${r.id}` }, { text: '❌ Rechazar', callback_data: `no:${r.id}` }]] });
 
 export async function notificarTelegram(env, r, tipo = 'nueva', antes = null) {
   const token = String(env.TELEGRAM_BOT_TOKEN || '').trim();

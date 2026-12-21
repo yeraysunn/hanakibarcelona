@@ -5,19 +5,21 @@ import { HttpError, enviarEmail, ESTADOS, emailReserva, asegurarToken } from './
 import { programarResena } from '../_resenas.js';
 
 // soloPendiente: true → solo cambia si sigue pendiente (botones de Telegram); si no, devuelve { ya: true } sin tocar nada.
+// soloDesde: ['confirmada', 'cancelada'] → solo cambia si está en uno de esos estados (botón ↩️ Deshacer de Telegram).
 // rechazo: true → el email es «No tenemos mesa para tu reserva» en vez de «Tu reserva se ha cancelado».
-export async function cambiarEstado({ env, DB, base, waitUntil }, id, estado, { soloPendiente = false, rechazo = false } = {}) {
+export async function cambiarEstado({ env, DB, base, waitUntil }, id, estado, { soloPendiente = false, soloDesde = null, rechazo = false } = {}) {
   if (!ESTADOS.includes(estado)) throw new HttpError(400, 'Estado no válido.');
   const antes = await DB.prepare('SELECT * FROM reservas WHERE id = ?').bind(Number(id)).first();
   if (!antes) throw new HttpError(404, 'No se encuentra la reserva.');
-  if (soloPendiente && antes.estado !== 'pendiente') return { ya: true, reserva: antes, email: null };
+  const exige = soloDesde || (soloPendiente ? ['pendiente'] : null);
+  if (exige && !exige.includes(antes.estado)) return { ya: true, reserva: antes, email: null };
   // por_cliente = 0: el personal ya ha visto el último cambio que hizo el cliente.
   // «AND estado = ?»: si alguien la acaba de cambiar a la vez (panel y Telegram), no se pisa.
   let r = await DB.prepare(`UPDATE reservas SET estado = ?, por_cliente = 0, actualizado = datetime('now') WHERE id = ? AND estado = ? RETURNING *`)
     .bind(estado, antes.id, antes.estado).first();
   if (!r) {
     const ahora = await DB.prepare('SELECT * FROM reservas WHERE id = ?').bind(antes.id).first();
-    if (soloPendiente) return { ya: true, reserva: ahora, email: null };
+    if (exige) return { ya: true, reserva: ahora, email: null };
     throw new HttpError(409, 'Esta reserva acaba de cambiar. Recarga la lista.');
   }
 

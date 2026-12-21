@@ -2,11 +2,12 @@
 // · Exige la cabecera X-Telegram-Bot-Api-Secret-Token = TELEGRAM_WEBHOOK_SECRET (si no, 403).
 // · Solo valen los botones pulsados en el grupo configurado (TELEGRAM_CHAT_ID) o por el personal (TELEGRAM_STAFF_IDS, opcional).
 // · Solo cambia reservas pendientes. Al pulsar: estado en la base de datos (el mismo del panel), email al cliente
-//   y el mensaje se edita con «✅ ACEPTADA · nombre» o «❌ RECHAZADA · nombre», sin botones.
+//   y el mensaje se edita con «✅ ACEPTADA · nombre» o «❌ RECHAZADA · nombre» y un botón ↩️ Deshacer.
+// · ↩️ Deshacer (por si se pulsa sin querer): la reserva vuelve a pendiente y reaparecen ✅ Aceptar / ❌ Rechazar.
 // · Siempre responde 200 a Telegram (aunque falle algo dentro), para que no reintente en bucle.
 import { db, tabla, HttpError } from '../reservas/_comun.js';
 import { cambiarEstado } from '../reservas/_estado.js';
-import { tg, textoReserva, mismoSecreto } from '../reservas/_telegram.js';
+import { tg, textoReserva, botones, mismoSecreto } from '../reservas/_telegram.js';
 import { cambiarEstado as estadoPedido, textoTelegram as textoPedido, botonesTelegram as botonesPedido, avisarCliente } from '../pedidos/_pedidos.js';
 
 const vale = () => new Response('ok', { status: 200 });
@@ -34,12 +35,13 @@ async function boton(ctx, cq) {
   const ok = lista(env.TELEGRAM_CHAT_ID).includes(chat) || lista(env.TELEGRAM_PEDIDOS_CHAT_ID).includes(chat) || lista(env.TELEGRAM_STAFF_IDS).includes(String(cq.from && cq.from.id));
   const mp = /^(pa|pr|pc|pe):(\d+)(?::(\d+))?$/.exec(String(cq.data || ''));
   if (mp) return ok ? botonPedido(ctx, cq, mp, responder) : responder('No autorizado', true);
-  const m = /^(ok|no):(\d+)$/.exec(String(cq.data || ''));
+  const m = /^(ok|no|un):(\d+)$/.exec(String(cq.data || ''));
   if (!m) return responder('Botón no válido');
   if (!ok) return responder('No autorizado', true);
 
   const DB = db(env);
   await tabla(DB);
+  if (m[1] === 'un') return deshacer(ctx, cq, DB, Number(m[2]), responder);
   const estado = m[1] === 'ok' ? 'confirmada' : 'cancelada';
   const quien = nombreDe(cq.from);
   let res;
@@ -52,17 +54,43 @@ async function boton(ctx, cq) {
   }
   const r = res.reserva;
 
-  // Editar el mensaje pulsado: mismo texto + quién lo gestionó, y sin botones
+  // Editar el mensaje pulsado: mismo texto + quién lo gestionó, y el botón ↩️ Deshacer
   if (cq.message) {
     const pie = res.ya ? `${PIE[r.estado] || r.estado.toUpperCase()} · ya estaba gestionada` : `${PIE[estado]} · ${esc(quien)}`;
     await tg(env, 'editMessageText', {
       chat_id: cq.message.chat.id, message_id: cq.message.message_id, parse_mode: 'HTML',
-      text: textoReserva(r).trim() + '\n\n' + pie, reply_markup: { inline_keyboard: [] },
+      text: textoReserva(r).trim() + '\n\n' + pie, reply_markup: res.ya ? { inline_keyboard: [] } : DESHACER(r),
     }).catch((e) => { if (!/not modified/i.test(e.descripcion || '')) console.error(e.message); });
   }
   if (res.ya) return responder(r.estado === 'confirmada' ? 'Ya estaba aceptada' : 'Ya estaba gestionada desde el panel');
   const em = res.email === true ? ' · email enviado' : res.email === 'error' ? ' · ⚠️ no se pudo enviar el email' : !r.email ? ' · sin email' : '';
   return responder((estado === 'confirmada' ? '✅ Aceptada' : '❌ Rechazada') + em, res.email === 'error');
+}
+
+// ↩️ Deshacer: una reserva aceptada o rechazada desde Telegram vuelve a pendiente, con sus botones de nuevo.
+// No se manda ningún email al deshacer; al volver a aceptar o rechazar, el cliente recibe el email que toque.
+const DESHACER = (r) => ({ inline_keyboard: [[{ text: '↩️ Deshacer', callback_data: `un:${r.id}` }]] });
+async function deshacer(ctx, cq, DB, id, responder) {
+  const { request, env } = ctx;
+  let res;
+  try {
+    res = await cambiarEstado({ env, DB, base: new URL(request.url).origin, waitUntil: (p) => ctx.waitUntil(p) }, id, 'pendiente', { soloDesde: ['confirmada', 'cancelada'] });
+  } catch (e) {
+    if (e instanceof HttpError && e.status === 404) return responder('No encuentro esa reserva', true);
+    await responder('Error: hazlo desde el panel', true);
+    throw e;
+  }
+  const r = res.reserva;
+  const pendiente = r.estado === 'pendiente';
+  if (cq.message) {
+    const pie = pendiente ? `↩️ <b>DESHECHO</b> · ${esc(nombreDe(cq.from))} · vuelve a estar pendiente` : `${PIE[r.estado] || esc(r.estado.toUpperCase())} · gestionada desde el panel`;
+    await tg(env, 'editMessageText', {
+      chat_id: cq.message.chat.id, message_id: cq.message.message_id, parse_mode: 'HTML',
+      text: textoReserva(r).trim() + '\n\n' + pie, reply_markup: pendiente ? botones(r) : { inline_keyboard: [] },
+    }).catch((e) => { if (!/not modified/i.test(e.descripcion || '')) console.error(e.message); });
+  }
+  if (res.ya) return responder(pendiente ? 'Ya estaba pendiente' : 'No se puede deshacer: cambió desde el panel', !pendiente);
+  return responder('↩️ Deshecho: vuelve a estar pendiente' + (r.email ? ' · al cliente ya le llegó el email anterior' : ''), !!r.email);
 }
 
 // Botones de pedidos para recoger: pa:<id>:<min> aceptar · pr:<id> rechazar · pc:<id> listo · pe:<id> entregado
