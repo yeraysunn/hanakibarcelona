@@ -3,7 +3,9 @@
 
 // Visitas necesarias para desbloquear cada compañero (los que no salen aquí están libres desde el principio).
 // Una visita = una cuenta con puntos (o un sello del sistema antiguo).
-export const DESBLOQUEO = { gato: 1, panda: 2, koi: 3, sakura: 5, pulpo: 7, shiba: 10 };
+export const DESBLOQUEO = { gato: 1, panda: 2, koi: 3, edamame: 4, sakura: 5, gyoza: 6, pulpo: 7, pollito: 8, conejito: 9, shiba: 10, gamba: 12, zorrito: 15 };
+// «Coleccionista» se gana con 10 compañeros (visita 10), no con todos: así añadir compañeros nuevos no le quita el logro a nadie.
+const COLECCION = 10;
 
 // Compañeros exclusivos: id → emails de los socios que pueden verlo y elegirlo (nadie más lo ve en su tarjeta)
 export const EXCLUSIVOS = { yeray: ['yeraysunn@gmail.com'] };
@@ -39,7 +41,7 @@ export const LOGROS = [
   { id: 'noche', icono: '🌙', nombre: 'Noche Hanaki', como: 'Ven a cenar con reserva', ok: (s) => s.noches >= 1 },
   { id: 'mesa', icono: '🎉', nombre: 'Gran mesa', como: 'Ven con una reserva de 8 o más', ok: (s) => s.grupoMax >= 8 },
   { id: 'puntos', icono: '⭐', nombre: '50.000 puntos', como: 'Gana 50.000 puntos en total', ok: (s) => s.puntosTotales >= 50000 },
-  { id: 'coleccion', icono: '🐾', nombre: 'Coleccionista', como: 'Desbloquea todos los compañeros', ok: (s) => s.visitas >= Math.max(...Object.values(DESBLOQUEO)) },
+  { id: 'coleccion', icono: '🐾', nombre: 'Coleccionista', como: 'Desbloquea 10 compañeros', ok: (s) => Object.values(DESBLOQUEO).filter((v) => s.visitas >= v).length >= COLECCION },
 ];
 
 // Datos del socio que hacen falta para todo lo anterior

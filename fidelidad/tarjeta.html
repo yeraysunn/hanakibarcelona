@@ -17,10 +17,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 <script src="config.js"></script>
-<script src="idioma.js?v=20261207b"></script>
+<script src="idioma.js?v=20261217"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="iconos.js?v=20261206d"></script>
-<script src="companeros.js?v=20261206d"></script>
+<script src="companeros.js?v=20261217"></script>
 <style>
 .misres{margin-top:26px}
 .misres h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:28px;color:var(--txt-hi);margin:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -485,7 +484,10 @@
     try { antes = JSON.parse(lsLeer(LS_VISTO) || 'null'); } catch (e) {}
     lsPoner(LS_VISTO, JSON.stringify(ahora));
     if (!antes) return;
-    libres.filter(function(id){ return antes.c.indexOf(id) < 0; }).forEach(function(id){
+    var nuevosC = libres.filter(function(id){ return antes.c.indexOf(id) < 0; });
+    // Varios de golpe (p. ej. al añadir compañeros nuevos): un solo aviso, no una ristra
+    if (nuevosC.length > 2) colaCel.push({ fig: HK_COMP.html(nuevosC[nuevosC.length - 1], 'contento'), k: T('Compañeros desbloqueados'), t: T('{n} compañeros nuevos', { n: nuevosC.length }), s: T('Ya puedes elegirlos en «Cambiar de compañero».') });
+    else nuevosC.forEach(function(id){
       colaCel.push({ fig: HK_COMP.html(id, 'contento'), k: T('Compañero desbloqueado'), t: T(HK_COMP.buscar(id).nombre), s: T('Ya puedes elegirlo en «Cambiar de compañero».') });
     });
     if (ahora.n > antes.n) colaCel.push({ fig: HK_COMP.html(compId(), 'super', '', { nivel: ahora.n }), k: T('¡Subes de nivel!'), t: T('Nivel {n}', { n: ahora.n }) + ' · ' + T(ext.nivel.nombre), s: ext.nivel.accesorio && !sinAcc() ? T('Tu compañero gana {x}.', { x: T(ACC_TXT[ext.nivel.accesorio] || ext.nivel.accesorio) }) : '', nivel: true });

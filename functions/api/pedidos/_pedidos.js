@@ -5,6 +5,8 @@ import { HttpError, enviarEmail } from '../fidelidad/_lib.js';
 import { hoyMadrid, horaMadrid } from '../reservas/_comun.js';
 import { CATALOGO, POR_ID, CATEGORIAS } from './_catalogo.js';
 import { emailPedido, tieneEmail } from './_email.js';
+import { guardarMensaje, pistaResponder, asegurarMensajes } from '../telegram/_respuestas.js';
+import { tg } from '../reservas/_telegram.js';
 export { json, db, handle, body, HttpError, normalizarTelefono, nuevoToken, escapar } from '../fidelidad/_lib.js';
 export { hoyMadrid, horaMadrid, CATALOGO, POR_ID, CATEGORIAS };
 
@@ -166,7 +168,7 @@ export function textoTelegram(p) {
   if (p.tipo === 'domicilio') t += `📍 <b>${esc(p.direccion)}</b>, ${esc(p.cp)} ${esc(p.lugar || 'Salou')}${p.notas_dir ? ` · ${esc(p.notas_dir)}` : ''}${p.lat ? ` · <a href="https://maps.google.com/?q=${p.lat},${p.lng}">mapa</a>` : ''}\n`;
   t += '\n' + itemsDe(p).map((x) => `${x.box ? '📦 <b>' : ''}${x.uds} × ${x.num ? esc(x.num) + '. ' : ''}${esc(x.nombre)}${x.box ? '</b>' : ''}  <i>${euros(x.precio * x.uds)}</i>${(x.detalle || []).map((d) => `\n      ▫️ ${esc(d)}`).join('')}`).join('\n') + '\n';
   if (itemsDe(p).some((x) => x.alcohol)) t += `\n🔞 <b>LLEVA ALCOHOL · pedir DNI al recoger (solo mayores de 18)</b>\n`;
-  if (p.comentarios) t += `\n💬 <b>${esc(p.comentarios)}</b>\n`;
+  if (p.comentarios) t += `\n💬 <b>${esc(p.comentarios)}</b>\n` + pistaResponder(p);
   t += `\nSubtotal ${euros(p.subtotal)}${p.tipo === 'domicilio' ? ` · Envío ${p.envio ? euros(p.envio) : 'gratis'}` : ''}${p.descuento ? ` · Descuento por recoger −${euros(p.descuento)}` : ''}\n`;
   t += `💶 <b>TOTAL ${euros(p.total)}</b> · ${esc(pagoTexto(p))}\n`;
   const pie = PIE[p.estado];
@@ -220,6 +222,8 @@ export async function avisarTelegram(env, DB, p) {
     } catch { console.error('telegram pedido: fallo de red'); }
   }
   if (ids.length) await DB.prepare('UPDATE pedidos SET tg = ? WHERE id = ?').bind(JSON.stringify(ids), p.id).run();
+  for (const [chat_id, message_id] of ids) await guardarMensaje(DB, chat_id, message_id, 'pedido', p.id); // para poder responderle desde Telegram
+  await asegurarMensajes(env, tg);
 }
 
 // Actualiza los avisos de Telegram de un pedido (tras cambiarlo desde el panel)

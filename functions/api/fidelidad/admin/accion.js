@@ -7,7 +7,7 @@ import { programarResena } from '../../_resenas.js';
 import { estadisticasSocio, nivelDe, logrosDe, DESBLOQUEO } from '../_extras.js';
 import { avisar } from '../_push.js';
 
-const NOMBRES = { gato: 'Gato de la suerte', panda: 'Panda', koi: 'Pez koi', sakura: 'Flor de cerezo', pulpo: 'Pulpito', shiba: 'Shiba' };
+const NOMBRES = { gato: 'Gato de la suerte', panda: 'Panda', koi: 'Pez koi', edamame: 'Edamames', sakura: 'Flor de cerezo', gyoza: 'Gyoza dormilona', pulpo: 'Pulpito', pollito: 'Pollito', conejito: 'Conejito mochi', shiba: 'Shiba', gamba: 'Gambita tempura', zorrito: 'Zorrito' };
 
 // Aviso al móvil del cliente cuando se le suman puntos: +X, premio listo, compañero nuevo, nivel y logros nuevos
 async function avisoCompra(DB, antes, despues, puntos, origen) {

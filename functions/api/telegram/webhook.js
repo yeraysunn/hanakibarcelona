@@ -1,4 +1,5 @@
 // POST /api/telegram/webhook — lo llama Telegram cuando alguien pulsa ✅ Aceptar / ❌ Rechazar en un aviso de reserva
+// o cuando alguien RESPONDE a un aviso de reserva o pedido (la respuesta le llega al cliente por email, ver _respuestas.js)
 // · Exige la cabecera X-Telegram-Bot-Api-Secret-Token = TELEGRAM_WEBHOOK_SECRET (si no, 403).
 // · Solo valen los botones pulsados en el grupo configurado (TELEGRAM_CHAT_ID) o por el personal (TELEGRAM_STAFF_IDS, opcional).
 // · Solo cambia reservas pendientes. Al pulsar: estado en la base de datos (el mismo del panel), email al cliente
@@ -8,6 +9,7 @@
 import { db, tabla, HttpError } from '../reservas/_comun.js';
 import { cambiarEstado } from '../reservas/_estado.js';
 import { tg, textoReserva, botones, mismoSecreto } from '../reservas/_telegram.js';
+import { respuestaCliente } from './_respuestas.js';
 import { cambiarEstado as estadoPedido, textoTelegram as textoPedido, botonesTelegram as botonesPedido, avisarCliente } from '../pedidos/_pedidos.js';
 
 const vale = () => new Response('ok', { status: 200 });
@@ -21,11 +23,26 @@ export async function onRequestPost(ctx) {
   if (!mismoSecreto(request.headers.get('X-Telegram-Bot-Api-Secret-Token'), env.TELEGRAM_WEBHOOK_SECRET)) return new Response('Forbidden', { status: 403 });
   let u;
   try { u = await request.json(); } catch { return vale(); }
+  if (u && u.message && u.message.reply_to_message) { // respuesta a un aviso → email al cliente
+    try { await mensaje(ctx, u.message); }
+    catch (e) { console.error('telegram respuesta:', e && e.message); }
+    return vale();
+  }
   const cq = u && u.callback_query;
-  if (!cq) return vale(); // solo interesan los botones
+  if (!cq) return vale(); // solo interesan los botones y las respuestas
   try { await boton(ctx, cq); }
   catch (e) { console.error('telegram webhook:', e && e.message); }
   return vale();
+}
+
+// Alguien del grupo responde a un aviso de reserva o pedido: lo que escribe le llega al cliente por email
+async function mensaje(ctx, msg) {
+  const { env } = ctx;
+  const chat = String(msg.chat && msg.chat.id);
+  const ok = lista(env.TELEGRAM_CHAT_ID).includes(chat) || lista(env.TELEGRAM_PEDIDOS_CHAT_ID).includes(chat) || lista(env.TELEGRAM_STAFF_IDS).includes(String(msg.from && msg.from.id));
+  if (!ok) return;
+  const txt = await respuestaCliente(env, db(env), msg, nombreDe(msg.from));
+  if (txt) await tg(env, 'sendMessage', { chat_id: msg.chat.id, text: txt, parse_mode: 'HTML', reply_parameters: { message_id: msg.message_id, allow_sending_without_reply: true } });
 }
 
 async function boton(ctx, cq) {

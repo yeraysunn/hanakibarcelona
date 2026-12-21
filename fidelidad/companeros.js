@@ -3,22 +3,30 @@
 //   · Con 3 caras:  { id: 'panda', nombre: 'Panda', caras: 3 }  → panda-normal.webp, panda-contento.webp, panda-super.webp
 //   · Con 1 imagen: { id: 'zorro', nombre: 'Zorro', caras: 1 }  → zorro.webp (la misma para las tres caras)
 //   · Opcional: grande: true (se ve más grande) · sinAccesorios: true (sin cojín, medalla, capa ni aura de nivel)
-// El id: minúsculas, números y guiones. Imágenes cuadradas con fondo transparente (unos 320×320 px).
+// El id: minúsculas, números y guiones. Imágenes cuadradas con fondo transparente (unos 400×400 px).
 window.HK_COMPANEROS = [
   { id: 'nigiri', nombre: 'Nigiri', caras: 3 },
-  { id: 'gato',   nombre: 'Gato de la suerte', caras: 3 },
-  { id: 'koi',    nombre: 'Pez koi', caras: 3 },
-  { id: 'panda',  nombre: 'Panda', caras: 3 },
+  { id: 'onigiri', nombre: 'Onigiri', caras: 3 },
+  { id: 'maki', nombre: 'Maki', caras: 3 },
+  { id: 'gato', nombre: 'Gato de la suerte', caras: 3 },
+  { id: 'panda', nombre: 'Panda', caras: 3 },
+  { id: 'koi', nombre: 'Pez koi', caras: 3 },
+  { id: 'edamame', nombre: 'Edamames', caras: 3 },
   { id: 'sakura', nombre: 'Flor de cerezo', caras: 3 },
-  { id: 'pulpo',  nombre: 'Pulpito', caras: 3 },
-  { id: 'shiba',  nombre: 'Shiba', caras: 3 },
+  { id: 'gyoza', nombre: 'Gyoza dormilona', caras: 3 },
+  { id: 'pulpo', nombre: 'Pulpito', caras: 3 },
+  { id: 'pollito', nombre: 'Pollito', caras: 3 },
+  { id: 'conejito', nombre: 'Conejito mochi', caras: 3 },
+  { id: 'shiba', nombre: 'Shiba', caras: 3 },
+  { id: 'gamba', nombre: 'Gambita tempura', caras: 3 },
+  { id: 'zorrito', nombre: 'Zorrito', caras: 3 },
   // Exclusivos: solo los ve quien tenga su email en EXCLUSIVOS (functions/api/fidelidad/_extras.js)
   { id: 'yeray',  nombre: 'Pain', caras: 1, exclusivo: true, grande: true, sinAccesorios: true },
 ];
 
 // ---- Todo junto: compañeros con imagen + dibujados en código (iconos.js) ----
 window.HK_COMP = (function () {
-  var V = '20261206';
+  var V = '20261217';
   // Exclusivos que puede ver esta tarjeta (los manda el servidor en extras.exclusivos)
   function verExcl(c) { return !c.exclusivo || (window.HK_EXCL || []).indexOf(c.id) >= 0; }
   function lista() {
