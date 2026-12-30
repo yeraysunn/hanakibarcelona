@@ -75,10 +75,11 @@ export const onRequestPost = handle(async ({ request, env }) => {
     if (codigo.length !== 6) throw new HttpError(400, 'Código incorrecto.');
     const acc = await DB.prepare(`SELECT * FROM accesos WHERE socio_id = ? AND usado = 0 AND expira > datetime('now') ORDER BY id DESC LIMIT 1`).bind(socio.id).first();
     if (!acc) throw new HttpError(400, 'El código ha caducado. Pide uno nuevo.');
-    if (acc.intentos >= MAX_INTENTOS) throw new HttpError(429, 'Demasiados intentos. Pide un código nuevo.');
+    // El intento se gasta antes de comparar y en una sola orden: así no se cuelan muchas pruebas a la vez
+    const gasto = await DB.prepare('UPDATE accesos SET intentos = intentos + 1 WHERE id = ? AND usado = 0 AND intentos < ? RETURNING intentos').bind(acc.id, MAX_INTENTOS).first();
+    if (!gasto) throw new HttpError(429, 'Demasiados intentos. Pide un código nuevo.');
     if ((await sha(socio.id + ':' + codigo)) !== acc.codigo_hash) {
-      await DB.prepare('UPDATE accesos SET intentos = intentos + 1 WHERE id = ?').bind(acc.id).run();
-      throw new HttpError(400, `Código incorrecto. Te quedan ${MAX_INTENTOS - acc.intentos - 1} intentos.`);
+      throw new HttpError(400, `Código incorrecto. Te quedan ${MAX_INTENTOS - gasto.intentos} intentos.`);
     }
     await DB.prepare('UPDATE accesos SET usado = 1 WHERE id = ?').bind(acc.id).run();
     return json({ token: socio.token });

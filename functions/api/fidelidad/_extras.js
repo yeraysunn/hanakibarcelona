@@ -50,7 +50,7 @@ export async function estadisticasSocio(DB, socio) {
   const v = await DB.prepare(`SELECT COUNT(*) n FROM movimientos WHERE socio_id = ? AND tipo IN ('compra', 'sello')`).bind(socio.id).first();
   const m = await DB.prepare(`SELECT COUNT(*) n FROM movimientos WHERE socio_id = ? AND tipo IN ('compra', 'sello') GROUP BY strftime('%Y-%m', creado) ORDER BY n DESC LIMIT 1`).bind(socio.id).first();
   const r = await seguro(DB.prepare(`SELECT COUNT(*) n, COALESCE(MAX(adultos + ninos + bebes), 0) grupo, COALESCE(SUM(hora >= '19:00'), 0) noches
-    FROM reservas WHERE estado = 'llego' AND (telefono = ? OR (? IS NOT NULL AND email = ?))`).bind(socio.telefono, socio.email, socio.email).first(), null);
+    FROM reservas WHERE estado = 'llego' AND telefono = ? AND lower(trim(email)) = lower(trim(?))`).bind(socio.telefono, socio.email).first(), null);
   return {
     visitas: v?.n || 0, mesMax: m?.n || 0, canjes: socio.premios || 0, puntosTotales: socio.puntos_totales || 0,
     reservas: r?.n || 0, grupoMax: r?.grupo || 0, noches: r?.noches || 0,

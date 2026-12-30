@@ -31,6 +31,20 @@ export async function limitar(env, DB, request, tipo, max, segundos, { apuntar =
   if (Math.random() < 0.02) await DB.prepare('DELETE FROM limites WHERE momento < ?').bind(ahora - 86400).run(); // limpieza
   return clave;
 }
+// Reserva un intento ANTES de comprobar nada (así no se cuelan muchos a la vez). topes = [[máx, segundos, mensaje], …]
+// Devuelve el id del intento: con borrarIntento() se quita si al final era correcto.
+export async function reservarIntento(env, DB, request, tipo, topes) {
+  await tabla(DB);
+  const clave = tipo + ':' + (await huella(env, ipDe(request)));
+  const ahora = Math.floor(Date.now() / 1000);
+  const { id } = await DB.prepare('INSERT INTO limites (clave, momento) VALUES (?, ?) RETURNING rowid AS id').bind(clave, ahora).first();
+  for (const [max, segundos, mensaje] of topes) {
+    const { n } = await DB.prepare('SELECT COUNT(*) n FROM limites WHERE clave = ? AND momento > ?').bind(clave, ahora - segundos).first();
+    if (n > max) { await borrarIntento(DB, id); throw new HttpError(429, mensaje); }
+  }
+  return id;
+}
+export const borrarIntento = (DB, id) => DB.prepare('DELETE FROM limites WHERE rowid = ?').bind(id).run();
 export async function apuntar(DB, clave) {
   await DB.prepare('INSERT INTO limites (clave, momento) VALUES (?, ?)').bind(clave, Math.floor(Date.now() / 1000)).run();
 }
