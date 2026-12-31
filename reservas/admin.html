@@ -296,7 +296,7 @@
   function pintarCierres(){
     if (!HORAS) return;
     if (diaCierre !== fechaSel) { diaCierre = fechaSel; $('cier').open = cerradas.length > 0; }
-    var total = HORAS.mediodia.length + HORAS.noche.length, n = cerradas.length;
+    var total = HORAS.mediodia.length + HORAS.noche.length, n = HORAS.mediodia.concat(HORAS.noche).filter(function(h){ return cerradas.indexOf(h) >= 0; }).length; // sin contar horas que ya no existen (16:15)
     $('cier-t').textContent = T('Horas de reserva');
     $('cier-res').className = n ? 'hay' : '';
     $('cier-res').textContent = !n ? T('Todas abiertas') : n === total ? T('Día cerrado') : T(n === 1 ? '{n} cerrada' : '{n} cerradas', {n: n});
